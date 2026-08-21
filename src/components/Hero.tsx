@@ -1,0 +1,314 @@
+import { useRef, useState } from 'react'
+import { useGSAP } from '@gsap/react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, Play, Terminal, X } from 'lucide-react'
+import type * as THREE from 'three'
+import { gsap, ScrollTrigger } from '../lib/gsap'
+import TrustMarquee from './TrustMarquee'
+import ParticleGlobe from './ParticleGlobe'
+import concept from '../assets/concept.mp4'
+import { HERO_MODULES } from '../data/content'
+
+const HEADLINE: { text: string; glyph?: boolean; gradient?: boolean }[] = [
+  { text: 'WHERE' },
+  { text: 'DATA' },
+  { text: '\u2726', glyph: true },
+  { text: 'MEETS' },
+  { text: 'BUSINESS' },
+  { text: 'WITH' },
+  { text: 'INTELLIGENT', gradient: true },
+]
+
+const pad = (n: number) => String(n).padStart(3, '0')
+
+export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+  const globeRef = useRef<HTMLDivElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const marqueeRef = useRef<HTMLDivElement>(null)
+  const cameraRef = useRef<THREE.Camera | null>(null)
+  const [active, setActive] = useState(0)
+  const [showConcept, setShowConcept] = useState(false)
+
+  useGSAP(
+    () => {
+      const scope = sectionRef.current
+      if (!scope) return
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      // Entrance sequence — spec order: headline → sphere → card → marquee
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      if (!reduce) {
+        tl.fromTo(
+          '.hero-word',
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.85, stagger: 0.08 },
+        )
+        tl.fromTo(
+          '.hero-tag',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, stagger: 0.1 },
+          '-=0.45',
+        )
+        tl.fromTo(
+          globeRef.current,
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.15, ease: 'back.out(1.7)' },
+          '-=0.55',
+        )
+        tl.call(
+          () => {
+            const cam = cameraRef.current
+            if (cam) {
+              cam.position.z = 8
+              gsap.to(cam.position, { z: 4.5, duration: 1.4, ease: 'power2.out' })
+            }
+          },
+          undefined,
+          '-=0.9',
+        )
+        tl.fromTo(
+          cardRef.current,
+          { x: 50, opacity: 0 },
+          { x: 0, opacity: 1, duration: 1 },
+          '-=0.8',
+        )
+        tl.fromTo(
+          marqueeRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.8 },
+          '-=0.55',
+        )
+        tl.fromTo('.hero-scroll', { opacity: 0 }, { opacity: 1, duration: 0.6 }, '-=0.3')
+      } else {
+        gsap.set('.hero-word, .hero-tag, .hero-card-inner', { opacity: 1 })
+        gsap.set(globeRef.current, { scale: 1, opacity: 1 })
+        gsap.set(marqueeRef.current, { opacity: 0.6 })
+      }
+
+      // Scroll-out: hero content drifts and fades as you leave the viewport
+      if (contentRef.current) {
+        gsap.to(contentRef.current, {
+          y: -80,
+          opacity: 0,
+          scale: 0.955,
+          ease: 'power2.in',
+          scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom 25%', scrub: 0.8 },
+        })
+      }
+
+      // Globe parallax
+      if (globeRef.current) {
+        gsap.fromTo(
+          globeRef.current,
+          { scale: 0.92, opacity: 0.5, y: 40 },
+          {
+            scale: 1,
+            opacity: 1,
+            y: 0,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 95%', once: true },
+          },
+        )
+      }
+      gsap.to(globeRef.current, {
+        yPercent: -16,
+        scale: 1.12,
+        ease: 'none',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom top', scrub: 1 },
+      })
+
+      // Dynamic [ 001 / 006 ] counter — hero scroll progress maps to the six modules
+      if (!reduce) {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.4,
+          onUpdate: (self) => {
+            setActive(Math.min(5, Math.max(0, Math.round(self.progress * (HERO_MODULES.length - 1)))))
+          },
+        })
+      }
+    },
+    { scope: sectionRef },
+  )
+
+  const closeConcept = () => setShowConcept(false)
+
+  return (
+    <section ref={sectionRef} id="hero" className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      {/* Base surface + atmosphere */}
+      <div className="pointer-events-none absolute inset-0 bg-base" />
+      <div className="pointer-events-none absolute inset-0 bg-hero-atmosphere" />
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
+
+      {/* Ambient halo orbs */}
+      <div className="pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-primary/30 blur-[110px] animate-bob" />
+      <div className="pointer-events-none absolute -right-16 top-1/2 h-96 w-96 rounded-full bg-mid/25 blur-[120px] animate-bob-slow" />
+
+      <div
+        ref={contentRef}
+        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-10 px-6 pb-14 pt-28 lg:grid lg:grid-cols-[1fr,1.15fr,0.9fr] lg:items-center lg:gap-8 lg:pt-24"
+      >
+        {/* LEFT — tag, pill, headline */}
+        <div>
+          <div className="hero-tag font-mono text-xs font-semibold uppercase tracking-[0.3em] text-mid">
+            [ V0.1.3N ]
+          </div>
+          <div
+            className="hero-tag mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-frost"
+            style={{ borderColor: 'rgba(155, 214, 235, 0.2)' }}
+          >
+            <span className="pulse-ring h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            AI Intelligence
+          </div>
+
+          <h1
+            className="mt-7 text-[clamp(2.4rem,6vw,4.8rem)] font-extrabold uppercase leading-[0.96] tracking-tight text-ink"
+            style={{ perspective: 900 }}
+          >
+            {HEADLINE.map((word, i) => (
+              <span key={i} className="inline-block overflow-hidden pb-2 align-top whitespace-pre">
+                <span
+                  className={`hero-word inline-block ${
+                    word.glyph ? 'align-middle text-frost text-glow mx-1' : ''
+                  } ${word.gradient ? 'text-gradient-frost' : ''}`}
+                >
+                  {word.text}
+                  {!word.glyph && '\u00a0'}
+                </span>
+              </span>
+            ))}
+          </h1>
+
+          <p className="hero-tag mt-6 max-w-md text-base leading-relaxed text-muted">
+            The AI-native agency that automates onboarding, access, approvals and routine IT operations — without
+            adding operational headcount.
+          </p>
+        </div>
+
+        {/* CENTER — interactive 3D particle sphere */}
+        <div className="relative mx-auto h-[300px] w-full max-w-[430px] sm:h-[400px] lg:h-[520px] lg:max-w-none">
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(47,98,161,0.28),transparent_68%)]" />
+          <div className="absolute inset-0 rounded-full border border-frost/10" />
+          <ParticleGlobe cameraRef={cameraRef} />
+          <p className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.28em] text-muted">
+            <span className="animate-flow text-frost">●</span> autonomous · live · adaptive
+          </p>
+        </div>
+
+        {/* RIGHT — glass status card */}
+        <div ref={cardRef} className="relative">
+          <div
+            className="hero-card-inner relative overflow-hidden rounded-2xl p-7 backdrop-blur-2xl"
+            style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', boxShadow: 'var(--glow-blue)' }}
+          >
+            <div className="pointer-events-none absolute inset-0 bg-microgrid opacity-40" />
+            <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-primary/25 blur-[70px]" />
+
+            <div className="relative">
+              {/* Header indicators */}
+              <div className="flex items-center justify-between">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border font-mono text-sm font-bold text-frost"
+                  style={{ borderColor: 'var(--glass-border)' }}
+                >
+                  (A)
+                </span>
+                <span className="font-mono text-sm font-bold tracking-[0.2em] text-frost" data-glow>
+                  [ {pad(active + 1)} / {pad(6)} ]
+                </span>
+              </div>
+
+              {/* Active module label */}
+              <div className="mt-4 flex items-center gap-2">
+                <Terminal size={13} className="text-frost" />
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-frost">
+                  {HERO_MODULES[active]}
+                </span>
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Autonomous agents run onboarding, access, approvals and provisioning end-to-end — policy-safe,
+                audit-ready, with zero added headcount.
+              </p>
+
+              {/* CTAs */}
+              <div className="mt-7 flex flex-col gap-3">
+                <a
+                  href="#demo"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:scale-105"
+                  style={{ boxShadow: 'var(--glow-blue)', border: '1px solid rgba(155,214,235,0.25)' }}
+                >
+                  Building with AI
+                  <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowConcept(true)}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-frost/25 px-6 py-3.5 text-sm font-semibold text-frost transition-colors duration-300 hover:bg-frost/10"
+                >
+                  <Play size={14} className="fill-frost" />
+                  Watch Demo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll cue */}
+      <div className="hero-scroll pointer-events-none absolute bottom-20 left-1/2 z-10 -translate-x-1/2 lg:bottom-24">
+        <div className="flex flex-col items-center gap-2 text-muted">
+          <span className="text-[10px] font-medium uppercase tracking-[0.32em]">Scroll</span>
+          <div className="h-9 w-5 rounded-full border border-frost/30 p-1">
+            <div className="h-2 w-1.5 animate-bounce rounded-full bg-frost/80" />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom marquee */}
+      <div ref={marqueeRef} className="relative z-10 mb-6 px-6">
+        <TrustMarquee />
+      </div>
+
+      <AnimatePresence>
+        {showConcept && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-base-deep/85 p-4 backdrop-blur-sm"
+            onClick={closeConcept}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Concept film"
+          >
+            <motion.div
+              initial={{ scale: 0.92, y: 24, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.94, y: 16, opacity: 0 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="glass relative w-full max-w-2xl overflow-hidden rounded-2xl p-3"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-3 flex items-center justify-between px-2">
+                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-frost">Hero · demo</span>
+                <button
+                  type="button"
+                  onClick={closeConcept}
+                  aria-label="Close"
+                  className="glass flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:text-frost"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+              <video src={concept} controls autoPlay playsInline className="h-auto w-full rounded-xl" />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  )
+}

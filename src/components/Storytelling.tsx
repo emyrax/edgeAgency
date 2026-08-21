@@ -1,0 +1,279 @@
+import { useRef, useState } from 'react'
+import { useGSAP } from '@gsap/react'
+import { ArrowUpRight } from 'lucide-react'
+import { gsap, ScrollTrigger } from '../lib/gsap'
+import { CHAPTERS } from '../data/content'
+import CountUp from './CountUp'
+import ChapterVisual from './ChapterVisual'
+
+const GLYPHS: Record<number, string> = {
+  0: '\u2197',
+  1: '\u2022',
+  2: '\u2261',
+  3: '\u2325',
+  4: '\u2728',
+  5: '\u25CF',
+  6: '\u2605',
+  7: '\u2192',
+  8: '\u21D2',
+  9: '\u2606',
+  10: '\u221E',
+}
+
+export default function Storytelling() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const bgRef = useRef<HTMLDivElement>(null)
+  const stRef = useRef<ScrollTrigger | null>(null)
+  const [active, setActive] = useState(0)
+
+  useGSAP(
+    () => {
+      const scope = sectionRef.current
+      const track = trackRef.current
+      if (!scope || !track) return
+
+      const isDesktop = window.innerWidth >= 1024
+      if (!isDesktop) {
+        gsap.utils.toArray<HTMLElement>('.story-card', scope).forEach((el) => {
+          gsap.fromTo(
+            el,
+            { y: 64, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.9,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+            },
+          )
+        })
+        gsap.utils.toArray<HTMLElement>('.story-kicker', scope).forEach((el) => {
+          gsap.fromTo(
+            el,
+            { x: -30, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } },
+          )
+        })
+        return
+      }
+
+      const getDist = () => track.scrollWidth - window.innerWidth
+      const tween = gsap.fromTo(track, { x: 0 }, { x: () => -getDist(), ease: 'none' })
+
+      const st = ScrollTrigger.create({
+        trigger: scope,
+        start: 'top top',
+        end: () => `+=${getDist()}`,
+        pin: true,
+        scrub: 1,
+        animation: tween,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          setActive(Math.round(self.progress * (CHAPTERS.length - 1)))
+        },
+      })
+      stRef.current = st
+
+      gsap.utils.toArray<HTMLElement>('.story-card', scope).forEach((card) => {
+        gsap.fromTo(
+          card,
+          { rotateY: 12, opacity: 0, scale: 0.94 },
+          {
+            rotateY: 0,
+            opacity: 1,
+            scale: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              containerAnimation: tween,
+              trigger: card,
+              start: 'left 88%',
+              end: 'left 62%',
+              scrub: true,
+            },
+          },
+        )
+      })
+      gsap.utils.toArray<HTMLElement>('.story-num', scope).forEach((num) => {
+        gsap.fromTo(
+          num,
+          { x: -40, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: 'power3.out',
+            scrollTrigger: { containerAnimation: tween, trigger: num, start: 'left 92%', end: 'left 70%', scrub: true },
+          },
+        )
+      })
+
+      if (bgRef.current) {
+        gsap.fromTo(
+          bgRef.current,
+          { xPercent: 16 },
+          {
+            xPercent: -16,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: scope,
+              start: 'top top',
+              end: () => `+=${getDist()}`,
+              scrub: 1,
+              invalidateOnRefresh: true,
+            },
+          },
+        )
+      }
+
+      const onLoad = () => ScrollTrigger.refresh()
+      if (document.readyState === 'complete') onLoad()
+      else window.addEventListener('load', onLoad)
+      return () => window.removeEventListener('load', onLoad)
+    },
+    { scope: sectionRef, dependencies: [] },
+  )
+
+  const goToChapter = (i: number) => {
+    setActive(i)
+    if (window.innerWidth < 1024) {
+      sectionRef.current?.querySelector(`[data-chapter="${i}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      return
+    }
+    const st = stRef.current
+    if (!st) return
+    const p = i / (CHAPTERS.length - 1)
+    const dest = st.start + p * (st.end - st.start)
+    gsap.to(window, { scrollTo: dest, duration: 1.1, ease: 'power2.out', overwrite: 'auto' })
+  }
+
+  return (
+    <section
+      ref={sectionRef}
+      id="solutions"
+      className="story-section relative overflow-hidden bg-base/45 py-16 backdrop-blur-[2px] lg:h-[min(100svh,46rem)] lg:py-0"
+    >
+      {/* Giant scrolling background line */}
+      <div
+        ref={bgRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-full items-center justify-center overflow-hidden whitespace-nowrap font-extrabold uppercase lg:flex"
+        style={{ fontSize: 'clamp(4rem, 10vw, 9.5rem)', WebkitTextStroke: '1px rgba(155,214,235,0.14)', color: 'transparent' }}
+      >
+        INTELLIGENT SOLUTIONS FOR MODERN BRANDS
+      </div>
+
+      <div ref={trackRef} className="relative z-10 flex flex-col gap-8 px-6 sm:px-10 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-10 lg:px-16">
+        {CHAPTERS.map((chapter, i) => (
+          <article
+            key={chapter.n}
+            data-chapter={i}
+            className="story-card group relative w-full shrink-0 lg:w-[min(76vw,540px)]"
+            style={{ perspective: 1000 }}
+          >
+            <div
+              className="pointer-events-none absolute -inset-8 rounded-[2rem] opacity-40 blur-3xl transition-opacity duration-500"
+              style={{ background: `radial-gradient(circle, ${chapter.accent}33, transparent 70%)`, opacity: active === i ? 0.9 : 0.4 }}
+            />
+            <div className="glass relative overflow-hidden rounded-3xl p-7 transition-colors duration-500 lg:p-8">
+              <div
+                className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-frost/40 to-transparent"
+                style={{ opacity: active === i ? 1 : 0.35 }}
+              />
+              <div className="flex items-center justify-between">
+                <span className="story-kicker font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
+                  {chapter.kicker}
+                </span>
+                <span
+                  className="story-num font-mono text-5xl font-bold"
+                  style={{ color: active === i ? chapter.accent : 'rgba(161,176,182,0.25)' }}
+                >
+                  {chapter.n}
+                </span>
+              </div>
+
+              <h3 className="mt-5 text-2xl font-extrabold uppercase leading-tight text-ink transition-colors duration-500"
+                style={active === i ? { textShadow: `0 0 28px ${chapter.accent}55` } : undefined}
+              >
+                {chapter.title}
+              </h3>
+              <p className="mt-3 max-w-md leading-relaxed text-muted">{chapter.blurb}</p>
+
+              {chapter.visual && active === i && <ChapterVisual visual={chapter.visual} accent={chapter.accent} />}
+
+              <div className="mt-6 flex items-end justify-between border-t border-frost/10 pt-5">
+                <div>
+                  <div className="font-mono text-4xl font-bold text-frost">
+                    {chapter.stat === 0 ? (
+                      <span className="text-frost" style={{ textShadow: '0 0 24px rgba(155,214,235,0.5)' }}>
+                        zero
+                      </span>
+                    ) : (
+                      <CountUp value={chapter.stat} suffix={chapter.statSuffix} />
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs text-muted">{GLYPHS[i]} chapter beat</p>
+                </div>
+                <div
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-frost/20 text-frost transition-transform duration-500 group-hover:rotate-45"
+                  style={{ background: active === i ? `${chapter.accent}1f` : undefined }}
+                >
+                  <ArrowUpRight size={18} />
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+
+        {/* Closing card */}
+        <article className="glass relative w-full shrink-0 rounded-3xl p-7 lg:w-[min(76vw,540px)] lg:p-8">
+          <div className="flex h-full flex-col justify-center">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">The pitch</span>
+            <h3 className="mt-5 text-3xl font-extrabold uppercase leading-tight text-frost text-glow">
+              Hand us your messiest workflow.
+            </h3>
+            <p className="mt-4 max-w-md leading-relaxed text-muted">
+              We&rsquo;ll map it, automate it, and hand back the hours. Book one demo — you&rsquo;ll watch your own ops run
+              itself.
+            </p>
+            <a
+              href="#demo"
+              className="btn-glow mt-8 inline-flex w-fit items-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-navy px-7 py-3.5 text-sm font-bold text-white"
+            >
+              Start the story <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </article>
+      </div>
+
+      {/* Chapter progress rail — clickable on all breakpoints */}
+      <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-frost/10 bg-base/70 px-4 py-2 backdrop-blur-md lg:bottom-8">
+        {CHAPTERS.map((chapter, i) => (
+          <button
+            key={chapter.n}
+            type="button"
+            onClick={() => goToChapter(i)}
+            aria-label={`Go to chapter ${chapter.n}: ${chapter.kicker}`}
+            aria-current={active === i ? 'true' : undefined}
+            className="group relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-transform duration-200 hover:scale-125"
+          >
+            <span
+              className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-frost/15 bg-base-deep/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-frost opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              style={{ filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.5))' }}
+            >
+              {chapter.n} · {chapter.kicker}
+            </span>
+            <span
+              className="block h-2 rounded-full transition-all duration-500"
+              style={{
+                width: active === i ? 24 : 8,
+                background: active === i ? chapter.accent : 'rgba(155,214,235,0.25)',
+                boxShadow: active === i ? `0 0 14px ${chapter.accent}` : 'none',
+              }}
+            />
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
