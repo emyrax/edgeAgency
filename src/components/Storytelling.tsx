@@ -36,56 +36,68 @@ export default function Storytelling() {
       const mm = gsap.matchMedia()
 
       mm.add('(min-width: 1024px)', () => {
+        const cards = gsap.utils.toArray<HTMLElement>('.story-card', scope)
+        const nums = gsap.utils.toArray<HTMLElement>('.story-num', scope)
+        let st: ScrollTrigger | null = null
+        let resizeTimer: ReturnType<typeof setTimeout> | undefined
+
+        const build = () => {
+          if (st) {
+            st.kill()
+            st = null
+          }
+          const dist = Math.max(0, track.scrollWidth - window.innerWidth)
+          if (dist <= 0) return
+
+          const W = window.innerWidth
+          const tl = gsap.timeline({ defaults: { ease: 'none' } })
+
+          // Track slide: 1 unit = 1px, so every reveal below is locked to the slide.
+          tl.to(track, { x: -dist, duration: dist }, 0)
+
+          cards.forEach((card) => {
+            const left = card.offsetLeft
+            const s = left - W * 0.9
+            const e = left - W * 0.6
+            if (e <= 0) {
+              gsap.set(card, { opacity: 1, rotateY: 0, scale: 1, transformPerspective: 1000 })
+              return
+            }
+            tl.fromTo(
+              card,
+              { opacity: 0, rotateY: 12, scale: 0.94, transformPerspective: 1000 },
+              { opacity: 1, rotateY: 0, scale: 1, duration: e - Math.max(s, 0), ease: 'power2.out', immediateRender: false },
+              Math.max(s, 0),
+            )
+          })
+
+          nums.forEach((num) => {
+            const left = num.offsetLeft
+            const s = left - W * 0.95
+            const e = left - W * 0.7
+            if (e <= 0) {
+              gsap.set(num, { opacity: 1, x: 0 })
+              return
+            }
+            tl.fromTo(num, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: e - Math.max(s, 0), immediateRender: false }, Math.max(s, 0))
+          })
+
+          st = ScrollTrigger.create({
+            trigger: scope,
+            start: 'top top',
+            end: () => `+=${dist}`,
+            pin: true,
+            scrub: 1,
+            animation: tl,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              setActive(Math.min(CHAPTERS.length - 1, Math.max(0, Math.round(self.progress * (CHAPTERS.length - 1)))))
+            },
+          })
+          stRef.current = st
+        }
+
         const getDist = () => Math.max(0, track.scrollWidth - window.innerWidth)
-
-        const tween = gsap.fromTo(track, { x: 0 }, { x: () => -getDist(), ease: 'none' })
-
-        const st = ScrollTrigger.create({
-          trigger: scope,
-          start: 'top top',
-          end: () => `+=${getDist()}`,
-          pin: true,
-          scrub: 1,
-          animation: tween,
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            setActive(Math.min(CHAPTERS.length - 1, Math.max(0, Math.round(self.progress * (CHAPTERS.length - 1)))))
-          },
-        })
-        stRef.current = st
-
-        gsap.utils.toArray<HTMLElement>('.story-card', scope).forEach((card) => {
-          gsap.fromTo(
-            card,
-            { rotateY: 12, opacity: 0, scale: 0.94 },
-            {
-              rotateY: 0,
-              opacity: 1,
-              scale: 1,
-              ease: 'power3.out',
-              scrollTrigger: {
-                containerAnimation: tween,
-                trigger: card,
-                start: 'left 88%',
-                end: 'left 62%',
-                scrub: true,
-              },
-            },
-          )
-        })
-        gsap.utils.toArray<HTMLElement>('.story-num', scope).forEach((num) => {
-          gsap.fromTo(
-            num,
-            { x: -40, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: 'power3.out',
-              scrollTrigger: { containerAnimation: tween, trigger: num, start: 'left 92%', end: 'left 70%', scrub: true },
-            },
-          )
-        })
 
         if (bgRef.current) {
           gsap.fromTo(
@@ -105,13 +117,35 @@ export default function Storytelling() {
           )
         }
 
-        const refresh = () => ScrollTrigger.refresh()
-        if (document.readyState === 'complete') requestAnimationFrame(refresh)
-        else window.addEventListener('load', refresh)
-        document.fonts?.ready.then(refresh).catch(() => {})
+        // Initial hidden states, then build against settled layout.
+        gsap.set(cards, { opacity: 0, rotateY: 12, scale: 0.94, transformPerspective: 1000 })
+        requestAnimationFrame(() => {
+          build()
+          ScrollTrigger.refresh()
+        })
+
+        const onLoad = () => {
+          build()
+          ScrollTrigger.refresh()
+        }
+        const onResize = () => {
+          clearTimeout(resizeTimer)
+          resizeTimer = setTimeout(onLoad, 150)
+        }
+        if (document.readyState === 'complete') {
+          document.fonts?.ready.then(onLoad).catch(() => {})
+        } else {
+          window.addEventListener('load', onLoad)
+          document.fonts?.ready.then(onLoad).catch(() => {})
+        }
 
         return () => {
-          window.removeEventListener('load', refresh)
+          clearTimeout(resizeTimer)
+          window.removeEventListener('load', onLoad)
+          if (st) {
+            st.kill()
+            st = null
+          }
           stRef.current = null
         }
       })
