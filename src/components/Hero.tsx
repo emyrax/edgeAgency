@@ -153,7 +153,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-90"
       >
         <div className="relative mt-[-6vh] h-[250px] w-[250px] sm:h-[340px] sm:w-[340px] lg:h-[430px] lg:w-[430px]">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(47,98,161,0.26),transparent_66%)]" />
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(29,79,143,0.14),transparent_66%)]" />
           <div className="absolute inset-[-6%] rounded-full border border-frost/10" />
           <ParticleGlobe cameraRef={cameraRef} />
           <p className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.28em] text-muted">
@@ -174,7 +174,7 @@ export default function Hero() {
             </div>
             <div
               className="hero-tag mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-frost"
-              style={{ borderColor: 'rgba(155, 214, 235, 0.2)', background: 'rgba(28,34,47,0.55)' }}
+              style={{ borderColor: 'rgba(22, 51, 84, 0.18)', background: 'rgba(255,255,255,0.6)' }}
             >
               <span className="pulse-ring h-1.5 w-1.5 rounded-full bg-emerald-400" />
               AI-Native Agency
@@ -208,7 +208,7 @@ export default function Hero() {
               <a
                 href="#demo"
                 className="btn-glow group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:scale-105"
-                style={{ boxShadow: 'var(--glow-blue)', border: '1px solid rgba(155,214,235,0.25)' }}
+                style={{ boxShadow: 'var(--glow-blue)', border: '1px solid rgba(255,255,255,0.55)' }}
               >
                 Book a Discovery Call
                 <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -274,7 +274,7 @@ export default function Hero() {
                     >
                       <span
                         className={`h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-500 ${
-                          i === active ? 'bg-frost shadow-[0_0_10px_rgba(155,214,235,0.9)]' : 'bg-muted/30'
+                          i === active ? 'bg-frost shadow-[0_0_10px_rgba(30,111,168,0.55)]' : 'bg-muted/30'
                         }`}
                       />
                       {module}

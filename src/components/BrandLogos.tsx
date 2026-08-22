@@ -72,7 +72,7 @@ export const brandMarks: Record<string, (p?: BrandProps) => JSX.Element> = {
   Zapier: ({ size = 20, className }: BrandProps = {}) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
       <path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" {...base} strokeWidth={1.6} />
-      <circle cx="12" cy="12" r="2.4" fill="#121a26" stroke="currentColor" strokeWidth={1.6} />
+      <circle cx="12" cy="12" r="2.4" fill="#ffffff" stroke="currentColor" strokeWidth={1.6} />
     </svg>
   ),
   Salesforce: ({ size = 20, className }: BrandProps = {}) => (

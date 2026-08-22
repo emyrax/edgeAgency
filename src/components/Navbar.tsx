@@ -32,8 +32,8 @@ export default function Navbar() {
     })
 
     gsap.to(barRef.current, {
-      backgroundColor: 'rgba(18, 26, 38, 0.72)',
-      boxShadow: '0 10px 40px rgba(2, 6, 12, 0.45)',
+      backgroundColor: 'rgba(247, 250, 253, 0.82)',
+      boxShadow: '0 10px 40px rgba(22, 51, 84, 0.12)',
       scrollTrigger: {
         trigger: document.body,
         start: 'top 90%',
@@ -81,10 +81,10 @@ export default function Navbar() {
             width={38}
             height={38}
             className="h-9 w-9 rounded-md object-cover"
-            style={{ filter: 'drop-shadow(0 0 12px rgba(155,214,235,0.6))' }}
+            style={{ filter: 'drop-shadow(0 0 8px rgba(30,111,168,0.3))' }}
           />
           <span className="flex flex-col leading-none">
-            <span className="text-sm font-bold tracking-[0.22em] text-frost drop-shadow-[0_0_10px_rgba(155,214,235,0.35)]">
+            <span className="text-sm font-bold tracking-[0.22em] text-frost">
               THE EDGE
             </span>
             <span className="mt-1 text-[10px] font-semibold tracking-[0.42em] text-muted">A G E N T</span>

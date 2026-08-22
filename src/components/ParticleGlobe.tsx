@@ -145,10 +145,10 @@ function Points() {
     const col = new Float32Array(COUNT * 3)
     const size = new Float32Array(COUNT)
     const palette = [
-      new THREE.Color('#9bd6eb'),
-      new THREE.Color('#2f62a1'),
-      new THREE.Color('#618eaf'),
-      new THREE.Color('#eaf6fb'),
+      new THREE.Color('#16395f'),
+      new THREE.Color('#1d4f8f'),
+      new THREE.Color('#2b6cb0'),
+      new THREE.Color('#4787b8'),
     ]
     const c = new THREE.Color()
     // Fibonacci lattice for even sphere coverage
@@ -210,7 +210,7 @@ function Points() {
         fragmentShader={fragmentShader}
         transparent
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={THREE.NormalBlending}
       />
     </points>
   )
@@ -249,7 +249,7 @@ function Arcs() {
             refs.current[i] = line
           }}
           points={pts}
-          color={i % 2 === 0 ? '#9bd6eb' : '#2f62a1'}
+          color={i % 2 === 0 ? '#1e6fa8' : '#16395f'}
           lineWidth={1.1}
           transparent
           opacity={0.5}
@@ -279,11 +279,11 @@ function Globe() {
       <group ref={spinRef}>
         <mesh>
           <sphereGeometry args={[RADIUS * 0.99, 48, 48]} />
-          <meshBasicMaterial color="#2f62a1" transparent opacity={0.055} />
+          <meshBasicMaterial color="#1d4f8f" transparent opacity={0.07} />
         </mesh>
         <mesh>
           <sphereGeometry args={[RADIUS, 48, 48]} />
-          <meshBasicMaterial color="#8fc9e8" wireframe transparent opacity={0.07} />
+          <meshBasicMaterial color="#4787b8" wireframe transparent opacity={0.12} />
         </mesh>
         <Points />
         <Arcs />

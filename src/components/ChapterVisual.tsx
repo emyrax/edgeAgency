@@ -58,9 +58,9 @@ function PipelineVisual({ accent }: { accent: string }) {
               <span
                 className="relative flex h-8 w-8 items-center justify-center rounded-full border font-mono text-[11px]"
                 style={{
-                  borderColor: stuck ? '#f59e0b' : 'rgba(155,214,235,0.25)',
-                  background: stuck ? 'rgba(245,158,11,0.16)' : 'rgba(28,34,47,0.6)',
-                  color: stuck ? '#fbbf24' : '#a1b0b6',
+                  borderColor: stuck ? '#f59e0b' : 'rgba(22,51,84,0.25)',
+                  background: stuck ? 'rgba(245,158,11,0.16)' : 'rgba(255,255,255,0.75)',
+                  color: stuck ? '#b45309' : '#16233a',
                 }}
               >
                 {i + 1}
@@ -73,7 +73,7 @@ function PipelineVisual({ accent }: { accent: string }) {
               </span>
               <span
                 className="font-mono text-[9px] uppercase tracking-wider"
-                style={{ color: stuck ? '#fbbf24' : '#7b8c98' }}
+                style={{ color: stuck ? '#b45309' : '#5a6b80' }}
               >
                 {step}
               </span>
@@ -94,7 +94,7 @@ function AgentsVisual({ accent }: { accent: string }) {
   return (
     <div className="relative mt-5 h-[86px] rounded-xl border border-frost/10 bg-base/55">
       <svg viewBox="0 0 200 86" className="h-full w-full" aria-hidden>
-        <g stroke="rgba(155,214,235,0.18)" strokeWidth="1">
+        <g stroke="rgba(22,51,84,0.18)" strokeWidth="1">
           <line x1="34" y1="43" x2="98" y2="16" />
           <line x1="34" y1="43" x2="98" y2="70" />
           <line x1="34" y1="43" x2="128" y2="43" />
@@ -112,12 +112,12 @@ function AgentsVisual({ accent }: { accent: string }) {
           [186, 66],
         ].map(([cx, cy], i) => (
           <g key={i}>
-            <circle cx={cx} cy={cy} r="4" fill="rgba(155,214,235,0.5)" />
-            <circle cx={cx} cy={cy} r="7" opacity="0.4" fill="none" stroke="rgba(155,214,235,0.35)" className={i % 2 === 0 ? 'animate-ping' : ''} />
+            <circle cx={cx} cy={cy} r="4" fill="rgba(30,111,168,0.55)" />
+            <circle cx={cx} cy={cy} r="7" opacity="0.4" fill="none" stroke="rgba(30,111,168,0.4)" className={i % 2 === 0 ? 'animate-ping' : ''} />
           </g>
         ))}
-        <circle cx="66" cy="29" r="2" fill="#9bd6eb" className="animate-pulse" />
-        <circle cx="66" cy="57" r="2" fill="#618eaf" className="animate-pulse" style={{ animationDelay: '0.4s' }} />
+        <circle cx="66" cy="29" r="2" fill="#1e6fa8" className="animate-pulse" />
+        <circle cx="66" cy="57" r="2" fill="#4787b8" className="animate-pulse" style={{ animationDelay: '0.4s' }} />
       </svg>
     </div>
   )
@@ -136,7 +136,7 @@ function FlowVisual({ accent }: { accent: string }) {
       <div className="absolute left-[8%] right-[8%] top-1/2 h-px -translate-y-1/2 bg-frost/10" />
       <span
         className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full"
-        style={{ background: accent, boxShadow: `0 0 10px ${accent}`, animation: 'sweep 2.6s ease-in-out infinite' }}
+        style={{ background: accent, boxShadow: `0 0 10px ${accent}66`, animation: 'sweep 2.6s ease-in-out infinite' }}
       />
       <div className="flex h-full items-center justify-between">
         {FLOW_STEPS.map((step, i) => (
@@ -144,7 +144,7 @@ function FlowVisual({ accent }: { accent: string }) {
             key={step.label}
             className="flex flex-col items-center gap-1.5 rounded-lg border border-frost/10 bg-base/70 px-2.5 py-1.5"
           >
-            <step.icon size={13} style={{ color: i === FLOW_STEPS.length - 1 ? accent : '#9bd6eb' }} />
+            <step.icon size={13} style={{ color: i === FLOW_STEPS.length - 1 ? accent : '#1e6fa8' }} />
             <span className="font-mono text-[9px] uppercase tracking-wider text-muted">{step.label}</span>
           </div>
         ))}
@@ -163,7 +163,7 @@ function ProofVisual({ accent }: { accent: string }) {
     <div className="mt-5 grid grid-cols-3 gap-3">
       {rows.map(([label, note, w], i) => (
         <div key={label} className="rounded-lg border border-frost/10 bg-base/60 p-3">
-          <p className="font-mono text-lg font-bold" style={{ color: i === 0 ? accent : '#9bd6eb' }}>
+          <p className="font-mono text-lg font-bold" style={{ color: i === 0 ? accent : '#1e6fa8' }}>
             {label}
           </p>
           <p className="mt-0.5 text-[10px] uppercase tracking-wider text-muted">{note}</p>

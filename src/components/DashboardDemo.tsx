@@ -120,7 +120,7 @@ export default function DashboardDemo() {
         {/* Terminal / dashboard mockup */}
         <div className="relative mt-16" style={{ perspective: 1200 }}>
           {/* lid-open glow */}
-          <div className="pointer-events-none absolute -inset-10 rounded-[3rem] bg-[radial-gradient(circle_at_50%_0%,rgba(47,98,161,0.22),transparent_65%)] blur-2xl" />
+          <div className="pointer-events-none absolute -inset-10 rounded-[3rem] bg-[radial-gradient(circle_at_50%_0%,rgba(29,79,143,0.12),transparent_65%)] blur-2xl" />
 
           <div ref={winRef} className="glass relative overflow-hidden rounded-2xl" style={{ transformStyle: 'preserve-3d' }}>
             {/* Title bar */}

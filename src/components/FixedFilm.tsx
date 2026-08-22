@@ -87,13 +87,13 @@ export default function FixedFilm() {
           playsInline
           preload="auto"
           tabIndex={-1}
-          className="h-full w-full object-cover opacity-75"
+          className="h-full w-full object-cover opacity-[0.38] saturate-[1.15]"
         />
       </div>
       {/* Readability layers */}
-      <div className="absolute inset-0 bg-base-deep/70" />
-      <div className="absolute inset-0 bg-gradient-to-b from-base-deep/90 via-transparent to-base-deep" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#121a26_85%)]" />
+      <div className="absolute inset-0 bg-base/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-base via-base/70 to-base" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#f4f7fa_85%)]" />
       {/* Film grain */}
       <div className="absolute inset-0 opacity-[0.04] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
     </div>

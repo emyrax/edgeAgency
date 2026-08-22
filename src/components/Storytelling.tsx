@@ -205,7 +205,7 @@ export default function Storytelling() {
         ref={bgRef}
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-full items-center justify-center overflow-hidden whitespace-nowrap font-extrabold uppercase lg:flex"
-        style={{ fontSize: 'clamp(4rem, 10vw, 9.5rem)', WebkitTextStroke: '1px rgba(155,214,235,0.14)', color: 'transparent' }}
+        style={{ fontSize: 'clamp(4rem, 10vw, 9.5rem)', WebkitTextStroke: '1px rgba(22,51,84,0.12)', color: 'transparent' }}
       >
         INTELLIGENT SOLUTIONS FOR MODERN BRANDS
       </div>
@@ -233,7 +233,7 @@ export default function Storytelling() {
                 </span>
                 <span
                   className="story-num font-mono text-5xl font-bold"
-                  style={{ color: active === i ? chapter.accent : 'rgba(161,176,182,0.25)' }}
+                  style={{ color: active === i ? chapter.accent : 'rgba(22,51,84,0.18)' }}
                 >
                   {chapter.n}
                 </span>
@@ -253,8 +253,8 @@ export default function Storytelling() {
                       <span
                         className="mt-[7px] h-1 w-1 shrink-0 rounded-full transition-all duration-500"
                         style={{
-                          background: active === i ? chapter.accent : 'rgba(155,214,235,0.45)',
-                          boxShadow: active === i ? `0 0 8px ${chapter.accent}` : 'none',
+                          background: active === i ? chapter.accent : 'rgba(22,51,84,0.25)',
+                          boxShadow: active === i ? `0 0 8px ${chapter.accent}66` : 'none',
                         }}
                       />
                       <span className={active === i ? 'text-frost/85' : undefined}>{line}</span>
@@ -269,7 +269,7 @@ export default function Storytelling() {
                 <div>
                   <div className="font-mono text-4xl font-bold text-frost">
                     {chapter.stat === 0 ? (
-                      <span className="text-frost" style={{ textShadow: '0 0 24px rgba(155,214,235,0.5)' }}>
+                      <span className="text-frost" style={{ textShadow: '0 0 24px rgba(30,111,168,0.35)' }}>
                         zero
                       </span>
                     ) : (
@@ -323,7 +323,7 @@ export default function Storytelling() {
           >
             <span
               className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-frost/15 bg-base-deep/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-frost opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-              style={{ filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.5))' }}
+              style={{ filter: 'drop-shadow(0 4px 12px rgba(22,33,58,0.18))' }}
             >
               {chapter.n} · {chapter.kicker}
             </span>
@@ -331,8 +331,8 @@ export default function Storytelling() {
               className="block h-2 rounded-full transition-all duration-500"
               style={{
                 width: active === i ? 24 : 8,
-                background: active === i ? chapter.accent : 'rgba(155,214,235,0.25)',
-                boxShadow: active === i ? `0 0 14px ${chapter.accent}` : 'none',
+                background: active === i ? chapter.accent : 'rgba(22,51,84,0.25)',
+                boxShadow: active === i ? `0 0 14px ${chapter.accent}66` : 'none',
               }}
             />
           </button>

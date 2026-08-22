@@ -40,7 +40,7 @@ export default function Footer() {
         ref={wordRef}
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-6 -translate-x-1/2 whitespace-nowrap font-extrabold uppercase opacity-[0.05]"
-        style={{ fontSize: 'clamp(3.5rem, 12vw, 10rem)', color: '#9bd6eb' }}
+        style={{ fontSize: 'clamp(3.5rem, 12vw, 10rem)', color: '#16395f' }}
       >
         The Edge Agent
       </div>
@@ -57,7 +57,7 @@ export default function Footer() {
                 width={40}
                 height={40}
                 className="h-10 w-10 rounded-md object-cover"
-                style={{ filter: 'drop-shadow(0 0 12px rgba(155,214,235,0.5))' }}
+                style={{ filter: 'drop-shadow(0 0 8px rgba(30,111,168,0.3))' }}
               />
               <span className="text-sm font-bold tracking-[0.22em] text-frost">THE EDGE AGENT</span>
             </div>
