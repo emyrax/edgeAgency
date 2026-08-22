@@ -45,10 +45,10 @@ export default function BentoCompare() {
         <Reveal className="max-w-2xl">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">04 · The difference</span>
           <h2 className="mt-4 text-3xl font-extrabold uppercase leading-tight text-ink sm:text-5xl">
-            Legacy ops <span className="text-muted">vs</span> <span className="text-frost text-glow">the edge</span>
+            Manual grind <span className="text-muted">vs</span> <span className="text-frost text-glow">the edge</span>
           </h2>
           <p className="mt-5 leading-relaxed text-muted">
-            Same workflows, same policies — one runs on tickets and shoulder-taps, the other runs itself.
+            Same business processes, same customers — one side runs on manual effort, the other runs itself.
           </p>
         </Reveal>
 
@@ -92,12 +92,12 @@ export default function BentoCompare() {
                   <CountUp value={2400} suffix={'+'} className="text-5xl font-extrabold text-ink sm:text-7xl" />
                   <span className="pb-2 text-sm text-muted">hrs / year</span>
                 </div>
-                <p className="mt-2 text-muted">per 40-person startup, once onboarding and access are automated.</p>
+                <p className="mt-2 text-muted">per client team, once support, follow-up and document work are automated.</p>
               </div>
               <div className="grid grid-cols-3 gap-6 border-l border-frost/10 pl-8 lg:pl-12">
                 {[
-                  ['-83%', 'tickets'],
-                  ['+2.1x', 'ship velocity'],
+                  ['-83%', 'manual tasks'],
+                  ['+2.1x', 'response speed'],
                   ['0', 'added headcount'],
                 ].map(([val, label]) => (
                   <div key={label} className="text-center">

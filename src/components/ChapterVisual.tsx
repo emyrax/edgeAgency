@@ -9,10 +9,10 @@ type Props = {
 }
 
 const TICKER_ROWS = [
-  { label: 'gh: prod-deploy', w: 86 },
-  { label: 'okta: saml-sso', w: 62 },
-  { label: 'vpn: corp-wifi', w: 74 },
-  { label: 'slack: #incidents', w: 40 },
+  { label: 'wa: inbound-msg', w: 92 },
+  { label: 'web: live-chat', w: 84 },
+  { label: 'mail: follow-up', w: 71 },
+  { label: 'crm: lead-route', w: 66 },
 ]
 
 const PIPELINE = ['Create', 'Review', 'Approve', 'Provision']

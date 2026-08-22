@@ -33,8 +33,90 @@ export default function Storytelling() {
       const track = trackRef.current
       if (!scope || !track) return
 
-      const isDesktop = window.innerWidth >= 1024
-      if (!isDesktop) {
+      const mm = gsap.matchMedia()
+
+      mm.add('(min-width: 1024px)', () => {
+        const getDist = () => Math.max(0, track.scrollWidth - window.innerWidth)
+
+        const tween = gsap.fromTo(track, { x: 0 }, { x: () => -getDist(), ease: 'none' })
+
+        const st = ScrollTrigger.create({
+          trigger: scope,
+          start: 'top top',
+          end: () => `+=${getDist()}`,
+          pin: true,
+          scrub: 1,
+          animation: tween,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            setActive(Math.min(CHAPTERS.length - 1, Math.max(0, Math.round(self.progress * (CHAPTERS.length - 1)))))
+          },
+        })
+        stRef.current = st
+
+        gsap.utils.toArray<HTMLElement>('.story-card', scope).forEach((card) => {
+          gsap.fromTo(
+            card,
+            { rotateY: 12, opacity: 0, scale: 0.94 },
+            {
+              rotateY: 0,
+              opacity: 1,
+              scale: 1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                containerAnimation: tween,
+                trigger: card,
+                start: 'left 88%',
+                end: 'left 62%',
+                scrub: true,
+              },
+            },
+          )
+        })
+        gsap.utils.toArray<HTMLElement>('.story-num', scope).forEach((num) => {
+          gsap.fromTo(
+            num,
+            { x: -40, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: 'power3.out',
+              scrollTrigger: { containerAnimation: tween, trigger: num, start: 'left 92%', end: 'left 70%', scrub: true },
+            },
+          )
+        })
+
+        if (bgRef.current) {
+          gsap.fromTo(
+            bgRef.current,
+            { xPercent: 16 },
+            {
+              xPercent: -16,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: scope,
+                start: 'top top',
+                end: () => `+=${getDist()}`,
+                scrub: 1,
+                invalidateOnRefresh: true,
+              },
+            },
+          )
+        }
+
+        const refresh = () => ScrollTrigger.refresh()
+        if (document.readyState === 'complete') requestAnimationFrame(refresh)
+        else window.addEventListener('load', refresh)
+        document.fonts?.ready.then(refresh).catch(() => {})
+
+        return () => {
+          window.removeEventListener('load', refresh)
+          stRef.current = null
+        }
+      })
+
+      mm.add('(max-width: 1023px)', () => {
         gsap.utils.toArray<HTMLElement>('.story-card', scope).forEach((el) => {
           gsap.fromTo(
             el,
@@ -55,81 +137,12 @@ export default function Storytelling() {
             { x: 0, opacity: 1, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } },
           )
         })
-        return
+      })
+
+      return () => {
+        mm.revert()
+        stRef.current = null
       }
-
-      const getDist = () => track.scrollWidth - window.innerWidth
-      const tween = gsap.fromTo(track, { x: 0 }, { x: () => -getDist(), ease: 'none' })
-
-      const st = ScrollTrigger.create({
-        trigger: scope,
-        start: 'top top',
-        end: () => `+=${getDist()}`,
-        pin: true,
-        scrub: 1,
-        animation: tween,
-        invalidateOnRefresh: true,
-        anticipatePin: 1,
-        onUpdate: (self) => {
-          setActive(Math.round(self.progress * (CHAPTERS.length - 1)))
-        },
-      })
-      stRef.current = st
-
-      gsap.utils.toArray<HTMLElement>('.story-card', scope).forEach((card) => {
-        gsap.fromTo(
-          card,
-          { rotateY: 12, opacity: 0, scale: 0.94 },
-          {
-            rotateY: 0,
-            opacity: 1,
-            scale: 1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              containerAnimation: tween,
-              trigger: card,
-              start: 'left 88%',
-              end: 'left 62%',
-              scrub: true,
-            },
-          },
-        )
-      })
-      gsap.utils.toArray<HTMLElement>('.story-num', scope).forEach((num) => {
-        gsap.fromTo(
-          num,
-          { x: -40, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            ease: 'power3.out',
-            scrollTrigger: { containerAnimation: tween, trigger: num, start: 'left 92%', end: 'left 70%', scrub: true },
-          },
-        )
-      })
-
-      if (bgRef.current) {
-        gsap.fromTo(
-          bgRef.current,
-          { xPercent: 16 },
-          {
-            xPercent: -16,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: scope,
-              start: 'top top',
-              end: () => `+=${getDist()}`,
-              scrub: 1,
-              invalidateOnRefresh: true,
-            },
-          },
-        )
-      }
-
-      const onLoad = () => ScrollTrigger.refresh()
-      if (document.readyState === 'complete') onLoad()
-      else window.addEventListener('load', onLoad)
-      return () => window.removeEventListener('load', onLoad)
     },
     { scope: sectionRef, dependencies: [] },
   )
@@ -199,6 +212,23 @@ export default function Storytelling() {
               </h3>
               <p className="mt-3 max-w-md leading-relaxed text-muted">{chapter.blurb}</p>
 
+              {chapter.writeup && (
+                <ul className="mt-4 space-y-2">
+                  {chapter.writeup.map((line) => (
+                    <li key={line} className="flex items-start gap-2.5 text-sm leading-snug text-muted">
+                      <span
+                        className="mt-[7px] h-1 w-1 shrink-0 rounded-full transition-all duration-500"
+                        style={{
+                          background: active === i ? chapter.accent : 'rgba(155,214,235,0.45)',
+                          boxShadow: active === i ? `0 0 8px ${chapter.accent}` : 'none',
+                        }}
+                      />
+                      <span className={active === i ? 'text-frost/85' : undefined}>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               {chapter.visual && active === i && <ChapterVisual visual={chapter.visual} accent={chapter.accent} />}
 
               <div className="mt-6 flex items-end justify-between border-t border-frost/10 pt-5">
@@ -230,17 +260,17 @@ export default function Storytelling() {
           <div className="flex h-full flex-col justify-center">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">The pitch</span>
             <h3 className="mt-5 text-3xl font-extrabold uppercase leading-tight text-frost text-glow">
-              Hand us your messiest workflow.
+              Hand us your costliest process.
             </h3>
             <p className="mt-4 max-w-md leading-relaxed text-muted">
-              We&rsquo;ll map it, automate it, and hand back the hours. Book one demo — you&rsquo;ll watch your own ops run
-              itself.
+              We&rsquo;ll map the AI opportunity, automate it, and prove the ROI. Book one discovery call — you&rsquo;ll
+              leave with a plan, not a pitch deck.
             </p>
             <a
               href="#demo"
               className="btn-glow mt-8 inline-flex w-fit items-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-navy px-7 py-3.5 text-sm font-bold text-white"
             >
-              Start the story <ArrowUpRight size={16} />
+              Book a discovery call <ArrowUpRight size={16} />
             </a>
           </div>
         </article>

@@ -113,7 +113,7 @@ export default function Navbar() {
             href="#demo"
             className="btn-glow group hidden items-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-5 py-2 text-sm font-semibold text-white transition-transform duration-300 hover:scale-[1.04] sm:inline-flex"
           >
-            Get Started
+            Book a Call
             <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>
           <button
@@ -153,7 +153,7 @@ export default function Navbar() {
               onClick={closeMenu}
               className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-navy px-4 py-3 text-sm font-semibold text-white"
             >
-              Get Started <ArrowRight size={14} />
+              Book a Call <ArrowRight size={14} />
             </a>
           </motion.nav>
         )}

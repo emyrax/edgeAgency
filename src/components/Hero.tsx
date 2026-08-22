@@ -10,13 +10,11 @@ import concept from '../assets/concept.mp4'
 import { HERO_MODULES } from '../data/content'
 
 const HEADLINE: { text: string; glyph?: boolean; gradient?: boolean }[] = [
-  { text: 'WHERE' },
-  { text: 'DATA' },
+  { text: 'BUILD' },
+  { text: 'THE' },
   { text: '\u2726', glyph: true },
-  { text: 'MEETS' },
+  { text: 'AI-NATIVE', gradient: true },
   { text: 'BUSINESS' },
-  { text: 'WITH' },
-  { text: 'INTELLIGENT', gradient: true },
 ]
 
 const pad = (n: number) => String(n).padStart(3, '0')
@@ -48,7 +46,7 @@ export default function Hero() {
         tl.fromTo(
           '.hero-tag',
           { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, stagger: 0.1 },
+          { y: 0, opacity: 1, duration: 0.6, stagger: 0.08 },
           '-=0.45',
         )
         tl.fromTo(
@@ -113,8 +111,8 @@ export default function Hero() {
         )
       }
       gsap.to(globeRef.current, {
-        yPercent: -16,
-        scale: 1.12,
+        yPercent: -14,
+        scale: 1.08,
         ease: 'none',
         scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom top', scrub: 1 },
       })
@@ -127,7 +125,7 @@ export default function Hero() {
           end: 'bottom top',
           scrub: 0.4,
           onUpdate: (self) => {
-            setActive(Math.min(5, Math.max(0, Math.round(self.progress * (HERO_MODULES.length - 1)))))
+            setActive(Math.min(HERO_MODULES.length - 1, Math.max(0, Math.round(self.progress * (HERO_MODULES.length - 1)))))
           },
         })
       }
@@ -148,110 +146,141 @@ export default function Hero() {
       <div className="pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-primary/30 blur-[110px] animate-bob" />
       <div className="pointer-events-none absolute -right-16 top-1/2 h-96 w-96 rounded-full bg-mid/25 blur-[120px] animate-bob-slow" />
 
+      {/* CENTER BACKDROP — reduced 3D particle sphere behind the content */}
       <div
-        ref={contentRef}
-        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-10 px-6 pb-14 pt-28 lg:grid lg:grid-cols-[1fr,1.15fr,0.9fr] lg:items-center lg:gap-8 lg:pt-24"
+        ref={globeRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-90"
       >
-        {/* LEFT — tag, pill, headline */}
-        <div>
-          <div className="hero-tag font-mono text-xs font-semibold uppercase tracking-[0.3em] text-mid">
-            [ V0.1.3N ]
-          </div>
-          <div
-            className="hero-tag mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-frost"
-            style={{ borderColor: 'rgba(155, 214, 235, 0.2)' }}
-          >
-            <span className="pulse-ring h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            AI Intelligence
-          </div>
-
-          <h1
-            className="mt-7 text-[clamp(2.4rem,6vw,4.8rem)] font-extrabold uppercase leading-[0.96] tracking-tight text-ink"
-            style={{ perspective: 900 }}
-          >
-            {HEADLINE.map((word, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-2 align-top whitespace-pre">
-                <span
-                  className={`hero-word inline-block ${
-                    word.glyph ? 'align-middle text-frost text-glow mx-1' : ''
-                  } ${word.gradient ? 'text-gradient-frost' : ''}`}
-                >
-                  {word.text}
-                  {!word.glyph && '\u00a0'}
-                </span>
-              </span>
-            ))}
-          </h1>
-
-          <p className="hero-tag mt-6 max-w-md text-base leading-relaxed text-muted">
-            The AI-native agency that automates onboarding, access, approvals and routine IT operations — without
-            adding operational headcount.
-          </p>
-        </div>
-
-        {/* CENTER — interactive 3D particle sphere */}
-        <div className="relative mx-auto h-[300px] w-full max-w-[430px] sm:h-[400px] lg:h-[520px] lg:max-w-none">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(47,98,161,0.28),transparent_68%)]" />
-          <div className="absolute inset-0 rounded-full border border-frost/10" />
+        <div className="relative mt-[-6vh] h-[250px] w-[250px] sm:h-[340px] sm:w-[340px] lg:h-[430px] lg:w-[430px]">
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(47,98,161,0.26),transparent_66%)]" />
+          <div className="absolute inset-[-6%] rounded-full border border-frost/10" />
           <ParticleGlobe cameraRef={cameraRef} />
-          <p className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.28em] text-muted">
+          <p className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.28em] text-muted">
             <span className="animate-flow text-frost">●</span> autonomous · live · adaptive
           </p>
         </div>
+      </div>
 
-        {/* RIGHT — glass status card */}
-        <div ref={cardRef} className="relative">
-          <div
-            className="hero-card-inner relative overflow-hidden rounded-2xl p-7 backdrop-blur-2xl"
-            style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', boxShadow: 'var(--glow-blue)' }}
-          >
-            <div className="pointer-events-none absolute inset-0 bg-microgrid opacity-40" />
-            <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-primary/25 blur-[70px]" />
+      <div
+        ref={contentRef}
+        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:pt-28"
+      >
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr),minmax(0,0.65fr)] lg:gap-10">
+          {/* LEFT — tag, pill, headline, subcopy, CTAs */}
+          <div>
+            <div className="hero-tag font-mono text-xs font-semibold uppercase tracking-[0.3em] text-mid">
+              [ V0.1.3N ]
+            </div>
+            <div
+              className="hero-tag mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-frost"
+              style={{ borderColor: 'rgba(155, 214, 235, 0.2)', background: 'rgba(28,34,47,0.55)' }}
+            >
+              <span className="pulse-ring h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              AI-Native Agency
+            </div>
 
-            <div className="relative">
-              {/* Header indicators */}
-              <div className="flex items-center justify-between">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border font-mono text-sm font-bold text-frost"
-                  style={{ borderColor: 'var(--glass-border)' }}
-                >
-                  (A)
+            <h1
+              className="mt-7 max-w-3xl text-[clamp(2.7rem,6.2vw,5.2rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-ink"
+              style={{ perspective: 900 }}
+            >
+              {HEADLINE.map((word, i) => (
+                <span key={i} className="inline-block overflow-hidden pb-2 align-top whitespace-pre">
+                  <span
+                    className={`hero-word inline-block ${
+                      word.glyph ? 'align-middle text-frost text-glow mx-1' : ''
+                    } ${word.gradient ? 'text-gradient-frost' : ''}`}
+                  >
+                    {word.text}
+                    {!word.glyph && '\u00a0'}
+                  </span>
                 </span>
-                <span className="font-mono text-sm font-bold tracking-[0.2em] text-frost" data-glow>
-                  [ {pad(active + 1)} / {pad(6)} ]
-                </span>
-              </div>
+              ))}
+            </h1>
 
-              {/* Active module label */}
-              <div className="mt-4 flex items-center gap-2">
-                <Terminal size={13} className="text-frost" />
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-frost">
-                  {HERO_MODULES[active]}
-                </span>
-              </div>
+            <p className="hero-tag mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              The AI-native agency that takes businesses from experimenting with AI to operating with it — consulting,
+              agents, automation, marketing and custom development, end to end.
+            </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                Autonomous agents run onboarding, access, approvals and provisioning end-to-end — policy-safe,
-                audit-ready, with zero added headcount.
-              </p>
+            {/* CTAs — promoted next to the headline */}
+            <div className="hero-tag mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#demo"
+                className="btn-glow group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:scale-105"
+                style={{ boxShadow: 'var(--glow-blue)', border: '1px solid rgba(155,214,235,0.25)' }}
+              >
+                Book a Discovery Call
+                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+              <button
+                type="button"
+                onClick={() => setShowConcept(true)}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-frost/25 bg-base/40 px-7 py-3.5 text-sm font-semibold text-frost backdrop-blur-md transition-colors duration-300 hover:bg-frost/10"
+              >
+                <Play size={14} className="fill-frost" />
+                Watch Demo
+              </button>
+            </div>
+          </div>
 
-              {/* CTAs */}
-              <div className="mt-7 flex flex-col gap-3">
-                <a
-                  href="#demo"
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:scale-105"
-                  style={{ boxShadow: 'var(--glow-blue)', border: '1px solid rgba(155,214,235,0.25)' }}
-                >
-                  Building with AI
-                  <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setShowConcept(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-frost/25 px-6 py-3.5 text-sm font-semibold text-frost transition-colors duration-300 hover:bg-frost/10"
-                >
-                  <Play size={14} className="fill-frost" />
-                  Watch Demo
-                </button>
+          {/* RIGHT — glass status card */}
+          <div ref={cardRef} className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div
+              className="hero-card-inner relative overflow-hidden rounded-2xl p-7 backdrop-blur-2xl"
+              style={{
+                background: 'var(--glass-bg)',
+                border: '1px solid var(--glass-border)',
+                boxShadow: 'var(--glow-blue)',
+              }}
+            >
+              <div className="pointer-events-none absolute inset-0 bg-microgrid opacity-40" />
+              <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-primary/25 blur-[70px]" />
+
+              <div className="relative">
+                {/* Header indicators */}
+                <div className="flex items-center justify-between">
+                  <span
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border font-mono text-sm font-bold text-frost"
+                    style={{ borderColor: 'var(--glass-border)' }}
+                  >
+                    (A)
+                  </span>
+                  <span className="font-mono text-sm font-bold tracking-[0.2em] text-frost" data-glow>
+                    [ {pad(active + 1)} / {pad(HERO_MODULES.length)} ]
+                  </span>
+                </div>
+
+                {/* Active module label */}
+                <div className="mt-4 flex items-center gap-2">
+                  <Terminal size={13} className="text-frost" />
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-frost">
+                    {HERO_MODULES[active]}
+                  </span>
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed text-muted">
+                  Full-lifecycle delivery from one partner — measurable ROI, governed by design.
+                </p>
+
+                {/* Capability readout — synced to scroll progress */}
+                <ul className="mt-5 space-y-2.5 border-t border-frost/10 pt-5">
+                  {HERO_MODULES.map((module, i) => (
+                    <li
+                      key={module}
+                      className={`flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-500 ${
+                        i === active ? 'text-frost' : 'text-muted/50'
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-500 ${
+                          i === active ? 'bg-frost shadow-[0_0_10px_rgba(155,214,235,0.9)]' : 'bg-muted/30'
+                        }`}
+                      />
+                      {module}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>

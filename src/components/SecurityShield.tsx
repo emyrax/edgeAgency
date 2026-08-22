@@ -41,7 +41,7 @@ export default function SecurityShield() {
   )
 
   return (
-    <section ref={sectionRef} id="resources" className="relative bg-base/55 py-24 backdrop-blur-[2px]">
+    <section ref={sectionRef} id="trust" className="relative bg-base/55 py-24 backdrop-blur-[2px]">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1fr,1.2fr]">
         <div className="relative mx-auto flex w-full max-w-sm items-center justify-center">
           <div className="pulse-ring pointer-events-none absolute inset-6 rounded-full border border-frost/15" />
@@ -83,8 +83,8 @@ export default function SecurityShield() {
               Secure by default. <span className="text-frost text-glow">Audited by design.</span>
             </h2>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">
-              Every action an agent takes is policy-bound, encrypted and written to an immutable audit stream — so
-              automating never means losing control.
+              Role-based access, encryption in transit and at rest, immutable audit logs and human approval on
+              high-impact actions. We collect only the data we need — automating never means losing control.
             </p>
           </Reveal>
 
@@ -107,7 +107,7 @@ export default function SecurityShield() {
 
           <Reveal delay={0.2}>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {['SOC 2 ready', 'GDPR aligned', 'RBAC + SCIM', 'Audit export'].map((tag) => (
+              {['Role-based access', 'Human approval gates', 'Data minimization', 'Audit log export'].map((tag) => (
                 <span key={tag} className="rounded-full border border-frost/15 px-4 py-1.5 text-xs font-medium text-muted">
                   {tag}
                 </span>

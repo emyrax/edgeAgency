@@ -3,10 +3,14 @@ import FixedFilm from './components/FixedFilm'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Storytelling from './components/Storytelling'
+import ServicesGrid from './components/ServicesGrid'
 import DashboardDemo from './components/DashboardDemo'
+import ProcessTimeline from './components/ProcessTimeline'
 import BentoCompare from './components/BentoCompare'
 import Integrations from './components/Integrations'
+import Verticals from './components/Verticals'
 import SecurityShield from './components/SecurityShield'
+import Engagements from './components/Engagements'
 import DemoCTA from './components/DemoCTA'
 import Footer from './components/Footer'
 
@@ -29,10 +33,14 @@ export default function App() {
       <main className="relative z-10">
         <Hero />
         <Storytelling />
+        <ServicesGrid />
         <DashboardDemo />
+        <ProcessTimeline />
         <BentoCompare />
         <Integrations />
+        <Verticals />
         <SecurityShield />
+        <Engagements />
         <DemoCTA />
       </main>
       <Footer />

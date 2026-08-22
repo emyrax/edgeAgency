@@ -1,3 +1,6 @@
+rread  the /asset/edge_agent_docs.docx to full understant the brand 
+ 
+
 Fast-moving startups do not always need a bigger ops team. They need a clearer way to automate onboarding, access requests, approvals, provisioning, and routine IT operations without adding more operational overhead🔥
 
 For Zenith, we designed and built an AI ops automation landing page through our AI-native design-to-build workflow. The website explains how autonomous agents can support IT, HR, and startup workflows through clear product storytelling, integration sections, security signals, comparison blocks, workflow visuals, and a direct demo flow. The result is a product website that makes a complex automation platform feel clear, credible, and ready to scale..

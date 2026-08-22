@@ -3,15 +3,17 @@ import { useGSAP } from '@gsap/react'
 import { motion, useInView } from 'framer-motion'
 import {
   Activity,
+  Bot,
+  Database,
+  Filter,
+  Gauge,
   GitBranch,
   Inbox,
-  Mail,
-  MessagesSquare,
-  Server,
-  ShieldCheck,
+  Megaphone,
+  MessageCircle,
   Sparkles,
+  UserCheck,
   Workflow,
-  Zap,
 } from 'lucide-react'
 import { gsap } from '../lib/gsap'
 import CountUp from './CountUp'
@@ -19,21 +21,22 @@ import Reveal from './Reveal'
 import { useTypewriter } from '../hooks/useTypewriter'
 import { METRICS } from '../data/content'
 
-const PROMPT = `$ edge onboard --role "VP of Engineering" --team platform`
+const PROMPT = `$ edge deploy --agent "support-lead" --channel whatsapp --kb ./company-handbook`
 
 const TASKS = [
-  { label: 'Create GitHub user', detail: 'edge + repo access', icon: GitBranch, status: 'done' },
-  { label: 'Create Grafana user', detail: 'dashboards + alert wiring', icon: Activity, status: 'done' },
-  { label: 'Provision VPN + SSO', detail: 'Okta -> AWS SSO mapping', icon: ShieldCheck, status: 'done' },
-  { label: 'Open Slack channels', detail: '#eng · #ops · #incidents', icon: MessagesSquare, status: 'done' },
-  { label: 'Send welcome kit', detail: 'notion workspace + handbook', icon: Mail, status: 'running' },
-  { label: 'Grant prod deploy access', detail: 'awaiting manager approval', icon: Server, status: 'pending' },
+  { label: 'Connect WhatsApp Business', detail: 'verified · webhook live', icon: MessageCircle, status: 'done' },
+  { label: 'Ingest knowledge base', detail: 'RAG index · 1,240 docs', icon: Database, status: 'done' },
+  { label: 'Wire CRM routing', detail: 'HubSpot pipeline sync', icon: GitBranch, status: 'done' },
+  { label: 'Qualification rules', detail: 'budget · timeline · intent', icon: Filter, status: 'done' },
+  { label: 'Human escalation path', detail: 'high-value leads → founder inbox', icon: UserCheck, status: 'running' },
+  { label: 'Cost guardrails', detail: 'token budget · daily cap', icon: Gauge, status: 'pending' },
 ]
 
 const SIDEBAR = [
   { label: 'Inbox', icon: Inbox, active: true },
+  { label: 'Agents', icon: Bot, active: false },
   { label: 'Automations', icon: Workflow, active: false },
-  { label: 'IT Operations', icon: Server, active: false },
+  { label: 'Campaigns', icon: Megaphone, active: false },
 ]
 
 export default function DashboardDemo() {
@@ -86,14 +89,14 @@ export default function DashboardDemo() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal className="max-w-2xl">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
-            03 · The product
+            02 · The platform
           </span>
           <h2 className="mt-4 text-3xl font-extrabold uppercase leading-tight text-ink sm:text-5xl">
-            One plane. <span className="text-frost text-glow">Every routine op.</span>
+            Agents in production. <span className="text-frost text-glow">Not slideware.</span>
           </h2>
           <p className="mt-5 leading-relaxed text-muted">
-            A single autonomous layer for onboarding, access, approvals and provisioning — watched live, audited by
-            default, expensive to ignore.
+            One operating layer for agents, automations and growth systems — deployed into the tools you already use,
+            monitored and cost-controlled from day one.
           </p>
         </Reveal>
 
@@ -129,7 +132,7 @@ export default function DashboardDemo() {
               </div>
               <div className="mx-auto flex items-center gap-2 rounded-lg bg-base/70 px-4 py-1 font-mono text-[11px] text-muted">
                 <Sparkles size={12} className="text-frost" />
-                the-edge-agent · onboarding.run
+                the-edge-agent · deploy.run
               </div>
               <span className="hidden items-center gap-1.5 rounded-full border border-frost/20 px-2.5 py-1 font-mono text-[10px] text-frost sm:flex">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
@@ -152,8 +155,8 @@ export default function DashboardDemo() {
                   </div>
                 ))}
                 <div className="mt-auto hidden items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted sm:flex">
-                  <Zap size={15} />
-                  Agents 12
+                  <Bot size={15} />
+                  Agents 14
                 </div>
               </aside>
 
@@ -161,12 +164,12 @@ export default function DashboardDemo() {
               <div className="flex-1 bg-base-deep/30 p-5 sm:p-7">
                 <div className="mb-5 flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-frost/20 px-3 py-1 font-mono text-[11px] text-frost">
-                    Onboarding
+                    Support Agent
                   </span>
                   <span className="rounded-full border border-mid/40 px-3 py-1 font-mono text-[11px] text-muted">
-                    VP of Engineering
+                    WhatsApp + Web
                   </span>
-                  <span className="ml-auto font-mono text-[11px] text-muted">req #2841</span>
+                  <span className="ml-auto font-mono text-[11px] text-muted">run #1207</span>
                 </div>
 
                 {/* Prompt */}
@@ -226,7 +229,7 @@ export default function DashboardDemo() {
                 <div className="mt-5 flex items-center justify-between border-t border-frost/10 pt-4 font-mono text-[11px] text-muted">
                   <span className="flex items-center gap-2">
                     <Activity size={13} className="text-frost" />
-                    edge-agent · 12 agents active
+                    edge-agent · 14 agents active
                   </span>
                   <span>all times UTC · audit stream on</span>
                 </div>

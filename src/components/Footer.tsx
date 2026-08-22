@@ -62,7 +62,8 @@ export default function Footer() {
               <span className="text-sm font-bold tracking-[0.22em] text-frost">THE EDGE AGENT</span>
             </div>
             <p className="mt-5 max-w-sm leading-relaxed text-muted">
-              The AI-native agency automating onboarding, access, approvals and IT operations for fast-moving startups.
+              The AI-native agency taking businesses from experimenting with AI to operating with it — consulting,
+              agents, automation, marketing and custom development.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {[Twitter, Github, Linkedin].map((Icon, i) => (
@@ -101,10 +102,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-frost/10 pt-6 font-mono text-[11px] text-muted sm:flex-row">
-          <span>© 2026 The Edge Agent — AI-native agency.</span>
+          <span>© 2026 The Edge Agent — Build the AI-native business.</span>
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-            All systems automated · 99.9% uptime
+            Systems shipping · ROI measured
           </span>
         </div>
       </div>

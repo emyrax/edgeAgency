@@ -33,17 +33,17 @@ export default function Integrations() {
 
       const rows = [row1Ref.current, row2Ref.current, row3Ref.current].filter(Boolean) as HTMLDivElement[]
       gsap.to(rows[0], {
-        yPercent: -10,
+        yPercent: -8,
         ease: 'none',
         scrollTrigger: { trigger: scope, start: 'top bottom', end: 'bottom top', scrub: 1 },
       })
       gsap.to(rows[1], {
-        yPercent: 10,
+        yPercent: 8,
         ease: 'none',
         scrollTrigger: { trigger: scope, start: 'top bottom', end: 'bottom top', scrub: 1 },
       })
       gsap.to(rows[2], {
-        yPercent: -6,
+        yPercent: -5,
         ease: 'none',
         scrollTrigger: { trigger: scope, start: 'top bottom', end: 'bottom top', scrub: 1 },
       })
@@ -68,25 +68,26 @@ export default function Integrations() {
   )
 
   return (
-    <section ref={sectionRef} id="developers" className="relative bg-base/45 py-24 backdrop-blur-[2px]">
+    <section ref={sectionRef} id="integrations" className="relative bg-base/45 py-24 backdrop-blur-[2px]">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
             05 · The ecosystem
           </span>
           <h2 className="mt-4 text-3xl font-extrabold uppercase leading-tight text-ink sm:text-5xl">
-            Plays well with <span className="text-frost text-glow">everything you run</span>
+            Built on the stack <span className="text-frost text-glow">you already trust</span>
           </h2>
           <p className="mt-5 leading-relaxed text-muted">
-            A two-way agent layer over the tools you already pay for. No rip-and-replace — just automation.
+            Frontier AI models, automation infrastructure and your everyday business tools — connected through APIs
+            and webhooks. No rip-and-replace.
           </p>
         </Reveal>
       </div>
 
       <div ref={row1Ref} className="relative mx-auto mt-14 max-w-6xl px-2">
-        <Row items={INTEGRATIONS.slice(0, 5)} speed="38s" />
-        <Row items={INTEGRATIONS.slice(6, 11)} reverse speed="30s" />
-        <Row items={[...INTEGRATIONS.slice(5, 6), ...INTEGRATIONS.slice(11)]} speed="44s" />
+        <Row items={INTEGRATIONS.slice(0, 6)} speed="40s" />
+        <Row items={INTEGRATIONS.slice(6, 12)} reverse speed="32s" />
+        <Row items={INTEGRATIONS.slice(12, 18)} speed="46s" />
       </div>
     </section>
   )

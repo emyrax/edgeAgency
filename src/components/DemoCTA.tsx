@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react'
 import { ArrowRight, CalendarClock, Radar } from 'lucide-react'
 import { gsap } from '../lib/gsap'
 import Reveal from './Reveal'
+import { FUNNEL_STEPS } from '../data/content'
 
 export default function DemoCTA() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -81,15 +82,33 @@ export default function DemoCTA() {
               <Reveal>
                 <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
                   <Radar size={14} className="animate-flow" />
-                  07 · Your move
+                  Your move
                 </span>
                 <h2 className="mt-5 text-4xl font-extrabold uppercase leading-[1.02] text-ink sm:text-6xl">
-                  Watch your ops <span className="text-frost text-glow">run itself</span>
+                  Automate your <span className="text-frost text-glow">most expensive process</span>
                 </h2>
                 <p className="mx-auto mt-5 max-w-lg leading-relaxed text-muted">
-                  A 30-minute live demo. We automate your messiest onboarding flow in real time — and you keep the
-                  playbook.
+                  A 30-minute discovery call. Bring the workflow that costs you the most — we&rsquo;ll map the AI
+                  opportunity, size the ROI and hand you the plan.
                 </p>
+              </Reveal>
+
+              {/* Engagement funnel */}
+              <Reveal delay={0.1}>
+                <div className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-2 gap-y-2">
+                  {FUNNEL_STEPS.map((step, i) => (
+                    <span key={step} className="flex items-center gap-2">
+                      <span
+                        className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider ${
+                          i === 0 ? 'border-frost/40 bg-primary/25 text-frost' : 'border-frost/15 text-muted'
+                        }`}
+                      >
+                        {step}
+                      </span>
+                      {i < FUNNEL_STEPS.length - 1 && <span className="text-frost/40">→</span>}
+                    </span>
+                  ))}
+                </div>
               </Reveal>
 
               <form onSubmit={onSubmit} className="mx-auto mt-10 max-w-xl">
@@ -99,7 +118,7 @@ export default function DemoCTA() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@startup.com"
+                    placeholder="you@company.com"
                     aria-label="Work email"
                     className="w-full flex-1 rounded-xl bg-transparent px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none"
                   />
@@ -107,13 +126,13 @@ export default function DemoCTA() {
                     type="submit"
                     className="btn-glow group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-navy px-6 py-3 text-sm font-bold text-white transition-transform duration-300 hover:scale-[1.03]"
                   >
-                    {sent ? 'Booked · check your inbox' : 'Book a demo'}
+                    {sent ? 'Booked · check your inbox' : 'Book a discovery call'}
                     {!sent && <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />}
                   </button>
                 </div>
                 <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted">
                   <CalendarClock size={13} />
-                  No slideware. No sales script. Live automation only.
+                  No slideware. No sales script. Working systems only.
                 </p>
               </form>
             </div>
