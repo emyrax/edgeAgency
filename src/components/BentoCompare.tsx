@@ -3,7 +3,6 @@ import { useGSAP } from '@gsap/react'
 import { BadgeCheck, CheckCircle2, IdCard, KeyRound, Server, XCircle } from 'lucide-react'
 import { gsap } from '../lib/gsap'
 import Reveal from './Reveal'
-import CountUp from './CountUp'
 import { BENTO } from '../data/content'
 
 const GLYPH_MAP: Record<string, typeof KeyRound> = {
@@ -86,19 +85,21 @@ export default function BentoCompare() {
             <div className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
-                  Hours returned to the team
+                  What changes
                 </p>
-                <div className="mt-3 flex items-end gap-3">
-                  <CountUp value={2400} suffix={'+'} className="text-5xl font-extrabold text-ink sm:text-7xl" />
-                  <span className="pb-2 text-sm text-muted">hrs / year</span>
-                </div>
-                <p className="mt-2 text-muted">per client team, once support, follow-up and document work are automated.</p>
+                <p className="mt-3 max-w-md text-2xl font-extrabold uppercase leading-tight text-ink sm:text-3xl">
+                  Days of manual work become <span className="text-frost">minutes</span>.
+                </p>
+                <p className="mt-2 text-muted">
+                  Once support, follow-up and document work run on agents, those hours stay with your team — every
+                  week.
+                </p>
               </div>
               <div className="grid grid-cols-3 gap-6 border-l border-frost/10 pl-8 lg:pl-12">
                 {[
-                  ['-83%', 'manual tasks'],
-                  ['+2.1x', 'response speed'],
-                  ['0', 'added headcount'],
+                  ['Fewer', 'manual tasks'],
+                  ['Faster', 'response times'],
+                  ['Zero', 'added headcount'],
                 ].map(([val, label]) => (
                   <div key={label} className="text-center">
                     <p className="text-xl font-extrabold text-frost sm:text-2xl">{val}</p>

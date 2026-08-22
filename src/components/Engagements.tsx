@@ -55,7 +55,7 @@ export default function Engagements() {
               }`}
             >
               {plan.featured && (
-                <span className="absolute -top-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-frost/30 bg-primary px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-[0_0_20px_rgba(47,98,161,0.55)]">
+                <span className="absolute -top-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-frost/30 bg-primary px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-[0_0_20px_rgba(29,79,143,0.28)]">
                   <Sparkles size={11} />
                   Most popular
                 </span>

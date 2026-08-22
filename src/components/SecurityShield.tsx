@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../lib/gsap'
 import Reveal from './Reveal'
-import CountUp from './CountUp'
 import { SECURITY_STATS } from '../data/content'
 
 export default function SecurityShield() {
@@ -45,25 +44,25 @@ export default function SecurityShield() {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1fr,1.2fr]">
         <div className="relative mx-auto flex w-full max-w-sm items-center justify-center">
           <div className="pulse-ring pointer-events-none absolute inset-6 rounded-full border border-frost/15" />
-          <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(47,98,161,0.22),transparent_66%)]" />
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(29,79,143,0.12),transparent_66%)]" />
           <svg viewBox="0 0 48 52" className="relative w-52 text-frost" aria-hidden>
             <path
               ref={shieldPathRef}
               d="M24 2 L40 7 V22 C40 34 33 42 24 47 C15 42 8 34 8 22 V7 Z"
-              fill="rgba(47,98,161,0.14)"
+              fill="rgba(29,79,143,0.1)"
               stroke="currentColor"
               strokeWidth="2"
               strokeLinejoin="round"
               pathLength={1}
               strokeDasharray="1"
               strokeDashoffset={1}
-              style={{ filter: 'drop-shadow(0 0 14px rgba(155,214,235,0.55))' }}
+              style={{ filter: 'drop-shadow(0 0 14px rgba(30,111,168,0.3))' }}
             />
             <path
               ref={checkPathRef}
               d="M17 25.5 22.5 31 32 19.5"
               fill="none"
-              stroke="#9bd6eb"
+              stroke="#1e6fa8"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -90,16 +89,10 @@ export default function SecurityShield() {
 
           <div className="mt-10 grid grid-cols-3 gap-4" style={{ perspective: 900 }}>
             {SECURITY_STATS.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.12} y={34} rotation={i === 1 ? 1.5 : -1.5}>
+              <Reveal key={s.stat} delay={i * 0.12} y={34} rotation={i === 1 ? 1.5 : -1.5}>
                 <div className="glass rounded-2xl p-5 text-center">
-                  <CountUp
-                    value={s.value}
-                    suffix={s.suffix}
-                    decimals={s.decimals}
-                    className="text-2xl font-extrabold text-frost sm:text-3xl"
-                  />
-                  <p className="mt-2 text-sm font-semibold text-ink">{s.label}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted">{s.note}</p>
+                  <p className="text-base font-extrabold text-frost sm:text-lg">{s.stat}</p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-muted">{s.note}</p>
                 </div>
               </Reveal>
             ))}

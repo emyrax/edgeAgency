@@ -63,7 +63,7 @@ export default function ServicesGrid() {
               <div key={service.id} className="service-card gradient-card group flex flex-col rounded-2xl p-7">
                 <div className="flex items-center justify-between">
                   <span
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-frost/20 bg-primary/15 text-frost transition-all duration-300 group-hover:border-frost/40 group-hover:shadow-[0_0_18px_rgba(155,214,235,0.35)]"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-frost/20 bg-primary/15 text-frost transition-all duration-300 group-hover:border-frost/40 group-hover:shadow-[0_0_18px_rgba(30,111,168,0.25)]"
                   >
                     <Glyph size={20} />
                   </span>
@@ -79,7 +79,7 @@ export default function ServicesGrid() {
                 <ul className="mt-5 flex flex-col gap-2.5 border-t border-frost/10 pt-5">
                   {service.points.map((point) => (
                     <li key={point} className="flex items-start gap-2.5 text-sm text-muted">
-                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-frost/70 shadow-[0_0_6px_rgba(155,214,235,0.8)]" />
+                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-frost/70 shadow-[0_0_6px_rgba(30,111,168,0.45)]" />
                       {point}
                     </li>
                   ))}

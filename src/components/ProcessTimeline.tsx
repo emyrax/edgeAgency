@@ -68,14 +68,14 @@ export default function ProcessTimeline() {
           <div className="absolute left-0 right-0 top-[26px] hidden h-px bg-frost/10 lg:block">
             <div
               ref={lineRef}
-              className="h-full w-full bg-gradient-to-r from-frost via-primary to-mid shadow-[0_0_12px_rgba(155,214,235,0.5)]"
+              className="h-full w-full bg-gradient-to-r from-frost via-primary to-mid shadow-[0_0_12px_rgba(30,111,168,0.35)]"
             />
           </div>
 
           <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-4">
             {PROCESS_STEPS.map((step) => (
               <li key={step.n} className="process-step relative flex flex-col items-center text-center lg:items-start lg:text-left">
-                <div className="relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-frost/25 bg-base-deep font-mono text-sm font-bold text-frost shadow-[0_0_20px_rgba(47,98,161,0.35)]">
+                <div className="relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-frost/25 bg-base-deep font-mono text-sm font-bold text-frost shadow-[0_0_20px_rgba(29,79,143,0.18)]">
                   {step.n}
                 </div>
                 <h3 className="mt-5 text-base font-bold uppercase tracking-wide text-ink">{step.title}</h3>

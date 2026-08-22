@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { useGSAP } from '@gsap/react'
 import { ArrowRight, CalendarClock, Radar } from 'lucide-react'
 import { gsap } from '../lib/gsap'
@@ -9,8 +9,6 @@ export default function DemoCTA() {
   const sectionRef = useRef<HTMLElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
-  const spark1Ref = useRef<HTMLSpanElement>(null)
-  const spark2Ref = useRef<HTMLSpanElement>(null)
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
 
@@ -42,8 +40,6 @@ export default function DemoCTA() {
           },
         )
       }
-      gsap.to(spark1Ref.current, { rotate: 360, duration: 14, repeat: -1, ease: 'none' })
-      gsap.to(spark2Ref.current, { rotate: -360, duration: 18, repeat: -1, ease: 'none' })
     },
     { scope: sectionRef },
   )
@@ -61,14 +57,6 @@ export default function DemoCTA() {
             ref={glowRef}
             className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-gradient-to-r from-primary/50 via-mid/40 to-frost/30 blur-2xl"
           />
-
-          {/* Orbiting sparks */}
-          <span ref={spark1Ref} className="pointer-events-none absolute left-6 top-6 z-10 text-frost" style={{ '--orbit-r': '30px' } as CSSProperties}>
-            <span className="block text-lg">✦</span>
-          </span>
-          <span ref={spark2Ref} className="pointer-events-none absolute bottom-8 right-8 z-10 text-mid" style={{ '--orbit-r': '38px' } as CSSProperties}>
-            <span className="block text-xl">✦</span>
-          </span>
 
           <div
             ref={panelRef}

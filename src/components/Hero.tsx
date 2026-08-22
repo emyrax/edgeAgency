@@ -9,15 +9,12 @@ import ParticleGlobe from './ParticleGlobe'
 import concept from '../assets/concept.mp4'
 import { HERO_MODULES } from '../data/content'
 
-const HEADLINE: { text: string; glyph?: boolean; gradient?: boolean }[] = [
+const HEADLINE: { text: string; gradient?: boolean }[] = [
   { text: 'BUILD' },
   { text: 'THE' },
-  { text: '\u2726', glyph: true },
   { text: 'AI-NATIVE', gradient: true },
   { text: 'BUSINESS' },
 ]
-
-const pad = (n: number) => String(n).padStart(3, '0')
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -152,14 +149,11 @@ export default function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-90"
       >
-        <div className="relative mt-[-6vh] h-[250px] w-[250px] sm:h-[340px] sm:w-[340px] lg:h-[430px] lg:w-[430px]">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(29,79,143,0.14),transparent_66%)]" />
-          <div className="absolute inset-[-6%] rounded-full border border-frost/10" />
-          <ParticleGlobe cameraRef={cameraRef} />
-          <p className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.28em] text-muted">
-            <span className="animate-flow text-frost">●</span> autonomous · live · adaptive
-          </p>
-        </div>
+          <div className="relative mt-[-6vh] h-[250px] w-[250px] sm:h-[340px] sm:w-[340px] lg:h-[430px] lg:w-[430px]">
+            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(29,79,143,0.14),transparent_66%)]" />
+            <div className="absolute inset-[-6%] rounded-full border border-frost/10" />
+            <ParticleGlobe cameraRef={cameraRef} />
+          </div>
       </div>
 
       <div
@@ -169,9 +163,6 @@ export default function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr),minmax(0,0.65fr)] lg:gap-10">
           {/* LEFT — tag, pill, headline, subcopy, CTAs */}
           <div>
-            <div className="hero-tag font-mono text-xs font-semibold uppercase tracking-[0.3em] text-mid">
-              [ V0.1.3N ]
-            </div>
             <div
               className="hero-tag mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-frost"
               style={{ borderColor: 'rgba(22, 51, 84, 0.18)', background: 'rgba(255,255,255,0.6)' }}
@@ -187,12 +178,10 @@ export default function Hero() {
               {HEADLINE.map((word, i) => (
                 <span key={i} className="inline-block overflow-hidden pb-2 align-top whitespace-pre">
                   <span
-                    className={`hero-word inline-block ${
-                      word.glyph ? 'align-middle text-frost text-glow mx-1' : ''
-                    } ${word.gradient ? 'text-gradient-frost' : ''}`}
+                    className={`hero-word inline-block ${word.gradient ? 'text-gradient-frost' : ''}`}
                   >
                     {word.text}
-                    {!word.glyph && '\u00a0'}
+                    {'\u00a0'}
                   </span>
                 </span>
               ))}
@@ -238,21 +227,8 @@ export default function Hero() {
               <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-primary/25 blur-[70px]" />
 
               <div className="relative">
-                {/* Header indicators */}
-                <div className="flex items-center justify-between">
-                  <span
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border font-mono text-sm font-bold text-frost"
-                    style={{ borderColor: 'var(--glass-border)' }}
-                  >
-                    (A)
-                  </span>
-                  <span className="font-mono text-sm font-bold tracking-[0.2em] text-frost" data-glow>
-                    [ {pad(active + 1)} / {pad(HERO_MODULES.length)} ]
-                  </span>
-                </div>
-
                 {/* Active module label */}
-                <div className="mt-4 flex items-center gap-2">
+                <div className="flex items-center gap-2">
                   <Terminal size={13} className="text-frost" />
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-frost">
                     {HERO_MODULES[active]}

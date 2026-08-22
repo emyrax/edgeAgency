@@ -101,12 +101,8 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-frost/10 pt-6 font-mono text-[11px] text-muted sm:flex-row">
+        <div className="mt-14 flex justify-center border-t border-frost/10 pt-6 font-mono text-[11px] text-muted">
           <span>© 2026 The Edge Agent — Build the AI-native business.</span>
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-            Systems shipping · ROI measured
-          </span>
         </div>
       </div>
     </footer>

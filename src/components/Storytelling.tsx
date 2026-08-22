@@ -3,22 +3,7 @@ import { useGSAP } from '@gsap/react'
 import { ArrowUpRight } from 'lucide-react'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import { CHAPTERS } from '../data/content'
-import CountUp from './CountUp'
 import ChapterVisual from './ChapterVisual'
-
-const GLYPHS: Record<number, string> = {
-  0: '\u2197',
-  1: '\u2022',
-  2: '\u2261',
-  3: '\u2325',
-  4: '\u2728',
-  5: '\u25CF',
-  6: '\u2605',
-  7: '\u2192',
-  8: '\u21D2',
-  9: '\u2606',
-  10: '\u221E',
-}
 
 export default function Storytelling() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -267,16 +252,8 @@ export default function Storytelling() {
 
               <div className="mt-6 flex items-end justify-between border-t border-frost/10 pt-5">
                 <div>
-                  <div className="font-mono text-4xl font-bold text-frost">
-                    {chapter.stat === 0 ? (
-                      <span className="text-frost" style={{ textShadow: '0 0 24px rgba(30,111,168,0.35)' }}>
-                        zero
-                      </span>
-                    ) : (
-                      <CountUp value={chapter.stat} suffix={chapter.statSuffix} />
-                    )}
-                  </div>
-                  <p className="mt-1 text-xs text-muted">{GLYPHS[i]} chapter beat</p>
+                  <div className="font-mono text-xl font-bold text-frost sm:text-2xl">{chapter.statLine}</div>
+                  <p className="mt-1 text-xs text-muted">{chapter.statNote}</p>
                 </div>
                 <div
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-frost/20 text-frost transition-transform duration-500 group-hover:rotate-45"

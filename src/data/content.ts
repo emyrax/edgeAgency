@@ -15,10 +15,10 @@ export const HERO_MODULES = [
 ]
 
 export const METRICS = [
-  { value: 90, suffix: '%', label: 'Routine work automated', note: 'handled by agents end-to-end' },
-  { value: 10, suffix: 'h', label: 'Saved per week', note: 'per team on repetitive processes' },
-  { value: 5, suffix: 'm', label: 'Lead response time', note: 'down from hours or days' },
-  { value: 2, suffix: 'x', label: 'Output velocity', note: 'without added headcount' },
+  { stat: 'Hours → minutes', label: 'Lead response', note: 'first reply while others queue' },
+  { stat: 'Whole workflows', label: 'Run by agents', note: 'end-to-end, not just assisted' },
+  { stat: 'Weekly hours back', label: 'Per team', note: 'reclaimed from repetitive work' },
+  { stat: 'Compounding output', label: 'More velocity', note: 'without added headcount' },
 ]
 
 export type Chapter = {
@@ -27,8 +27,8 @@ export type Chapter = {
   title: string
   blurb: string
   writeup?: string[]
-  stat: number
-  statSuffix: string
+  statLine: string
+  statNote: string
   accent: string
   visual?: 'ticker' | 'pipeline' | 'agents' | 'flow' | 'proof'
 }
@@ -40,9 +40,9 @@ export const CHAPTERS: Chapter[] = [
     title: 'AI matters. Adoption stalls.',
     blurb:
       'Most businesses know AI is important. They stall anyway — stuck identifying use cases, wiring AI into real workflows, managing data safely and proving the return.',
-    stat: 70,
-    statSuffix: '%',
-    accent: '#58697c',
+    statLine: 'Most teams',
+    statNote: 'stall between knowing and operating',
+    accent: '#64748b',
   },
   {
     n: '02',
@@ -50,9 +50,9 @@ export const CHAPTERS: Chapter[] = [
     title: 'Repetitive work eats the margin.',
     blurb:
       'Support queues, lead follow-up, document processing, reporting. Manual processes quietly burn the hours your team never gets back.',
-    stat: 40,
-    statSuffix: '%',
-    accent: '#2f4d77',
+    statLine: 'Hours daily',
+    statNote: 'burned on repetitive work',
+    accent: '#16395f',
   },
   {
     n: '03',
@@ -65,9 +65,9 @@ export const CHAPTERS: Chapter[] = [
       'Every silent hour quietly taxes retention and renewals.',
       'Response time is a revenue metric now.',
     ],
-    stat: 78,
-    statSuffix: '%',
-    accent: '#2f62a1',
+    statLine: 'Minutes matter',
+    statNote: 'buyers reward the first reply',
+    accent: '#1d4f8f',
     visual: 'ticker',
   },
   {
@@ -81,9 +81,9 @@ export const CHAPTERS: Chapter[] = [
       'Handoffs hide in inboxes, chats and spreadsheets.',
       'Every seam is a place work stalls or disappears.',
     ],
-    stat: 12,
-    statSuffix: ' tools avg.',
-    accent: '#618eaf',
+    statLine: 'Tool sprawl',
+    statNote: 'work hides in the seams',
+    accent: '#2b6cb0',
     visual: 'pipeline',
   },
   {
@@ -97,9 +97,9 @@ export const CHAPTERS: Chapter[] = [
       'Data readiness sets the ceiling on what AI can touch.',
       'Without governance, cost and risk balloon quietly.',
     ],
-    stat: 92,
-    statSuffix: '%',
-    accent: '#58697c',
+    statLine: 'Pilots ≠ prod',
+    statNote: 'experimenting is not operating',
+    accent: '#64748b',
   },
   {
     n: '06',
@@ -112,9 +112,9 @@ export const CHAPTERS: Chapter[] = [
       'One accountable team from discovery to productization.',
       'Systems compound into reusable assets over time.',
     ],
-    stat: 6,
-    statSuffix: '-step lifecycle',
-    accent: '#9bd6eb',
+    statLine: 'One team',
+    statNote: 'discover through productize',
+    accent: '#1e6fa8',
     visual: 'agents',
   },
   {
@@ -128,9 +128,9 @@ export const CHAPTERS: Chapter[] = [
       'They execute end-to-end, not just converse.',
       'Escalation rules keep humans in command.',
     ],
-    stat: 24,
-    statSuffix: '/7',
-    accent: '#618eaf',
+    statLine: 'Always on',
+    statNote: 'agents reason, then act',
+    accent: '#2b6cb0',
     visual: 'flow',
   },
   {
@@ -144,9 +144,9 @@ export const CHAPTERS: Chapter[] = [
       'Leads routed across CRM, email and chat instantly.',
       'APIs and webhooks replace copy-paste labor.',
     ],
-    stat: 0,
-    statSuffix: ' manual handoffs',
-    accent: '#618eaf',
+    statLine: 'Zero re-keying',
+    statNote: 'APIs replace copy-paste',
+    accent: '#2b6cb0',
   },
   {
     n: '09',
@@ -159,9 +159,9 @@ export const CHAPTERS: Chapter[] = [
       'One idea becomes a full multi-channel content system.',
       'Personalized outreach without headcount growth.',
     ],
-    stat: 3,
-    statSuffix: 'x output',
-    accent: '#2f62a1',
+    statLine: 'Compounding',
+    statNote: 'systems, not one-off campaigns',
+    accent: '#1d4f8f',
   },
   {
     n: '10',
@@ -174,9 +174,9 @@ export const CHAPTERS: Chapter[] = [
       'Human approval gates for high-impact steps.',
       'Strict data minimization and retention rules.',
     ],
-    stat: 100,
-    statSuffix: '%',
-    accent: '#2f4d77',
+    statLine: 'By design',
+    statNote: 'governed, audited, safe',
+    accent: '#16395f',
   },
   {
     n: '11',
@@ -184,9 +184,9 @@ export const CHAPTERS: Chapter[] = [
     title: 'Build the AI-native business.',
     blurb:
       'Bring us your most expensive, repetitive process. We\u2019ll map it, automate it and prove the ROI — starting with one discovery call.',
-    stat: 1,
-    statSuffix: ' call',
-    accent: '#9bd6eb',
+    statLine: 'One call',
+    statNote: 'to start',
+    accent: '#1e6fa8',
     visual: 'proof',
   },
 ]
@@ -370,9 +370,9 @@ export const BENTO = [
 ]
 
 export const SECURITY_STATS = [
-  { value: 100, decimals: 0, suffix: '%', label: 'Audit coverage', note: 'traceable agent actions' },
-  { value: 256, decimals: 0, suffix: '-bit', label: 'AES', note: 'encryption at rest' },
-  { value: 24, decimals: 0, suffix: '/7', label: 'Monitoring', note: 'cost & accuracy guardrails' },
+  { stat: 'Every action logged', note: 'immutable audit trail' },
+  { stat: 'Encrypted end-to-end', note: 'in transit and at rest' },
+  { stat: 'Human approval gates', note: 'on high-impact actions' },
 ]
 
 export const FOOTER_LINKS = [

@@ -16,7 +16,7 @@ import {
   Workflow,
 } from 'lucide-react'
 import { gsap } from '../lib/gsap'
-import CountUp from './CountUp'
+
 import Reveal from './Reveal'
 import { useTypewriter } from '../hooks/useTypewriter'
 import { METRICS } from '../data/content'
@@ -104,13 +104,7 @@ export default function DashboardDemo() {
         <div ref={metricsRef} className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4" style={{ perspective: 900 }}>
           {METRICS.map((m) => (
             <div key={m.label} className="glass rounded-2xl p-6">
-              <div className="flex items-center justify-between">
-                <CountUp value={m.value} suffix={m.suffix} className="text-4xl font-extrabold text-frost" />
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                </span>
-              </div>
+              <p className="text-xl font-extrabold text-frost sm:text-2xl">{m.stat}</p>
               <p className="mt-3 text-sm font-semibold text-ink">{m.label}</p>
               <p className="mt-1 text-xs text-muted">{m.note}</p>
             </div>
@@ -132,12 +126,8 @@ export default function DashboardDemo() {
               </div>
               <div className="mx-auto flex items-center gap-2 rounded-lg bg-base/70 px-4 py-1 font-mono text-[11px] text-muted">
                 <Sparkles size={12} className="text-frost" />
-                the-edge-agent · deploy.run
+                the-edge-agent · console
               </div>
-              <span className="hidden items-center gap-1.5 rounded-full border border-frost/20 px-2.5 py-1 font-mono text-[10px] text-frost sm:flex">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                live
-              </span>
             </div>
 
             <div className="flex min-h-[380px] flex-col sm:flex-row">
@@ -169,7 +159,7 @@ export default function DashboardDemo() {
                   <span className="rounded-full border border-mid/40 px-3 py-1 font-mono text-[11px] text-muted">
                     WhatsApp + Web
                   </span>
-                  <span className="ml-auto font-mono text-[11px] text-muted">run #1207</span>
+                  <span className="ml-auto font-mono text-[11px] text-muted">Support inbox</span>
                 </div>
 
                 {/* Prompt */}
