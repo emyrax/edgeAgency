@@ -136,12 +136,12 @@ export default function DashboardDemo() {
                 {SIDEBAR.map((item) => (
                   <div
                     key={item.label}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                    className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm transition-colors sm:gap-3 sm:px-3 ${
                       item.active ? 'bg-primary/25 text-frost' : 'text-muted hover:bg-frost/5 hover:text-ink'
                     }`}
                   >
                     <item.icon size={15} />
-                    {item.label}
+                    <span className="hidden sm:inline">{item.label}</span>
                   </div>
                 ))}
                 <div className="mt-auto hidden items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted sm:flex">

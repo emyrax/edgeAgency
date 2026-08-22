@@ -95,7 +95,7 @@ export default function BentoCompare() {
                   week.
                 </p>
               </div>
-              <div className="grid grid-cols-3 gap-6 border-l border-frost/10 pl-8 lg:pl-12">
+              <div className="grid w-full grid-cols-1 gap-4 border-l-0 pl-0 text-center sm:grid-cols-3 sm:gap-6 sm:pl-8 lg:w-auto lg:border-l lg:border-frost/10 lg:pl-12">
                 {[
                   ['Fewer', 'manual tasks'],
                   ['Faster', 'response times'],

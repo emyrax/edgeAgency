@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { ArrowUpRight } from 'lucide-react'
 import { gsap, ScrollTrigger } from '../lib/gsap'
@@ -11,6 +11,14 @@ export default function Storytelling() {
   const bgRef = useRef<HTMLDivElement>(null)
   const stRef = useRef<ScrollTrigger | null>(null)
   const [active, setActive] = useState(0)
+  const [isDesktop, setIsDesktop] = useState(() => (typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true))
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => setIsDesktop(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   useGSAP(
     () => {
@@ -183,7 +191,7 @@ export default function Storytelling() {
     <section
       ref={sectionRef}
       id="solutions"
-      className="story-section relative overflow-hidden bg-base/45 py-16 backdrop-blur-[2px] lg:h-[min(100svh,46rem)] lg:py-0"
+      className="story-section relative bg-base/45 py-16 backdrop-blur-[2px] lg:h-[min(100svh,46rem)] lg:overflow-hidden lg:py-0"
     >
       {/* Giant scrolling background line */}
       <div
@@ -196,7 +204,9 @@ export default function Storytelling() {
       </div>
 
       <div ref={trackRef} className="relative z-10 flex flex-col gap-8 px-6 sm:px-10 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-10 lg:px-16">
-        {CHAPTERS.map((chapter, i) => (
+        {CHAPTERS.map((chapter, i) => {
+          const isCardActive = isDesktop ? active === i : true
+          return (
           <article
             key={chapter.n}
             data-chapter={i}
@@ -205,12 +215,12 @@ export default function Storytelling() {
           >
             <div
               className="pointer-events-none absolute -inset-8 rounded-[2rem] opacity-40 blur-3xl transition-opacity duration-500"
-              style={{ background: `radial-gradient(circle, ${chapter.accent}33, transparent 70%)`, opacity: active === i ? 0.9 : 0.4 }}
+              style={{ background: `radial-gradient(circle, ${chapter.accent}33, transparent 70%)`, opacity: isCardActive ? 0.9 : 0.4 }}
             />
             <div className="glass relative overflow-hidden rounded-3xl p-7 transition-colors duration-500 lg:p-8">
               <div
                 className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-frost/40 to-transparent"
-                style={{ opacity: active === i ? 1 : 0.35 }}
+                 style={{ opacity: isCardActive ? 1 : 0.35 }}
               />
               <div className="flex items-center justify-between">
                 <span className="story-kicker font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
@@ -218,14 +228,14 @@ export default function Storytelling() {
                 </span>
                 <span
                   className="story-num font-mono text-5xl font-bold"
-                  style={{ color: active === i ? chapter.accent : 'rgba(22,51,84,0.18)' }}
+                  style={{ color: isCardActive ? chapter.accent : 'rgba(22,51,84,0.18)' }}
                 >
                   {chapter.n}
                 </span>
               </div>
 
               <h3 className="mt-5 text-2xl font-extrabold uppercase leading-tight text-ink transition-colors duration-500"
-                style={active === i ? { textShadow: `0 0 28px ${chapter.accent}55` } : undefined}
+                style={isCardActive ? { textShadow: `0 0 28px ${chapter.accent}55` } : undefined}
               >
                 {chapter.title}
               </h3>
@@ -238,17 +248,17 @@ export default function Storytelling() {
                       <span
                         className="mt-[7px] h-1 w-1 shrink-0 rounded-full transition-all duration-500"
                         style={{
-                          background: active === i ? chapter.accent : 'rgba(22,51,84,0.25)',
-                          boxShadow: active === i ? `0 0 8px ${chapter.accent}66` : 'none',
+                          background: isCardActive ? chapter.accent : 'rgba(22,51,84,0.25)',
+                          boxShadow: isCardActive ? `0 0 8px ${chapter.accent}66` : 'none',
                         }}
                       />
-                      <span className={active === i ? 'text-frost/85' : undefined}>{line}</span>
+                      <span className={isCardActive ? 'text-frost/85' : undefined}>{line}</span>
                     </li>
                   ))}
                 </ul>
               )}
 
-              {chapter.visual && active === i && <ChapterVisual visual={chapter.visual} accent={chapter.accent} />}
+              {chapter.visual && (isDesktop ? active === i : true) && <ChapterVisual visual={chapter.visual} accent={chapter.accent} />}
 
               <div className="mt-6 flex items-end justify-between border-t border-frost/10 pt-5">
                 <div>
@@ -257,14 +267,15 @@ export default function Storytelling() {
                 </div>
                 <div
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-frost/20 text-frost transition-transform duration-500 group-hover:rotate-45"
-                  style={{ background: active === i ? `${chapter.accent}1f` : undefined }}
+                  style={{ background: isCardActive ? `${chapter.accent}1f` : undefined }}
                 >
                   <ArrowUpRight size={18} />
                 </div>
               </div>
             </div>
           </article>
-        ))}
+          )
+        })}
 
         {/* Closing card */}
         <article className="glass relative w-full shrink-0 rounded-3xl p-7 lg:w-[min(76vw,540px)] lg:p-8">
@@ -288,7 +299,7 @@ export default function Storytelling() {
       </div>
 
       {/* Chapter progress rail — clickable on all breakpoints */}
-      <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-frost/10 bg-base/70 px-4 py-2 backdrop-blur-md lg:bottom-8">
+      <div className="sticky bottom-4 z-20 mx-auto mt-8 flex w-fit items-center gap-2 rounded-full border border-frost/10 bg-base/70 px-4 py-2 backdrop-blur-md lg:absolute lg:bottom-8 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2">
         {CHAPTERS.map((chapter, i) => (
           <button
             key={chapter.n}
@@ -296,7 +307,7 @@ export default function Storytelling() {
             onClick={() => goToChapter(i)}
             aria-label={`Go to chapter ${chapter.n}: ${chapter.kicker}`}
             aria-current={active === i ? 'true' : undefined}
-            className="group relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-transform duration-200 hover:scale-125"
+            className="group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-transform duration-200 hover:scale-125 sm:h-6 sm:w-6"
           >
             <span
               className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-frost/15 bg-base-deep/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-frost opacity-0 transition-opacity duration-200 group-hover:opacity-100"

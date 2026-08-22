@@ -108,7 +108,7 @@ export default function DemoCTA() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
                     aria-label="Work email"
-                    className="w-full flex-1 rounded-xl bg-transparent px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none"
+                    className="w-full flex-1 rounded-xl bg-transparent px-4 py-3 text-base text-ink placeholder:text-muted focus:outline-none sm:text-sm"
                   />
                   <button
                     type="submit"

@@ -6,6 +6,10 @@ import { SECURITY_STATS } from '../data/content'
 
 export default function SecurityShield() {
   const sectionRef = useRef<HTMLElement>(null)
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const glowRef = useRef<HTMLDivElement>(null)
+  const ringRef = useRef<HTMLDivElement>(null)
+  const scanRef = useRef<HTMLDivElement>(null)
   const shieldPathRef = useRef<SVGPathElement>(null)
   const checkPathRef = useRef<SVGPathElement>(null)
 
@@ -35,6 +39,59 @@ export default function SecurityShield() {
           },
         )
       }
+
+      // Cursor interaction: shield tilts toward the pointer, glow tracks it,
+      // pulse ring counter-drifts for depth, scan beam sweeps with cursor Y.
+      const mm = gsap.matchMedia()
+      mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+        const wrap = wrapRef.current
+        const svg = wrap?.querySelector('svg')
+        const glow = glowRef.current
+        const ring = ringRef.current
+        const scan = scanRef.current
+        if (!wrap || !svg || !glow || !ring || !scan) return
+
+        gsap.set(svg, { transformPerspective: 620 })
+        gsap.set(scan, { autoAlpha: 0 })
+
+        const rX = gsap.quickTo(svg, 'rotationX', { duration: 0.55, ease: 'power3.out' })
+        const rY = gsap.quickTo(svg, 'rotationY', { duration: 0.55, ease: 'power3.out' })
+        const gX = gsap.quickTo(glow, 'x', { duration: 0.65, ease: 'power3.out' })
+        const gY = gsap.quickTo(glow, 'y', { duration: 0.65, ease: 'power3.out' })
+        const pX = gsap.quickTo(ring, 'x', { duration: 0.8, ease: 'power3.out' })
+        const pY = gsap.quickTo(ring, 'y', { duration: 0.8, ease: 'power3.out' })
+        const sY = gsap.quickTo(scan, 'yPercent', { duration: 0.4, ease: 'power2.out' })
+
+        const onMove = (e: MouseEvent) => {
+          const r = wrap.getBoundingClientRect()
+          const nx = (e.clientX - r.left) / r.width - 0.5
+          const ny = (e.clientY - r.top) / r.height - 0.5
+          rX(-ny * 14)
+          rY(nx * 14)
+          gX(nx * 46)
+          gY(ny * 46)
+          pX(nx * -18)
+          pY(ny * -18)
+          sY((ny + 0.5) * 100)
+          gsap.to(scan, { autoAlpha: 0.85, duration: 0.25, overwrite: 'auto' })
+        }
+        const onLeave = () => {
+          rX(0)
+          rY(0)
+          gX(0)
+          gY(0)
+          pX(0)
+          pY(0)
+          gsap.to(scan, { autoAlpha: 0, duration: 0.35, overwrite: 'auto' })
+        }
+
+        wrap.addEventListener('mousemove', onMove)
+        wrap.addEventListener('mouseleave', onLeave)
+        return () => {
+          wrap.removeEventListener('mousemove', onMove)
+          wrap.removeEventListener('mouseleave', onLeave)
+        }
+      })
     },
     { scope: sectionRef },
   )
@@ -42,10 +99,18 @@ export default function SecurityShield() {
   return (
     <section ref={sectionRef} id="trust" className="relative bg-base/55 py-24 backdrop-blur-[2px]">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1fr,1.2fr]">
-        <div className="relative mx-auto flex w-full max-w-sm items-center justify-center">
-          <div className="pulse-ring pointer-events-none absolute inset-6 rounded-full border border-frost/15" />
+        <div ref={wrapRef} className="relative mx-auto flex w-full max-w-sm items-center justify-center">
+          <div
+            ref={ringRef}
+            className="pulse-ring pointer-events-none absolute inset-6 rounded-full border border-frost/15 will-change-transform"
+          />
           <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(29,79,143,0.12),transparent_66%)]" />
-          <svg viewBox="0 0 48 52" className="relative w-52 text-frost" aria-hidden>
+          <div
+            ref={glowRef}
+            aria-hidden
+            className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(circle_at_center,rgba(30,111,168,0.28),transparent_62%)] opacity-70 blur-md will-change-transform"
+          />
+          <svg viewBox="0 0 48 52" className="relative w-52 text-frost will-change-transform" aria-hidden>
             <path
               ref={shieldPathRef}
               d="M24 2 L40 7 V22 C40 34 33 42 24 47 C15 42 8 34 8 22 V7 Z"
@@ -71,6 +136,11 @@ export default function SecurityShield() {
               strokeDashoffset={1}
             />
           </svg>
+          <div
+            ref={scanRef}
+            aria-hidden
+            className="pointer-events-none absolute left-[16%] right-[16%] top-1/2 h-px bg-gradient-to-r from-transparent via-frost to-transparent opacity-0 shadow-[0_0_12px_rgba(30,111,168,0.65)] will-change-transform"
+          />
         </div>
 
         <div>
@@ -87,7 +157,7 @@ export default function SecurityShield() {
             </p>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-3 gap-4" style={{ perspective: 900 }}>
+          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4" style={{ perspective: 900 }}>
             {SECURITY_STATS.map((s, i) => (
               <Reveal key={s.stat} delay={i * 0.12} y={34} rotation={i === 1 ? 1.5 : -1.5}>
                 <div className="glass rounded-2xl p-5 text-center">
