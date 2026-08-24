@@ -20,7 +20,7 @@ export const METRICS = [
   { stat: 'Hours → minutes', label: 'Lead response', note: 'first reply while others queue' },
   { stat: 'Whole workflows', label: 'Run by agents', note: 'end-to-end, not just assisted' },
   { stat: 'Weekly hours back', label: 'Per team', note: 'reclaimed from repetitive work' },
-  { stat: 'Compounding output', label: 'More velocity', note: 'without added headcount' },
+  { stat: 'Compound output', label: 'More velocity', note: 'without added headcount' },
 ]
 
 export type Chapter = {
@@ -122,11 +122,11 @@ export const CHAPTERS: Chapter[] = [
   {
     n: '07',
     kicker: 'The engine',
-    title: 'Agents that reason — then act.',
+    title: 'Agents that reason , then act.',
     blurb:
       'Customer support, sales follow-up, research, internal knowledge assistants. Agents reason over your policies and execute across WhatsApp, web and internal tools.',
     writeup: [
-      'Grounded in your docs — no improvised answers.',
+      'Grounded in your docs , no improvised answers.',
       'They execute end-to-end, not just converse.',
       'Escalation rules keep humans in command.',
     ],

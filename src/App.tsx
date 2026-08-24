@@ -13,6 +13,7 @@ import SecurityShield from './components/SecurityShield'
 import Engagements from './components/Engagements'
 import DemoCTA from './components/DemoCTA'
 import Footer from './components/Footer'
+import EdgeAIChat from './components/EdgeAIChat'
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
