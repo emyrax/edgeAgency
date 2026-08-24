@@ -45,6 +45,7 @@ export default function App() {
         <DemoCTA />
       </main>
       <Footer />
+      <EdgeAIChat />
     </div>
   )
 }
