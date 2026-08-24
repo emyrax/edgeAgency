@@ -87,7 +87,7 @@ export default function ProcessTimeline() {
 
         {/* Growth model strip */}
         <Reveal y={40} className="mt-16">
-          <div className="glass glow-ring mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-3 rounded-2xl px-8 py-6">
+          <div className="glass glow-ring mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-3 rounded-2xl px-4 py-6 sm:px-8">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-muted">
               Growth model
             </span>

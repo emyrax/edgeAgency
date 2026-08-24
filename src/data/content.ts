@@ -1,3 +1,5 @@
+export const CONTACT_EMAIL = 'hello@theedgeagent.com'
+
 export const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Platform', href: '#platform' },

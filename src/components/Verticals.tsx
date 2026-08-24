@@ -71,12 +71,12 @@ export default function Verticals() {
             return (
               <div
                 key={industry.name}
-                className="industry-pill glass group flex items-center gap-4 rounded-2xl px-5 py-4 transition-all duration-300 hover:border-frost/30 hover:bg-primary/10"
+                className="industry-pill glass group flex min-w-0 items-center gap-3 rounded-2xl px-4 py-4 transition-all duration-300 hover:border-frost/30 hover:bg-primary/10 sm:gap-4 sm:px-5"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-frost/15 bg-primary/15 text-mid transition-colors duration-300 group-hover:text-frost">
                   <Glyph size={18} />
                 </span>
-                <span className="text-sm font-semibold text-ink">{industry.name}</span>
+                <span className="min-w-0 truncate text-sm font-semibold text-ink">{industry.name}</span>
               </div>
             )
           })}

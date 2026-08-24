@@ -5,9 +5,10 @@ import film from '../assets/film.mp4'
 
 /**
  * The Edge Agent cinematic backdrop.
- * A fixed, muted film that is fully controlled by scroll position — no player UI.
- * GSAP maps the page scroll 0->1 onto the video timeline (scrub), so the footage
- * walks through as the user scrolls. Reduced-motion users get a static, darkened frame.
+ * A fixed, muted film backdrop. On desktop it is fully controlled by scroll
+ * position — no player UI; GSAP maps the page scroll 0->1 onto the video
+ * timeline (scrub). Compact / touch devices play it as a looping ambient film.
+ * Reduced-motion users get a static, darkened frame.
  */
 export default function FixedFilm() {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -44,7 +45,16 @@ export default function FixedFilm() {
         })
       }
 
-      video.addEventListener('loadedmetadata', wireScrub)
+      // Compact / touch devices: per-tick currentTime seeks are decode- and
+      // battery-heavy, so the film plays (and loops) natively instead of scrubbing.
+      const compact =
+        window.matchMedia('(max-width: 767px)').matches || window.matchMedia('(pointer: coarse)').matches
+
+      if (!compact) {
+        video.addEventListener('loadedmetadata', wireScrub)
+      } else {
+        video.loop = true
+      }
       video.play().catch(() => {})
 
       const onVisibility = () => {

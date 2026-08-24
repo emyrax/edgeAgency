@@ -3,8 +3,12 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Line } from '@react-three/drei'
 import * as THREE from 'three'
 
+const isCompactDevice =
+  typeof window !== 'undefined' &&
+  (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768)
+
 const RADIUS = 1.7
-const COUNT = 15000
+const COUNT = isCompactDevice ? 6000 : 15000
 
 function latLonToVec(lat: number, lon: number, r: number) {
   const phi = ((90 - lat) * Math.PI) / 180
@@ -174,7 +178,7 @@ function Points() {
       col[i * 3 + 1] = c.g
       col[i * 3 + 2] = c.b
       // Variable point sizing: 1.2px - 2.8px
-      size[i] = 1.2 + Math.random() * 1.6
+      size[i] = isCompactDevice ? 1.8 + Math.random() * 2 : 1.2 + Math.random() * 1.6
     }
     return { positions: pos, normals: nor, colors: col, sizes: size }
   }, [])
@@ -317,9 +321,9 @@ export default function ParticleGlobe({ cameraRef }: { cameraRef?: MutableRefObj
       className="relative h-full w-full"
     >
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, isCompactDevice ? 1.25 : 1.75]}
         camera={{ position: [0, 0.6, 4.8], fov: 42 }}
-        gl={{ antialias: true, alpha: true }}
+        gl={{ antialias: !isCompactDevice, alpha: true }}
         frameloop={inView && !reduce ? 'always' : 'never'}
         onCreated={({ camera }) => {
           if (cameraRef) cameraRef.current = camera

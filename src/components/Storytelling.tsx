@@ -299,7 +299,7 @@ export default function Storytelling() {
       </div>
 
       {/* Chapter progress rail — clickable on all breakpoints */}
-      <div className="sticky bottom-4 z-20 mx-auto mt-8 flex w-fit items-center gap-2 rounded-full border border-frost/10 bg-base/70 px-4 py-2 backdrop-blur-md lg:absolute lg:bottom-8 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2">
+      <div className="sticky bottom-4 z-20 mx-auto mt-8 flex w-fit max-w-[calc(100vw-2rem)] items-center gap-1.5 overflow-x-auto rounded-full border border-frost/10 bg-base/70 px-3 py-2 backdrop-blur-md [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:absolute lg:bottom-8 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 lg:gap-2 lg:overflow-visible lg:px-4">
         {CHAPTERS.map((chapter, i) => (
           <button
             key={chapter.n}
@@ -307,10 +307,10 @@ export default function Storytelling() {
             onClick={() => goToChapter(i)}
             aria-label={`Go to chapter ${chapter.n}: ${chapter.kicker}`}
             aria-current={active === i ? 'true' : undefined}
-            className="group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-transform duration-200 hover:scale-125 sm:h-6 sm:w-6"
+            className="group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-transform duration-200 hover:scale-125"
           >
             <span
-              className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-frost/15 bg-base-deep/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-frost opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              className="pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-frost/15 bg-base-deep/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-frost opacity-0 transition-opacity duration-200 group-hover:opacity-100 lg:block"
               style={{ filter: 'drop-shadow(0 4px 12px rgba(22,33,58,0.18))' }}
             >
               {chapter.n} · {chapter.kicker}

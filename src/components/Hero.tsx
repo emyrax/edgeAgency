@@ -172,7 +172,7 @@ export default function Hero() {
             </div>
 
             <h1
-              className="mt-7 max-w-3xl text-[clamp(2.7rem,6.2vw,5.2rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-ink"
+              className="mt-7 max-w-3xl text-[clamp(2.4rem,6.2vw,5.2rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-ink"
               style={{ perspective: 900 }}
             >
               {HEADLINE.map((word, i) => (
@@ -264,7 +264,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll cue */}
-      <div className="hero-scroll pointer-events-none absolute bottom-20 left-1/2 z-10 -translate-x-1/2 lg:bottom-24">
+      <div className="hero-scroll pointer-events-none absolute bottom-20 left-1/2 z-10 hidden -translate-x-1/2 md:block lg:bottom-24">
         <div className="flex flex-col items-center gap-2 text-muted">
           <span className="text-[10px] font-medium uppercase tracking-[0.32em]">Scroll</span>
           <div className="h-9 w-5 rounded-full border border-frost/30 p-1">

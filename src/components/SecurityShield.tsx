@@ -108,7 +108,7 @@ export default function SecurityShield() {
           <div
             ref={glowRef}
             aria-hidden
-            className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(circle_at_center,rgba(30,111,168,0.28),transparent_62%)] opacity-70 blur-md will-change-transform"
+            className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(30,111,168,0.28),transparent_62%)] opacity-70 blur-md will-change-transform sm:-inset-10"
           />
           <svg viewBox="0 0 48 52" className="relative w-52 text-frost will-change-transform" aria-hidden>
             <path
