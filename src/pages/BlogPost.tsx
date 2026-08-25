@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { ArticleMeta } from '../lib/seo'
 import { BLOG_POSTS, formatDate, getPostBySlug } from '../data/blog'
+import NewsletterPopup from '../components/NewsletterPopup'
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>()
@@ -41,6 +42,7 @@ export default function BlogPost() {
       />
 
       <main className="relative min-h-screen pt-28 sm:pt-32">
+        <NewsletterPopup />
         <article className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
           <Link
             to="/blog"
