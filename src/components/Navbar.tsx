@@ -74,7 +74,7 @@ export default function Navbar() {
         ref={barRef}
         className="glass mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-2xl px-4 py-3 sm:px-6"
       >
-        <a href="#top" className="nav-logo group flex items-center gap-3">
+        <a href="/#top" className="nav-logo group flex items-center gap-3">
           <img
             src={logo}
             alt="The Edge Agent logo"
@@ -110,7 +110,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#demo"
+            href="/#demo"
             className="btn-glow group hidden items-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-5 py-2 text-sm font-semibold text-white transition-transform duration-300 hover:scale-[1.04] sm:inline-flex"
           >
             Book a Call
@@ -149,7 +149,7 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#demo"
+              href="/#demo"
               onClick={closeMenu}
               className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-navy px-4 py-3 text-sm font-semibold text-white"
             >

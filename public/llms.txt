@@ -1,0 +1,36 @@
+# The Edge Agent
+
+> AI-native agency taking businesses from experimenting with AI to operating with it. Services: AI consulting, AI agents, AI automation, AI marketing and custom development.
+
+The Edge Agent designs, builds and operates production AI systems for small and mid-sized businesses: customer-support agents, sales automation, document processing, marketing systems and custom internal tools. Engagements run from a free discovery call to a short audit, one pilot build with measurable success criteria, then managed scale.
+
+## Services
+
+- [AI Consulting](https://theedgeagent.com/#services): readiness audits, strategy, roadmaps, workflow analysis, team training
+- [AI Agents](https://theedgeagent.com/#services): customer support agents, sales qualification, research agents, knowledge assistants, WhatsApp & web agents
+- [AI Automation](https://theedgeagent.com/#services): CRM automation, document processing, lead routing, email automation, API & webhook integration
+- [AI Marketing](https://theedgeagent.com/#services): campaigns, content systems, analytics
+- [Custom Development](https://theedgeagent.com/#services): APIs, dashboards, internal tools, AI products
+
+## Blog
+
+Practical guides on AI agents, automation and consulting:
+
+- [Blog index](https://theedgeagent.com/blog)
+- [What Is an AI Agent and How Does It Work?](https://theedgeagent.com/blog/what-is-an-ai-agent-and-how-does-it-work)
+- [AI Automation vs. Traditional Automation](https://theedgeagent.com/blog/ai-automation-vs-traditional-automation)
+- [5 Signs Your Business Is Ready for AI Consulting](https://theedgeagent.com/blog/signs-your-business-is-ready-for-ai-consulting)
+- [Building a Custom AI Agent for Customer Support](https://theedgeagent.com/blog/building-a-custom-ai-agent-for-customer-support)
+- [AI Marketing: How AI Is Changing Digital Campaigns](https://theedgeagent.com/blog/ai-marketing-how-ai-is-changing-digital-campaigns)
+- [Our Process: From Audit to Production AI in Weeks](https://theedgeagent.com/blog/the-edge-agent-process-from-audit-to-production)
+
+## Key facts
+
+- Process: Discover → Design → Build → Validate → Launch → Scale (first production value typically in weeks)
+- Engagement tiers: AI Audit (fixed scope), Pilot Build (weeks), Managed Retainer (ongoing operations)
+- Integrations: OpenAI, Anthropic, Gemini, Supabase, AWS, Vercel, n8n, Docker, WhatsApp, Slack, HubSpot, Salesforce, Shopify, Zapier, Make, Google Workspace, Notion, GitHub
+- Contact email: hello@theedgeagent.com
+
+## Booking
+
+Free 30-minute discovery call: [https://theedgeagent.com/#demo](https://theedgeagent.com/#demo)

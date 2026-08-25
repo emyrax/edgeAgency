@@ -1,10 +1,11 @@
 export const CONTACT_EMAIL = 'hello@theedgeagent.com'
 
 export const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Platform', href: '#platform' },
-  { label: 'Process', href: '#process' },
-  { label: 'Engagements', href: '#engagements' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Platform', href: '/#platform' },
+  { label: 'Process', href: '/#process' },
+  { label: 'Engagements', href: '/#engagements' },
+  { label: 'Blog', href: '/blog' },
 ]
 
 export const HERO_MODULES = [
@@ -377,8 +378,35 @@ export const SECURITY_STATS = [
   { stat: 'Human approval gates', note: 'on high-impact actions' },
 ]
 
-export const FOOTER_LINKS = [
-  { title: 'Services', links: ['AI Consulting', 'AI Agents', 'AI Automation', 'AI Marketing', 'Custom Development'] },
-  { title: 'Company', links: ['About', 'Method', 'Process', 'Case Studies', 'Contact'] },
-  { title: 'Resources', links: ['Docs', 'Playbooks', 'Changelog', 'Status', 'Book a Call'] },
+export const FOOTER_LINKS: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'AI Consulting', href: '/#services' },
+      { label: 'AI Agents', href: '/#services' },
+      { label: 'AI Automation', href: '/#services' },
+      { label: 'AI Marketing', href: '/#services' },
+      { label: 'Custom Development', href: '/#services' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'Process', href: '/#process' },
+      { label: 'Engagements', href: '/#engagements' },
+      { label: 'Security', href: '/#security' },
+      { label: 'Integrations', href: '/#integrations' },
+      { label: 'Contact', href: '/#demo' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Blog', href: '/blog' },
+      { label: 'What Is an AI Agent?', href: '/blog/what-is-an-ai-agent-and-how-does-it-work' },
+      { label: 'AI vs. Traditional Automation', href: '/blog/ai-automation-vs-traditional-automation' },
+      { label: 'Support Agent Field Guide', href: '/blog/building-a-custom-ai-agent-for-customer-support' },
+      { label: 'Book a Call', href: '/#demo' },
+    ],
+  },
 ]

@@ -84,13 +84,13 @@ export default function Footer() {
               <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">{col.title}</h4>
               <ul className="mt-5 space-y-3">
                 {col.links.map((link, i) => (
-                  <li key={link}>
+                  <li key={link.label}>
                     <Reveal as="div" delay={i * 0.05} y={16}>
                       <a
-                        href="#top"
+                        href={link.href}
                         className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-200 hover:text-frost"
                       >
-                        {link}
+                        {link.label}
                         <ArrowUpRight size={13} className="opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                       </a>
                     </Reveal>
