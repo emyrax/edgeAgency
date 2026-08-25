@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Play, Terminal, X } from 'lucide-react'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import TrustMarquee from './TrustMarquee'
-import concept from '../assets/concept.mp4'
+import { useDemoMedia, youtubeEmbedUrl } from '../lib/demoMedia'
 import { HERO_MODULES } from '../data/content'
 
 const HEADLINE: { text: string; gradient?: boolean }[] = [
@@ -22,6 +22,8 @@ export default function Hero() {
   const marqueeRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [showConcept, setShowConcept] = useState(false)
+  const { media } = useDemoMedia()
+  const embedUrl = youtubeEmbedUrl(media.videoUrl)
 
   useGSAP(
     () => {
@@ -310,7 +312,9 @@ export default function Hero() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-3 flex items-center justify-between px-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-frost">Hero · demo</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-frost">
+                  {media.title}
+                </span>
                 <button
                   type="button"
                   onClick={closeConcept}
@@ -320,7 +324,25 @@ export default function Hero() {
                   <X size={16} />
                 </button>
               </div>
-              <video src={concept} controls autoPlay playsInline className="h-auto w-full rounded-xl" />
+              {embedUrl ? (
+                <iframe
+                  src={embedUrl}
+                  title={media.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="aspect-video w-full rounded-xl border-0"
+                />
+              ) : (
+                <video
+                  key={media.videoUrl}
+                  src={media.videoUrl}
+                  poster={media.posterUrl || undefined}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="h-auto w-full rounded-xl"
+                />
+              )}
             </motion.div>
           </motion.div>
         )}

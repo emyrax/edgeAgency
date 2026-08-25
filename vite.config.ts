@@ -10,6 +10,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           motion: ['gsap', '@gsap/react', 'framer-motion'],
+          firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+          router: ['react-router-dom', 'react-helmet-async'],
         },
       },
     },

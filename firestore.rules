@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// The Edge Agent — admin gateway rules.
+// Deploy with: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function myEmail() {
+      return signedIn() ? request.auth.token.email.lower() : '';
+    }
+
+    function myAdminDoc() {
+      return get(/databases/$(database)/documents/admins/$(myEmail())).data;
+    }
+
+    function isActiveAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(myEmail()))
+        && myAdminDoc().blocked != true;
+    }
+
+    function isSuperAdmin() {
+      return isActiveAdmin() && myAdminDoc().role == 'super_admin';
+    }
+
+    // admins collection — keyed by lowercase email.
+    // The FIRST super_admin must be seeded manually in the Firebase console:
+    //   Collection: admins → Document ID: your@email.com
+    //   Fields: role = "super_admin", blocked = false, name = "", addedBy = ""
+    match /admins/{email} {
+      allow get: if signedIn() && (email == myEmail() || isActiveAdmin());
+      allow list: if isActiveAdmin();
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    // Everything else is locked down until a real backend lands.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

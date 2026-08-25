@@ -84,6 +84,7 @@ export function organizationJsonLd(): Record<string, unknown> {
     name: 'The Edge Agent',
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
+    sameAs: ['https://x.com/edge_agen', 'https://www.linkedin.com/company/edge_agen/'],
     description:
       'AI-native agency taking businesses from experimenting with AI to operating with it: AI consulting, agents, automation, marketing and custom development.',
     email: 'hello@theedgeagent.com',

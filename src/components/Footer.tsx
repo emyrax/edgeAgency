@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
-import { ArrowUpRight, Github, Linkedin, Twitter } from 'lucide-react'
+import { ArrowUpRight, Linkedin, Twitter, Youtube } from 'lucide-react'
 import { gsap } from '../lib/gsap'
 import Reveal from './Reveal'
 import { FOOTER_LINKS } from '../data/content'
@@ -66,11 +66,17 @@ export default function Footer() {
               agents, automation, marketing and custom development.
             </p>
             <div className="mt-6 flex items-center gap-3">
-              {[Twitter, Github, Linkedin].map((Icon, i) => (
+              {[
+                { Icon: Twitter, href: 'https://x.com/edge_agen', label: 'The Edge Agent on X' },
+                { Icon: Linkedin, href: 'https://www.linkedin.com/company/edge_agen/', label: 'The Edge Agent on LinkedIn' },
+                { Icon: Youtube, href: 'https://www.youtube.com/@edge_agen', label: 'The Edge Agent on YouTube' },
+              ].map(({ Icon, href, label }) => (
                 <a
-                  key={i}
-                  href="#top"
-                  aria-label="Social link"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   className="glass flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-300 hover:text-frost"
                 >
                   <Icon size={17} />
