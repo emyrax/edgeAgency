@@ -197,24 +197,6 @@ button:disabled {
     border-color: rgba(22, 51, 84, 0.28);
   }
 
-  /* Infinite marquees */
-  .marquee {
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  }
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee var(--marquee-speed, 42s) linear infinite;
-  }
-  .marquee-track.rev {
-    animation-direction: reverse;
-  }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
   /* Ambient floating orbs */
   .animate-bob {
     animation: bob 7s ease-in-out infinite;
@@ -252,12 +234,6 @@ button:disabled {
     background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
       repeating-linear-gradient(45deg, rgba(22, 51, 84, 0.06), rgba(22, 51, 84, 0.06) 6px, transparent 6px, transparent 12px);
     border: 1px solid rgba(22, 51, 84, 0.1);
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 

@@ -1,4 +1,4 @@
-import { useRef, useEffect, type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../lib/gsap'
 import Reveal from './Reveal'
@@ -32,26 +32,33 @@ export default function Integrations() {
         )
       })
 
-      const rows = [row1Ref.current, row2Ref.current, row3Ref.current].filter(Boolean) as HTMLDivElement[]
+      const configs = [
+        { ref: row1Ref, speed: 38, dir: 1 },
+        { ref: row2Ref, speed: 30, dir: -1 },
+        { ref: row3Ref, speed: 44, dir: 1 },
+      ]
 
-      rows.forEach((row, i) => {
+      configs.forEach(({ ref, speed, dir }) => {
+        const row = ref.current
+        if (!row) return
         const track = row.querySelector('.marquee-track') as HTMLElement
         if (!track) return
         const halfWidth = track.scrollWidth / 2
-        const direction = i === 1 ? -1 : 1
-        const speed = i === 1 ? 30 : i === 2 ? 44 : 38
         const duration = (halfWidth / 100) * (speed / 40)
 
         gsap.fromTo(
           track,
           { x: 0 },
           {
-            x: direction * -halfWidth,
+            x: dir * -halfWidth,
             duration,
             ease: 'none',
             repeat: -1,
             modifiers: {
-              x: gsap.utils.unitize((x) => parseFloat(x) % halfWidth),
+              x: gsap.utils.unitize((val) => {
+                const px = parseFloat(val)
+                return ((px % halfWidth) + halfWidth) % halfWidth
+              }),
             },
           },
         )
@@ -60,12 +67,9 @@ export default function Integrations() {
     { scope: sectionRef },
   )
 
-  const LogoRow = ({ items, reverse, speed }: { items: typeof INTEGRATIONS; reverse?: boolean; speed: string }) => (
+  const LogoRow = ({ items }: { items: typeof INTEGRATIONS }) => (
     <div className="overflow-hidden py-3">
-      <div
-        className="marquee-track flex w-max items-center gap-5"
-        style={{ '--marquee-speed': speed } as CSSProperties}
-      >
+      <div className="marquee-track flex w-max items-center gap-5">
         {[...items, ...items, ...items].map((item, i) => (
           <div
             key={`${item.name}-${i}`}
@@ -96,10 +100,10 @@ export default function Integrations() {
         </Reveal>
       </div>
 
-      <div ref={row1Ref} className="relative mx-auto mt-14 max-w-full">
-        <LogoRow items={INTEGRATIONS.slice(0, 6)} speed="38s" />
-        <LogoRow items={INTEGRATIONS.slice(6, 12)} reverse speed="30s" />
-        <LogoRow items={INTEGRATIONS.slice(12, 18)} speed="44s" />
+      <div className="relative mx-auto mt-14 max-w-full">
+        <div ref={row1Ref}><LogoRow items={INTEGRATIONS.slice(0, 6)} /></div>
+        <div ref={row2Ref}><LogoRow items={INTEGRATIONS.slice(6, 12)} /></div>
+        <div ref={row3Ref}><LogoRow items={INTEGRATIONS.slice(12, 18)} /></div>
       </div>
     </section>
   )
