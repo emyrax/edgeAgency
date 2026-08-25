@@ -210,7 +210,7 @@ export default function Storytelling() {
           <article
             key={chapter.n}
             data-chapter={i}
-            className="story-card group relative w-full shrink-0 lg:w-[min(76vw,540px)]"
+            className="story-card group relative w-full shrink-0 sm:w-[min(85vw,540px)] lg:w-[min(76vw,540px)]"
             style={{ perspective: 1000 }}
           >
             <div
@@ -278,7 +278,7 @@ export default function Storytelling() {
         })}
 
         {/* Closing card */}
-        <article className="glass relative w-full shrink-0 rounded-3xl p-7 lg:w-[min(76vw,540px)] lg:p-8">
+        <article className="glass relative w-full shrink-0 rounded-3xl p-7 sm:w-[min(85vw,540px)] lg:w-[min(76vw,540px)] lg:p-8">
           <div className="flex h-full flex-col justify-center">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">The pitch</span>
             <h3 className="mt-5 text-3xl font-extrabold uppercase leading-tight text-frost text-glow">

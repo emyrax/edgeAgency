@@ -47,8 +47,8 @@ export default function Footer() {
 
       <div className="footer-line origin-left mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-frost/40 to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-6 pt-14">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr,1fr,1fr,1fr]">
+      <div className="relative mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr,1fr,1fr,1fr]">
           <div>
             <div className="flex items-center gap-3">
               <img

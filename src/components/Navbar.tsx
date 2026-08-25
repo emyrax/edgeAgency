@@ -80,11 +80,11 @@ export default function Navbar() {
             alt="The Edge Agent logo"
             width={38}
             height={38}
-            className="h-9 w-9 rounded-md object-cover"
+            className="h-9 w-9 shrink-0 rounded-md object-cover"
             style={{ filter: 'drop-shadow(0 0 8px rgba(30,111,168,0.3))' }}
           />
-          <span className="flex flex-col leading-none">
-            <span className="text-sm font-bold tracking-[0.22em] text-frost">
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="truncate text-sm font-bold tracking-[0.22em] text-frost">
               THE EDGE
             </span>
             <span className="mt-1 text-[10px] font-semibold tracking-[0.42em] text-muted">A G E N T</span>

@@ -2,10 +2,8 @@ import { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Play, Terminal, X } from 'lucide-react'
-import type * as THREE from 'three'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import TrustMarquee from './TrustMarquee'
-import ParticleGlobe from './ParticleGlobe'
 import concept from '../assets/concept.mp4'
 import { HERO_MODULES } from '../data/content'
 
@@ -22,7 +20,6 @@ export default function Hero() {
   const globeRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const marqueeRef = useRef<HTMLDivElement>(null)
-  const cameraRef = useRef<THREE.Camera | null>(null)
   const [active, setActive] = useState(0)
   const [showConcept, setShowConcept] = useState(false)
 
@@ -51,17 +48,6 @@ export default function Hero() {
           { scale: 0, opacity: 0 },
           { scale: 1, opacity: 1, duration: 1.15, ease: 'back.out(1.7)' },
           '-=0.55',
-        )
-        tl.call(
-          () => {
-            const cam = cameraRef.current
-            if (cam) {
-              cam.position.z = 8
-              gsap.to(cam.position, { z: 4.5, duration: 1.4, ease: 'power2.out' })
-            }
-          },
-          undefined,
-          '-=0.9',
         )
         tl.fromTo(
           cardRef.current,
@@ -143,22 +129,47 @@ export default function Hero() {
       <div className="pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-primary/30 blur-[110px] animate-bob" />
       <div className="pointer-events-none absolute -right-16 top-1/2 h-96 w-96 rounded-full bg-mid/25 blur-[120px] animate-bob-slow" />
 
-      {/* CENTER BACKDROP — reduced 3D particle sphere behind the content */}
+      {/* CENTER BACKDROP — CSS animated globe visual */}
       <div
         ref={globeRef}
         aria-hidden
         className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center opacity-90"
       >
-          <div className="relative mt-[-6vh] h-[250px] w-[250px] sm:h-[340px] sm:w-[340px] lg:h-[430px] lg:w-[430px]">
-            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(29,79,143,0.14),transparent_66%)]" />
-            <div className="absolute inset-[-6%] rounded-full border border-frost/10" />
-            <ParticleGlobe cameraRef={cameraRef} />
+          <div className="relative mt-[-6vh] h-[220px] w-[220px] sm:h-[300px] sm:w-[300px] md:h-[360px] md:w-[360px] lg:h-[430px] lg:w-[430px]">
+            {/* Outer glow ring */}
+            <div className="absolute inset-0 rounded-full border border-frost/10 animate-[orbit_20s_linear_infinite]" />
+            <div className="absolute inset-[8%] rounded-full border border-frost/8 animate-[orbit_28s_linear_infinite_reverse]" />
+            <div className="absolute inset-[16%] rounded-full border border-frost/6 animate-[orbit_36s_linear_infinite]" />
+
+            {/* Radial gradient core */}
+            <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle_at_center,rgba(29,79,143,0.18),rgba(30,111,168,0.08)_50%,transparent_72%)]" />
+
+            {/* Inner wireframe rings */}
+            <div className="absolute inset-[20%] rounded-full border border-frost/8" />
+            <div className="absolute inset-[30%] rounded-full border border-frost/6" />
+
+            {/* Center glow */}
+            <div className="absolute inset-[22%] rounded-full bg-[radial-gradient(circle_at_center,rgba(30,111,168,0.22),transparent_70%)] animate-[pulse_4s_ease-in-out_infinite]" />
+
+            {/* Orbiting dots */}
+            {[
+              { size: 'h-2 w-2', color: 'bg-frost/60', ring: 'animate-[orbit_12s_linear_infinite]', inset: 'inset-[5%]' },
+              { size: 'h-1.5 w-1.5', color: 'bg-mid/50', ring: 'animate-[orbit_18s_linear_infinite_reverse]', inset: 'inset-[12%]' },
+              { size: 'h-1 w-1', color: 'bg-primary/40', ring: 'animate-[orbit_24s_linear_infinite]', inset: 'inset-[25%]' },
+              { size: 'h-2.5 w-2.5', color: 'bg-frost/40', ring: 'animate-[orbit_16s_linear_infinite_reverse]', inset: 'inset-[2%]' },
+              { size: 'h-1 w-1', color: 'bg-mid/35', ring: 'animate-[orbit_30s_linear_infinite]', inset: 'inset-[18%]' },
+              { size: 'h-1.5 w-1.5', color: 'bg-primary/45', ring: 'animate-[orbit_22s_linear_infinite_reverse]', inset: 'inset-[8%]' },
+            ].map((dot, i) => (
+              <div key={i} className={`absolute ${dot.inset} ${dot.ring}`}>
+                <div className={`${dot.size} ${dot.color} rounded-full shadow-[0_0_8px_rgba(30,111,168,0.4)]`} />
+              </div>
+            ))}
           </div>
       </div>
 
       <div
         ref={contentRef}
-        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:pt-28"
+        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-16 pt-28 sm:px-6 lg:pt-28"
       >
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr),minmax(0,0.65fr)] lg:gap-10">
           {/* LEFT — tag, pill, headline, subcopy, CTAs */}

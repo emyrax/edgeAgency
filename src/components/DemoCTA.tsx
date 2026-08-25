@@ -4,10 +4,12 @@ import {
   ArrowRight,
   CalendarClock,
   CheckCircle2,
+  ChevronLeft,
   ExternalLink,
   MessageCircle,
   Radar,
   RotateCcw,
+  Sparkles,
 } from 'lucide-react'
 import { gsap } from '../lib/gsap'
 import Reveal from './Reveal'
@@ -131,6 +133,7 @@ export default function DemoCTA() {
   const [form, setForm] = useState<BookingForm>(EMPTY_FORM)
   const [errors, setErrors] = useState<Partial<Record<keyof BookingForm, string>>>({})
   const [submitted, setSubmitted] = useState(false)
+  const [showForm, setShowForm] = useState(false)
 
   useGSAP(
     () => {
@@ -224,6 +227,7 @@ export default function DemoCTA() {
     setForm(EMPTY_FORM)
     setErrors({})
     setSubmitted(false)
+    setShowForm(false)
   }
 
   const err = (key: keyof BookingForm) => errors[key]
@@ -241,7 +245,7 @@ export default function DemoCTA() {
             <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
             <div className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-full bg-primary/25 blur-[110px]" />
 
-            <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,0.85fr),minmax(0,1.15fr)] lg:gap-14 lg:p-14">
+            <div className="relative grid gap-8 p-5 sm:gap-10 sm:p-6 md:p-10 lg:grid-cols-[minmax(0,0.85fr),minmax(0,1.15fr)] lg:gap-14 lg:p-14">
               {/* LEFT — pitch */}
               <div>
                 <Reveal>
@@ -303,9 +307,31 @@ export default function DemoCTA() {
                 </Reveal>
               </div>
 
-              {/* RIGHT — booking form */}
+              {/* RIGHT — CTA / booking form */}
               <div ref={panelRef} className="panel relative rounded-[1.75rem] p-5 shadow-chip sm:p-8">
-                {submitted ? (
+                {!showForm && !submitted ? (
+                  <div className="flex flex-col items-center justify-center py-8 text-center sm:py-12">
+                    <span className="pulse-ring inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/15 text-frost">
+                      <Sparkles size={28} />
+                    </span>
+                    <h3 className="mt-6 text-2xl font-extrabold uppercase text-ink">Ready to start?</h3>
+                    <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                      Book a free 30-minute discovery call. We&rsquo;ll map your AI opportunity and hand you a plan — no strings attached.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowForm(true)}
+                      className="btn-glow group mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:scale-105"
+                    >
+                      Book a Discovery Call
+                      <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+                    </button>
+                    <p className="mt-4 flex items-center gap-2 text-xs text-muted">
+                      <CalendarClock size={13} className="shrink-0 text-frost" />
+                      30 min · free · no slideware
+                    </p>
+                  </div>
+                ) : submitted ? (
                   <div className="flex h-full flex-col items-center justify-center py-10 text-center">
                     <span className="pulse-ring inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/15 text-frost">
                       <CheckCircle2 size={32} />
@@ -331,9 +357,14 @@ export default function DemoCTA() {
                 ) : (
                   <form onSubmit={onSubmit} noValidate>
                     <div className="flex items-center justify-between">
-                      <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-frost">
-                        Discovery call · booking
-                      </h3>
+                      <button
+                        type="button"
+                        onClick={() => setShowForm(false)}
+                        className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted transition-colors hover:text-frost"
+                      >
+                        <ChevronLeft size={13} />
+                        Back
+                      </button>
                       <span className="rounded-full border border-frost/20 bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-frost">
                         30 min · free
                       </span>

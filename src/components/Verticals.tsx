@@ -51,7 +51,7 @@ export default function Verticals() {
 
   return (
     <section ref={sectionRef} id="industries" className="relative bg-base/50 py-20 backdrop-blur-[2px]">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="max-w-2xl">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
             Who we serve

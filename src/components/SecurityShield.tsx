@@ -98,7 +98,7 @@ export default function SecurityShield() {
 
   return (
     <section ref={sectionRef} id="trust" className="relative bg-base/55 py-24 backdrop-blur-[2px]">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1fr,1.2fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-14 sm:px-6 lg:grid-cols-[1fr,1.2fr]">
         <div ref={wrapRef} className="relative mx-auto flex w-full max-w-sm items-center justify-center">
           <div
             ref={ringRef}

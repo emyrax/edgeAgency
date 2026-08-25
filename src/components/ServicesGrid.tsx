@@ -42,7 +42,7 @@ export default function ServicesGrid() {
   return (
     <section ref={sectionRef} id="services" className="relative bg-base/50 py-24 backdrop-blur-[2px]">
       <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] max-w-full -translate-x-1/2 rounded-full bg-primary/15 blur-[120px]" />
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="max-w-2xl">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
             01 · What we do

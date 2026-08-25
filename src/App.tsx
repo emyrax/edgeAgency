@@ -1,5 +1,6 @@
 import { motion, useScroll } from 'framer-motion'
 import FixedFilm from './components/FixedFilm'
+import LoadingOverlay from './components/LoadingOverlay'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Storytelling from './components/Storytelling'
@@ -28,6 +29,7 @@ function ScrollProgress() {
 export default function App() {
   return (
     <div id="top" className="relative min-h-screen">
+      <LoadingOverlay />
       <FixedFilm />
       <ScrollProgress />
       <Navbar />

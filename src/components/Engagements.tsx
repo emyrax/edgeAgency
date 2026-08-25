@@ -32,7 +32,7 @@ export default function Engagements() {
   return (
     <section ref={sectionRef} id="engagements" className="relative bg-base/55 py-24 backdrop-blur-[2px]">
       <div className="pointer-events-none absolute left-1/2 top-16 h-72 w-[40rem] max-w-full -translate-x-1/2 rounded-full bg-mid/15 blur-[120px]" />
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
             07 · Ways to engage
@@ -50,7 +50,7 @@ export default function Engagements() {
           {ENGAGEMENTS.map((plan) => (
             <div
               key={plan.name}
-              className={`engagement-card gradient-card relative flex flex-col rounded-2xl p-8 ${
+              className={`engagement-card gradient-card relative flex flex-col rounded-2xl p-6 sm:p-8 ${
                 plan.featured ? 'glow-ring lg:-my-4 lg:py-12' : ''
               }`}
             >

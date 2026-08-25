@@ -49,7 +49,7 @@ export default function ProcessTimeline() {
   return (
     <section ref={sectionRef} id="process" className="relative bg-base/45 py-24 backdrop-blur-[2px]">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
             03 · How we work
@@ -72,7 +72,7 @@ export default function ProcessTimeline() {
             />
           </div>
 
-          <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-4">
+          <ol className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-4">
             {PROCESS_STEPS.map((step) => (
               <li key={step.n} className="process-step relative flex flex-col items-center text-center lg:items-start lg:text-left">
                 <div className="relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-frost/25 bg-base-deep font-mono text-sm font-bold text-frost shadow-[0_0_20px_rgba(29,79,143,0.18)]">

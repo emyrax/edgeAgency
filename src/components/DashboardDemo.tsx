@@ -86,7 +86,7 @@ export default function DashboardDemo() {
 
   return (
     <section ref={sectionRef} id="platform" className="relative bg-base/55 py-24 backdrop-blur-[2px]">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="max-w-2xl">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
             02 · The platform
@@ -101,11 +101,11 @@ export default function DashboardDemo() {
         </Reveal>
 
         {/* Metrics grid */}
-        <div ref={metricsRef} className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4" style={{ perspective: 900 }}>
+        <div ref={metricsRef} className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" style={{ perspective: 900 }}>
           {METRICS.map((m) => (
-            <div key={m.label} className="glass rounded-2xl p-6">
-              <p className="text-xl font-extrabold text-frost sm:text-2xl">{m.stat}</p>
-              <p className="mt-3 text-sm font-semibold text-ink">{m.label}</p>
+            <div key={m.label} className="glass rounded-2xl p-4 sm:p-6">
+              <p className="text-lg font-extrabold text-frost sm:text-2xl">{m.stat}</p>
+              <p className="mt-2 text-sm font-semibold text-ink sm:mt-3">{m.label}</p>
               <p className="mt-1 text-xs text-muted">{m.note}</p>
             </div>
           ))}
@@ -130,7 +130,7 @@ export default function DashboardDemo() {
               </div>
             </div>
 
-            <div className="flex min-h-[380px] flex-col sm:flex-row">
+            <div className="flex min-h-[300px] flex-col sm:min-h-[380px] sm:flex-row">
               {/* Sidebar */}
               <aside className="flex shrink-0 flex-row gap-1 border-b border-frost/10 bg-base/40 p-3 sm:w-52 sm:flex-col sm:border-b-0 sm:border-r">
                 {SIDEBAR.map((item) => (
@@ -151,7 +151,7 @@ export default function DashboardDemo() {
               </aside>
 
               {/* Main view */}
-              <div className="flex-1 bg-base-deep/30 p-5 sm:p-7">
+              <div className="flex-1 bg-base-deep/30 p-4 sm:p-5 md:p-7">
                 <div className="mb-5 flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-frost/20 px-3 py-1 font-mono text-[11px] text-frost">
                     Support Agent

@@ -122,6 +122,7 @@ export default function EdgeAIChat() {
       <AnimatePresence>
         {open && (
           <div className="pointer-events-none fixed inset-0 z-[80]">
+            <div className="absolute inset-0" onClick={() => setOpen(false)} />
             <motion.div
               role="dialog"
               aria-modal="true"
@@ -141,7 +142,7 @@ export default function EdgeAIChat() {
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-sm font-bold tracking-[0.18em] text-ink">EDGE AI</p>
                   <p className="truncate text-[11px] text-muted">
-                    The Edge Agent · {live ? `${geminiModelName()} · live` : 'built-in knowledge base'}
+                    The Edge Agent · {live ? `${"chat aren't saved by default"} · live` : 'built-in knowledge base'}
                   </p>
                 </div>
                 <button
@@ -215,7 +216,7 @@ export default function EdgeAIChat() {
 
               {/* Composer */}
               <form onSubmit={onSubmit} className="border-t border-frost/10 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-3">
-                <div className="flex items-center gap-2 rounded-full border border-frost/15 bg-white/80 py-1.5 pl-4 pr-1.5 transition-colors focus-within:border-frost/45">
+                <div className="flex items-center gap-2 rounded-full border border-frost/10 bg-white/60 py-1.5 pl-4 pr-1.5 transition-colors">
                   <input
                     ref={inputRef}
                     value={input}
@@ -223,7 +224,7 @@ export default function EdgeAIChat() {
                     placeholder="Ask about services, pricing, process…"
                     aria-label="Message EDGE AI"
                     maxLength={600}
-                    className="h-9 min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-muted/70 focus:outline-none"
+                    className="h-9 min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-muted/50 focus:outline-none focus:ring-0"
                   />
                   <button
                     type="submit"
