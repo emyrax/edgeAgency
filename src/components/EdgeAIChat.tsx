@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Send, Sparkles, X } from 'lucide-react'
 import { answerQuestion } from '../lib/chatEngine'
-import { askGemini, geminiModelName, hasGeminiKey, type ChatTurn } from '../lib/gemini'
+import { askGemini, hasGeminiKey, type ChatTurn } from '../lib/gemini'
+import { CONFIDENTIAL_REPLY, isConfidential } from '../lib/guardrails'
 import { QUICK_QUESTIONS } from '../data/knowledge'
 
 type Msg = {
@@ -81,12 +82,18 @@ export default function EdgeAIChat() {
     setThinking(true)
 
     try {
+      // Guardrail: refuse confidential/internal questions before any engine runs
+      if (isConfidential(text)) {
+        await new Promise((r) => setTimeout(r, 450))
+        pushBot({ role: 'bot', text: CONFIDENTIAL_REPLY.text, cta: CONFIDENTIAL_REPLY.cta, offline: !hasGeminiKey() })
+        return
+      }
       if (!hasGeminiKey()) throw new Error('no-key')
       const history: ChatTurn[] = msgsRef.current
         .filter((m) => m.id !== GREETING_ID)
         .map((m) => ({ role: m.role, text: m.text }))
       const reply = await askGemini(history, text)
-      pushBot({ role: 'bot', text: reply, offline: false })
+      pushBot({ role: 'bot', text: reply.text, cta: reply.cta, offline: false })
     } catch {
       await new Promise((r) => setTimeout(r, 550))
       const ans = answerQuestion(text)

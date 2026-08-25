@@ -33,33 +33,31 @@ export default function Integrations() {
       })
 
       const configs = [
-        { ref: row1Ref, speed: 38, dir: 1 },
-        { ref: row2Ref, speed: 30, dir: -1 },
-        { ref: row3Ref, speed: 44, dir: 1 },
+        { ref: row1Ref, speed: 38 },
+        { ref: row2Ref, speed: 30 },
+        { ref: row3Ref, speed: 44 },
       ]
 
-      configs.forEach(({ ref, speed, dir }) => {
+      configs.forEach(({ ref, speed }) => {
         const row = ref.current
         if (!row) return
         const track = row.querySelector('.marquee-track') as HTMLElement
         if (!track) return
-        const halfWidth = track.scrollWidth / 2
-        const duration = (halfWidth / 100) * (speed / 40)
+
+        // Pendulum swing: shift only as far as content overflows, then yoyo back
+        const maxShift = Math.max(track.scrollWidth - window.innerWidth, 0)
+        if (maxShift <= 0) return
+        const duration = Math.max((maxShift / 100) * (speed / 40), 4)
 
         gsap.fromTo(
           track,
           { x: 0 },
           {
-            x: dir * -halfWidth,
+            x: -maxShift,
             duration,
-            ease: 'none',
+            ease: 'sine.inOut',
             repeat: -1,
-            modifiers: {
-              x: gsap.utils.unitize((val) => {
-                const px = parseFloat(val)
-                return ((px % halfWidth) + halfWidth) % halfWidth
-              }),
-            },
+            yoyo: true,
           },
         )
       })
