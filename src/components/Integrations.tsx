@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from 'react'
+import { useRef, useEffect, type CSSProperties } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../lib/gsap'
 import Reveal from './Reveal'
@@ -15,6 +15,7 @@ export default function Integrations() {
     () => {
       const scope = sectionRef.current
       if (!scope) return
+
       gsap.utils.toArray<HTMLElement>('.integration-pill', scope).forEach((pill) => {
         gsap.fromTo(
           pill,
@@ -32,32 +33,43 @@ export default function Integrations() {
       })
 
       const rows = [row1Ref.current, row2Ref.current, row3Ref.current].filter(Boolean) as HTMLDivElement[]
-      gsap.to(rows[0], {
-        yPercent: -8,
-        ease: 'none',
-        scrollTrigger: { trigger: scope, start: 'top bottom', end: 'bottom top', scrub: 1 },
-      })
-      gsap.to(rows[1], {
-        yPercent: 8,
-        ease: 'none',
-        scrollTrigger: { trigger: scope, start: 'top bottom', end: 'bottom top', scrub: 1 },
-      })
-      gsap.to(rows[2], {
-        yPercent: -5,
-        ease: 'none',
-        scrollTrigger: { trigger: scope, start: 'top bottom', end: 'bottom top', scrub: 1 },
+
+      rows.forEach((row, i) => {
+        const track = row.querySelector('.marquee-track') as HTMLElement
+        if (!track) return
+        const halfWidth = track.scrollWidth / 2
+        const direction = i === 1 ? -1 : 1
+        const speed = i === 1 ? 30 : i === 2 ? 44 : 38
+        const duration = (halfWidth / 100) * (speed / 40)
+
+        gsap.fromTo(
+          track,
+          { x: 0 },
+          {
+            x: direction * -halfWidth,
+            duration,
+            ease: 'none',
+            repeat: -1,
+            modifiers: {
+              x: gsap.utils.unitize((x) => parseFloat(x) % halfWidth),
+            },
+          },
+        )
       })
     },
     { scope: sectionRef },
   )
 
   const LogoRow = ({ items, reverse, speed }: { items: typeof INTEGRATIONS; reverse?: boolean; speed: string }) => (
-    <div className="marquee py-3">
-      <div className={`marquee-track items-center ${reverse ? 'rev' : ''}`} style={{ '--marquee-speed': speed } as CSSProperties}>
-        {[...items, ...items].map((item, i) => (
+    <div className="overflow-hidden py-3">
+      <div
+        className="marquee-track flex w-max items-center gap-5"
+        style={{ '--marquee-speed': speed } as CSSProperties}
+      >
+        {[...items, ...items, ...items].map((item, i) => (
           <div
             key={`${item.name}-${i}`}
-            className="integration-pill mx-4 flex shrink-0 items-center gap-3 rounded-full border border-frost/10 bg-white/50 px-6 py-3 text-sm text-muted backdrop-blur-sm transition-all duration-300 hover:border-frost/25 hover:bg-white/70 hover:text-frost sm:mx-5 sm:px-8 sm:py-3.5"
+            className="integration-pill flex shrink-0 items-center gap-3 rounded-full border border-frost/10 bg-white/50 px-6 py-3 text-sm text-muted backdrop-blur-sm transition-all duration-300 hover:border-frost/25 hover:bg-white/70 hover:text-frost"
           >
             <BrandMark name={item.name} size={22} className="text-frost/70" />
             <span className="font-semibold tracking-wide">{item.name}</span>
@@ -84,8 +96,7 @@ export default function Integrations() {
         </Reveal>
       </div>
 
-      {/* Logo marquees flowing on x-axis */}
-      <div ref={row1Ref} className="relative mx-auto mt-14 max-w-full overflow-hidden">
+      <div ref={row1Ref} className="relative mx-auto mt-14 max-w-full">
         <LogoRow items={INTEGRATIONS.slice(0, 6)} speed="38s" />
         <LogoRow items={INTEGRATIONS.slice(6, 12)} reverse speed="30s" />
         <LogoRow items={INTEGRATIONS.slice(12, 18)} speed="44s" />
