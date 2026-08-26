@@ -188,7 +188,7 @@ export function usePublishedPosts(): { posts: AdminBlogPost[]; loading: boolean 
         orderBy('publishedAt', 'desc'),
       ),
       (snap) => {
-        const mapped = snap.docs.map((d) => mapPost(d.id, d.data())).filter((p) => p.status !== 'draft')
+        const mapped = snap.docs.map((d) => mapPost(d.id, d.data())).filter((p) => p.status === 'published')
         setPosts(mapped)
         setLoading(false)
       },
@@ -205,7 +205,7 @@ export async function getPublishedPostBySlug(slug: string): Promise<AdminBlogPos
   const { db } = getFirebase()
   if (!db) return null
   const snap = await getDocs(query(collection(db, 'blogPosts')))
-  const match = snap.docs.find((d) => d.data().slug === slug && d.data().status !== 'draft')
+  const match = snap.docs.find((d) => d.data().slug === slug && d.data().status === 'published')
   return match ? mapPost(match.id, match.data()) : null
 }
 
