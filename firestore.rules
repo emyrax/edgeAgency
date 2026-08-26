@@ -37,6 +37,14 @@ service cloud.firestore {
       allow create, update, delete: if isSuperAdmin();
     }
 
+    // Site-wide settings. heroDemo is publicly readable (powers the "Watch Demo"
+    // modal) and writable only by super admins from the admin dashboard.
+    match /settings/heroDemo {
+      allow get: if true;
+      allow list: if true;
+      allow create, update, delete: if isSuperAdmin();
+    }
+
     // Everything else is locked down until a real backend lands.
     match /{document=**} {
       allow read, write: if false;

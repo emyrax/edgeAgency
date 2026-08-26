@@ -450,9 +450,19 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <p className="mt-6 font-mono text-[10px] uppercase tracking-wider text-muted/60">
-          Firestore security rules enforce these permissions server-side · Blocked accounts are signed out of the gateway automatically
-        </p>
+        {isSuperAdmin && (
+          <>
+            <HeroMediaCard />
+            <p className="mt-6 font-mono text-[10px] uppercase tracking-wider text-muted/60">
+              Firestore security rules enforce these permissions server-side · Media changes go live for every visitor instantly
+            </p>
+          </>
+        )}
+        {!isSuperAdmin && (
+          <p className="mt-6 font-mono text-[10px] uppercase tracking-wider text-muted/60">
+            Firestore security rules enforce these permissions server-side · Blocked accounts are signed out of the gateway automatically
+          </p>
+        )}
       </div>
     </main>
   )
