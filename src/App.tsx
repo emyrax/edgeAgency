@@ -8,6 +8,12 @@ import BlogPost from './pages/BlogPost'
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
 const RequireAdmin = lazy(() => import('./components/admin/RequireAdmin'))
+const Overview = lazy(() => import('./pages/admin/Overview'))
+const BlogManager = lazy(() => import('./pages/admin/BlogManager'))
+const PostEditor = lazy(() => import('./pages/admin/PostEditor'))
+const SeoTools = lazy(() => import('./pages/admin/SeoTools'))
+const TeamManager = lazy(() => import('./pages/admin/TeamManager'))
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'))
 
 function AdminFallback() {
   return (
@@ -42,7 +48,15 @@ export default function App() {
             </RequireAdmin>
           </Suspense>
         }
-      />
+      >
+        <Route index element={<Suspense fallback={<AdminFallback />}><Overview /></Suspense>} />
+        <Route path="blog" element={<Suspense fallback={<AdminFallback />}><BlogManager /></Suspense>} />
+        <Route path="blog/new" element={<Suspense fallback={<AdminFallback />}><PostEditor /></Suspense>} />
+        <Route path="blog/edit/:id" element={<Suspense fallback={<AdminFallback />}><PostEditor /></Suspense>} />
+        <Route path="seo" element={<Suspense fallback={<AdminFallback />}><SeoTools /></Suspense>} />
+        <Route path="team" element={<Suspense fallback={<AdminFallback />}><TeamManager /></Suspense>} />
+        <Route path="settings" element={<Suspense fallback={<AdminFallback />}><AdminSettings /></Suspense>} />
+      </Route>
       <Route element={<BlogLayout />}>
         <Route path="*" element={<BlogPost />} />
       </Route>

@@ -1,8 +1,15 @@
+import { useMemo } from 'react'
 import { PageMeta } from '../lib/seo'
-import { BLOG_POSTS } from '../data/blog'
+import { BLOG_POSTS, type BlogPost } from '../data/blog'
 import { BlogGrid } from '../components/BlogCard'
+import { toPublicPost, usePublishedPosts } from '../lib/blogStore'
 
 export default function BlogIndex() {
+  const { posts: fsPosts, loading } = usePublishedPosts()
+  const posts = useMemo<BlogPost[]>(() => {
+    if (fsPosts.length > 0) return fsPosts.map(toPublicPost)
+    return BLOG_POSTS
+  }, [fsPosts])
   return (
     <>
       <PageMeta
@@ -16,7 +23,7 @@ export default function BlogIndex() {
           url: 'https://theedgeagent.com/blog',
           description:
             'Insights on AI agents, automation, marketing and consulting for businesses adopting AI.',
-          hasPart: BLOG_POSTS.map((p) => ({
+          hasPart: posts.map((p) => ({
             '@type': 'Article',
             headline: p.title,
             url: `https://theedgeagent.com/blog/${p.slug}`,
@@ -41,7 +48,11 @@ export default function BlogIndex() {
           </header>
 
           <div className="mt-14">
-            <BlogGrid />
+            {loading ? (
+              <p className="py-16 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-muted">Loading articles…</p>
+            ) : (
+              <BlogGrid posts={posts} />
+            )}
           </div>
         </div>
       </main>

@@ -39,10 +39,11 @@ export default function BlogCard({ post }: { post: BlogPost }) {
   )
 }
 
-export function BlogGrid() {
+export function BlogGrid({ posts }: { posts?: BlogPost[] }) {
+  const list = posts && posts.length > 0 ? posts : BLOG_POSTS
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {BLOG_POSTS.map((post) => (
+      {list.map((post) => (
         <BlogCard key={post.slug} post={post} />
       ))}
     </div>

@@ -27,22 +27,36 @@ service cloud.firestore {
       return isActiveAdmin() && myAdminDoc().role == 'super_admin';
     }
 
-    // admins collection — keyed by lowercase email.
-    // The FIRST super_admin must be seeded manually in the Firebase console:
-    //   Collection: admins → Document ID: your@email.com
-    //   Fields: role = "super_admin", blocked = false, name = "", addedBy = ""
+    // One-time founder bootstrap: the first Google account to sign in claims super_admin.
+    // Once settings/founder_claim exists, this can never happen again.
+    function founderClaimAvailable() {
+      return !exists(/databases/$(database)/documents/settings/founder_claim);
+    }
+
     match /admins/{email} {
       allow get: if signedIn() && (email == myEmail() || isActiveAdmin());
       allow list: if isActiveAdmin();
-      allow create, update, delete: if isSuperAdmin();
+      allow create: if isSuperAdmin()
+        || (signedIn() && email == myEmail() && request.resource.data.role == 'super_admin' && founderClaimAvailable());
+      allow update, delete: if isSuperAdmin();
     }
 
-    // Site-wide settings. heroDemo is publicly readable (powers the "Watch Demo"
-    // modal) and writable only by super admins from the admin dashboard.
-    match /settings/heroDemo {
-      allow get: if true;
-      allow list: if true;
-      allow create, update, delete: if isSuperAdmin();
+    // Site content settings (hero media, etc.)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    match /settings/founder_claim {
+      allow read: if true;
+      allow create: if signedIn();
+      allow update: if signedIn() && resource.data.claimedBy == null;
+    }
+
+    // Blog posts — public read of published content, admins manage everything
+    match /blogPosts/{postId} {
+      allow read: if resource.data.status != 'draft' || isActiveAdmin();
+      allow create, update, delete: if isActiveAdmin();
     }
 
     // Everything else is locked down until a real backend lands.

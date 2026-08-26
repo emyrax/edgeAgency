@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Play, Terminal, X } from 'lucide-react'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import TrustMarquee from './TrustMarquee'
-import { useDemoMedia, youtubeEmbedUrl } from '../lib/demoMedia'
+import concept from '../assets/concept.mp4'
+import { useHeroSettings, youTubeEmbedUrl } from '../lib/settings'
 import { HERO_MODULES } from '../data/content'
 
 const HEADLINE: { text: string; gradient?: boolean }[] = [
@@ -22,8 +23,11 @@ export default function Hero() {
   const marqueeRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [showConcept, setShowConcept] = useState(false)
-  const { media } = useDemoMedia()
-  const embedUrl = youtubeEmbedUrl(media.videoUrl)
+  const { hero } = useHeroSettings()
+
+  const demoVideo = hero?.mediaType === 'video' && hero.mediaUrl ? hero.mediaUrl : concept
+  const demoImage = hero?.mediaType === 'image' && hero.mediaUrl ? hero.mediaUrl : null
+  const demoYouTube = hero?.mediaType === 'youtube' && hero.mediaUrl ? youTubeEmbedUrl(hero.mediaUrl) : null
 
   useGSAP(
     () => {
@@ -312,9 +316,7 @@ export default function Hero() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-3 flex items-center justify-between px-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-frost">
-                  {media.title}
-                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-frost">Hero · demo</span>
                 <button
                   type="button"
                   onClick={closeConcept}
@@ -324,24 +326,18 @@ export default function Hero() {
                   <X size={16} />
                 </button>
               </div>
-              {embedUrl ? (
+              {demoYouTube ? (
                 <iframe
-                  src={embedUrl}
-                  title={media.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  src={demoYouTube}
+                  title="The Edge Agent demo"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                  className="aspect-video w-full rounded-xl border-0"
+                  className="aspect-video w-full rounded-xl"
                 />
+              ) : demoImage ? (
+                <img src={demoImage} alt="The Edge Agent demo" className="h-auto w-full rounded-xl" />
               ) : (
-                <video
-                  key={media.videoUrl}
-                  src={media.videoUrl}
-                  poster={media.posterUrl || undefined}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-auto w-full rounded-xl"
-                />
+                <video src={demoVideo} controls autoPlay playsInline className="h-auto w-full rounded-xl" />
               )}
             </motion.div>
           </motion.div>

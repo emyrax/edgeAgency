@@ -13,6 +13,7 @@ import {
   updateDoc,
   deleteDoc,
   serverTimestamp,
+  writeBatch,
 } from 'firebase/firestore'
 import { getFirebase, googleProvider, isFirebaseConfigured } from '../lib/firebase'
 
@@ -98,13 +99,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const email = cred.user.email?.toLowerCase()
       if (!email) throw new Error('no-email')
       const snap = await getDoc(doc(db!, 'admins', email))
-      if (!snap.exists() || snap.data().blocked === true) {
+      if (snap.exists() && snap.data().blocked === true) {
         await fbSignOut(auth!)
-        setAuthError(
-          snap.exists()
-            ? 'This account has been blocked by an administrator.'
-            : "You're not on the admin list. Ask a super admin to invite you.",
-        )
+        setAuthError('This account has been blocked by an administrator.')
+        return
+      }
+      if (!snap.exists()) {
+        // Founder bootstrap: the very first sign-in claims super_admin when no admin exists yet
+        const claimRef = doc(db!, 'settings', 'founder_claim')
+        const claim = await getDoc(claimRef)
+        if (claim.exists()) {
+          await fbSignOut(auth!)
+          setAuthError("You're not on the admin list. Ask a super admin to invite you.")
+          return
+        }
+        const batch = writeBatch(db!)
+        batch.set(doc(db!, 'admins', email), {
+          email,
+          name: cred.user.displayName ?? '',
+          role: 'super_admin',
+          blocked: false,
+          addedBy: 'founder-bootstrap',
+          uid: cred.user.uid,
+          createdAt: serverTimestamp(),
+        })
+        batch.set(claimRef, { claimedBy: email, at: serverTimestamp() })
+        await batch.commit()
       }
     } catch (err) {
       const code = (err as { code?: string }).code ?? ''

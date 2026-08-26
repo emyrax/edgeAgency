@@ -1,12 +1,39 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { ArticleMeta } from '../lib/seo'
-import { BLOG_POSTS, formatDate, getPostBySlug } from '../data/blog'
+import { BLOG_POSTS, formatDate, getPostBySlug, type BlogPost } from '../data/blog'
+import { getPublishedPostBySlug, toPublicPost } from '../lib/blogStore'
 import NewsletterPopup from '../components/NewsletterPopup'
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>()
-  const post = getPostBySlug(slug)
+  const [fsPost, setFsPost] = useState<BlogPost | null | 'loading'>('loading')
+
+  const staticPost = getPostBySlug(slug)
+
+  useEffect(() => {
+    let cancelled = false
+    setFsPost('loading')
+    void (async () => {
+      try {
+        const found = slug ? await getPublishedPostBySlug(slug) : null
+        if (!cancelled) {
+          if (found && found.slug) setFsPost(toPublicPost(found))
+          else setFsPost(null)
+        }
+      } catch {
+        if (!cancelled) setFsPost(null)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [slug])
+
+  // Prefer the Firestore version; fall back to the static seed copy.
+  const post: BlogPost | undefined =
+    fsPost === 'loading' ? undefined : fsPost ?? staticPost
 
   if (!post) {
     return (
@@ -26,7 +53,7 @@ export default function BlogPost() {
     )
   }
 
-  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3)
+  const relatedSource = BLOG_POSTS.filter((p) => p.slug !== post?.slug).slice(0, 3)
 
   return (
     <>
@@ -102,7 +129,7 @@ export default function BlogPost() {
               Keep reading
             </h2>
             <div className="mt-6 grid gap-4">
-              {related.map((p) => (
+              {relatedSource.map((p) => (
                 <Link
                   key={p.slug}
                   to={`/blog/${p.slug}`}
