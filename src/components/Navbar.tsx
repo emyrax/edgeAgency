@@ -81,7 +81,7 @@ export default function Navbar() {
             width={38}
             height={38}
             className="h-9 w-9 shrink-0 rounded-md object-cover"
-            style={{ filter: 'drop-shadow(0 0 8px rgba(30,111,168,0.3))' }}
+            style={{ filter: 'drop-shadow(0 0 8px rgba(216, 224, 230, 0.66))' }}
           />
           <span className="flex min-w-0 flex-col leading-none">
             <span className="truncate text-sm font-bold tracking-[0.22em] text-frost">

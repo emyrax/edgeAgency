@@ -7,8 +7,9 @@ import { toPublicPost, usePublishedPosts } from '../lib/blogStore'
 export default function BlogIndex() {
   const { posts: fsPosts, loading } = usePublishedPosts()
   const posts = useMemo<BlogPost[]>(() => {
-    if (fsPosts.length > 0) return fsPosts.map(toPublicPost)
-    return BLOG_POSTS
+    const dbPosts = fsPosts.map(toPublicPost)
+    const dbSlugs = new Set(dbPosts.map((p) => p.slug))
+    return [...dbPosts, ...BLOG_POSTS.filter((p) => !dbSlugs.has(p.slug))]
   }, [fsPosts])
   return (
     <>

@@ -157,7 +157,8 @@ export default function BlogManager() {
                           type="button"
                           onClick={() =>
                             void import('../../lib/blogStore').then(async ({ savePost }) => {
-                              await savePost({ ...p, status: 'published', publishedAt: p.publishedAt ?? new Date() }, p.id)
+                              const { id, createdAt, updatedAt, ...postInput } = p
+                              await savePost({ ...postInput, status: 'published', publishedAt: p.publishedAt ?? new Date() }, id)
                             })
                           }
                           className="rounded-full p-2 text-emerald-600 transition-colors hover:bg-emerald-500/10"

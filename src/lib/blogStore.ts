@@ -46,6 +46,14 @@ export type AdminBlogPost = {
 function tsToDate(v: unknown): Date | null {
   if (!v) return null
   if (v instanceof Timestamp) return v.toDate()
+  if (typeof v === 'object') {
+    if (typeof (v as any).toDate === 'function') {
+      return (v as any).toDate()
+    }
+    if ('seconds' in v && typeof (v as any).seconds === 'number') {
+      return new Date((v as any).seconds * 1000)
+    }
+  }
   if (typeof v === 'string') {
     const d = new Date(v)
     return Number.isNaN(d.getTime()) ? null : d
@@ -124,7 +132,11 @@ export async function savePost(input: SavePostInput, id?: string): Promise<strin
       input.scheduledAt instanceof Date ? Timestamp.fromDate(input.scheduledAt) : input.scheduledAt,
     updatedAt: serverTimestamp(),
   }
-  await setDoc(doc(db, 'blogPosts', postId), payload, { merge: true })
+  const writePromise = setDoc(doc(db, 'blogPosts', postId), payload, { merge: true })
+  const timeoutPromise = new Promise<void>((_, reject) =>
+    setTimeout(() => reject(new Error('Database write timed out. Check your network or Firebase configuration.')), 8000)
+  )
+  await Promise.race([writePromise, timeoutPromise])
   return postId
 }
 

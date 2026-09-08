@@ -151,6 +151,7 @@ export default function PostEditor() {
   const doSave = async (statusOverride?: PostStatus): Promise<void> => {
     setError('')
     if (!post.title.trim()) {
+      setSaving(false)
       setError('A title is required before saving.')
       return
     }
