@@ -17,7 +17,7 @@ export type AiResult = { text: string }
 async function callGemini(systemPrompt: string, userPrompt: string, maxTokens = 4096): Promise<string> {
   const API_KEY = (import.meta.env.VITE_GEMINI_API_KEY as string | undefined)?.trim() || ''
   if (!API_KEY) throw new Error('missing-key')
-  const MODEL = (import.meta.env.VITE_GEMINI_MODEL as string | undefined)?.trim() || 'gemini-2.5-flash'
+  const MODEL = (import.meta.env.VITE_GEMINI_MODEL as string | undefined)?.trim() || 'gemini-3.6-flash'
 
   const generationConfig: Record<string, unknown> = {
     temperature: 0.7,

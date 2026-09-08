@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react'
-import { doc, onSnapshot, setDoc, serverTimestamp, Timestamp } from 'firebase/firestore'
+import {
+  doc,
+  getDoc,
+  onSnapshot,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+  type FieldValue,
+} from 'firebase/firestore'
 import { getFirebase } from './firebase'
 import { generateDraft, generateExcerpt, generateMetaTags } from './aiContent'
 import { estimateReadingTime, savePost } from './blogStore'
 
 export const DEFAULT_NICHES = ['AI agents', 'AI automation', 'AI consulting', 'AI marketing']
+
+export type AutoPostPostInfo = { title: string; slug: string; at: Date | null }
 
 export type AutoPostConfig = {
   enabled: boolean
@@ -14,6 +24,15 @@ export type AutoPostConfig = {
   lastRunAt: Date | null
   lastGeneratedTitle?: string
   lastGeneratedSlug?: string
+  lastError?: string
+  lastErrorAt?: Date | null
+  lastPosts: AutoPostPostInfo[]
+}
+
+/** Patch accepted by saveAutoPostConfig — allows Firestore server field sentinels. */
+export type AutoPostConfigPatch = Partial<Omit<AutoPostConfig, 'lastRunAt' | 'lastErrorAt'>> & {
+  lastRunAt?: Date | FieldValue | null
+  lastErrorAt?: Date | FieldValue | null
 }
 
 const DEFAULTS: AutoPostConfig = {
@@ -22,6 +41,13 @@ const DEFAULTS: AutoPostConfig = {
   niches: DEFAULT_NICHES,
   wordCount: 900,
   lastRunAt: null,
+  lastPosts: [],
+}
+
+function toDate(value: unknown): Date | null {
+  if (value instanceof Timestamp) return value.toDate()
+  if (typeof value === 'string') return new Date(value)
+  return null
 }
 
 function mapConfig(data: Record<string, unknown> | undefined): AutoPostConfig {
@@ -31,14 +57,23 @@ function mapConfig(data: Record<string, unknown> | undefined): AutoPostConfig {
     intervalHours: Number(data.intervalHours) || DEFAULTS.intervalHours,
     niches: Array.isArray(data.niches) && data.niches.length ? data.niches.map(String) : [...DEFAULT_NICHES],
     wordCount: Number(data.wordCount) || DEFAULTS.wordCount,
-    lastRunAt:
-      data.lastRunAt instanceof Timestamp
-        ? data.lastRunAt.toDate()
-        : typeof data.lastRunAt === 'string'
-          ? new Date(data.lastRunAt)
-          : null,
+    lastRunAt: toDate(data.lastRunAt),
     lastGeneratedTitle: data.lastGeneratedTitle as string | undefined,
     lastGeneratedSlug: data.lastGeneratedSlug as string | undefined,
+    lastError: typeof data.lastError === 'string' ? data.lastError : undefined,
+    lastErrorAt: toDate(data.lastErrorAt),
+    lastPosts: Array.isArray(data.lastPosts)
+      ? data.lastPosts
+          .map((p): AutoPostPostInfo | null => {
+            if (!p || typeof p !== 'object') return null
+            const rec = p as Record<string, unknown>
+            const title = typeof rec.title === 'string' ? rec.title : ''
+            const slug = typeof rec.slug === 'string' ? rec.slug : ''
+            if (!title || !slug) return null
+            return { title, slug, at: toDate(rec.at) }
+          })
+          .filter((p): p is AutoPostPostInfo => p !== null)
+      : [],
   }
 }
 
@@ -57,7 +92,14 @@ export function useAutoPostConfig(): AutoPostConfig | null {
   return cfg
 }
 
-export async function saveAutoPostConfig(cfg: Partial<AutoPostConfig>): Promise<void> {
+async function readAutoPostConfig(): Promise<AutoPostConfig | null> {
+  const { db } = getFirebase()
+  if (!db) return null
+  const snap = await getDoc(doc(db, 'settings', 'autoPost'))
+  return snap.exists() ? mapConfig(snap.data() as Record<string, unknown>) : null
+}
+
+export async function saveAutoPostConfig(cfg: AutoPostConfigPatch): Promise<void> {
   const { db } = getFirebase()
   if (!db) throw new Error('Firebase is not configured.')
   await setDoc(doc(db, 'settings', 'autoPost'), cfg, { merge: true })
@@ -99,10 +141,16 @@ export async function runAutoPostOnce(niches: string[], wordCount: number): Prom
     },
     aiGenerated: true,
   })
+
+  const current = await readAutoPostConfig()
+  const run = { title: topic.headline, slug, at: new Date() }
   await saveAutoPostConfig({
-    lastRunAt: serverTimestamp() as unknown as Date,
+    lastRunAt: serverTimestamp(),
     lastGeneratedTitle: topic.headline,
     lastGeneratedSlug: slug,
+    lastError: '',
+    lastErrorAt: null,
+    lastPosts: [run, ...(current?.lastPosts ?? [])].slice(0, 5),
   })
   return { title: topic.headline, slug }
 }
@@ -134,8 +182,11 @@ export function useAutoPostRunner(config: AutoPostConfig | null, isAdminActive: 
         const result = await runAutoPostOnce(config.niches, config.wordCount)
         if (!cancelled) setJustGenerated(result.title)
       } catch (err) {
-        if (!cancelled) setLastError((err as Error).message)
+        const msg = (err as Error).message || 'Unknown autopilot error'
+        if (!cancelled) setLastError(msg)
         sessionStorage.removeItem(guardKey)
+        // persist so the error is visible beyond this browser session
+        void saveAutoPostConfig({ lastError: msg, lastErrorAt: serverTimestamp() }).catch(() => {})
       } finally {
         if (!cancelled) setRunning(false)
       }

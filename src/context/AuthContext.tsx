@@ -16,6 +16,7 @@ import {
   writeBatch,
 } from 'firebase/firestore'
 import { getFirebase, googleProvider, isFirebaseConfigured } from '../lib/firebase'
+import { seedStaticPosts } from '../lib/blogStore'
 
 export type AdminRole = 'super_admin' | 'admin'
 
@@ -190,6 +191,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const isAdmin = Boolean(profile && !profile.blocked)
+
+  // Seed the Firestore blog with the 6 starter posts the first time an admin signs in.
+  // Idempotent — no-op once the collection is non-empty.
+  useEffect(() => {
+    if (!configured || !isAdmin) return
+    void seedStaticPosts().catch(() => {})
+  }, [configured, isAdmin])
 
   return (
     <Ctx.Provider

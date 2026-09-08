@@ -291,6 +291,12 @@ function PilotPanel() {
           {initial.lastGeneratedTitle ? ` · "${initial.lastGeneratedTitle}"` : ''}
         </p>
       )}
+      {initial?.lastError && (
+        <p className="mt-2 rounded-xl bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-600">
+          Last attempt failed: {initial.lastError}
+          {initial.lastErrorAt ? ` (${initial.lastErrorAt.toLocaleString()})` : ''}
+        </p>
+      )}
     </section>
   )
 }

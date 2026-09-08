@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { BLOG_POSTS, formatDate, type BlogPost } from '../data/blog'
+import { formatDate, type BlogPost } from '../data/blog'
 
 export default function BlogCard({ post }: { post: BlogPost }) {
   return (
@@ -40,7 +40,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
 }
 
 export function BlogGrid({ posts }: { posts?: BlogPost[] }) {
-  const list = posts && posts.length > 0 ? posts : BLOG_POSTS
+  const list = posts ?? []
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {list.map((post) => (

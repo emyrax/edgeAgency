@@ -1,16 +1,10 @@
-import { useMemo } from 'react'
 import { PageMeta } from '../lib/seo'
-import { BLOG_POSTS, type BlogPost } from '../data/blog'
 import { BlogGrid } from '../components/BlogCard'
 import { toPublicPost, usePublishedPosts } from '../lib/blogStore'
 
 export default function BlogIndex() {
   const { posts: fsPosts, loading } = usePublishedPosts()
-  const posts = useMemo<BlogPost[]>(() => {
-    const dbPosts = fsPosts.map(toPublicPost)
-    const dbSlugs = new Set(dbPosts.map((p) => p.slug))
-    return [...dbPosts, ...BLOG_POSTS.filter((p) => !dbSlugs.has(p.slug))]
-  }, [fsPosts])
+  const posts = fsPosts.map(toPublicPost)
   return (
     <>
       <PageMeta
@@ -51,8 +45,12 @@ export default function BlogIndex() {
           <div className="mt-14">
             {loading ? (
               <p className="py-16 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-muted">Loading articles…</p>
-            ) : (
+            ) : posts.length > 0 ? (
               <BlogGrid posts={posts} />
+            ) : (
+              <p className="py-16 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
+                No published articles yet — check back soon.
+              </p>
             )}
           </div>
         </div>

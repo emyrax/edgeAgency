@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Send, Sparkles, X } from 'lucide-react'
 import { answerQuestion } from '../lib/chatEngine'
-import { askGemini, hasGeminiKey, type ChatTurn } from '../lib/gemini'
+import { askGemini, checkGeminiHealth, type ChatTurn, type GeminiHealth } from '../lib/gemini'
 import { CONFIDENTIAL_REPLY, isConfidential } from '../lib/guardrails'
 import { QUICK_QUESTIONS } from '../data/knowledge'
 
@@ -32,6 +32,15 @@ export default function EdgeAIChat() {
   const scrollRef = useRef<HTMLDivElement>(null)
   const msgsRef = useRef(messages)
   const uidRef = useRef(0)
+
+  const [health, setHealth] = useState<GeminiHealth>({
+    state: 'checking',
+    label: 'checking…',
+  })
+
+  useEffect(() => {
+    void checkGeminiHealth().then(setHealth)
+  }, [])
 
   useEffect(() => {
     msgsRef.current = messages
@@ -85,16 +94,21 @@ export default function EdgeAIChat() {
       // Guardrail: refuse confidential/internal questions before any engine runs
       if (isConfidential(text)) {
         await new Promise((r) => setTimeout(r, 450))
-        pushBot({ role: 'bot', text: CONFIDENTIAL_REPLY.text, cta: CONFIDENTIAL_REPLY.cta, offline: !hasGeminiKey() })
+        pushBot({
+          role: 'bot',
+          text: CONFIDENTIAL_REPLY.text,
+          cta: CONFIDENTIAL_REPLY.cta,
+          offline: health.state !== 'ok',
+        })
         return
       }
-      if (!hasGeminiKey()) throw new Error('no-key')
       const history: ChatTurn[] = msgsRef.current
         .filter((m) => m.id !== GREETING_ID)
         .map((m) => ({ role: m.role, text: m.text }))
       const reply = await askGemini(history, text)
       pushBot({ role: 'bot', text: reply.text, cta: reply.cta, offline: false })
-    } catch {
+    } catch (err) {
+      console.error('[EDGE AI] Gemini unavailable — fell back to the local knowledge base.', err)
       await new Promise((r) => setTimeout(r, 550))
       const ans = answerQuestion(text)
       pushBot({ role: 'bot', text: ans.text, cta: ans.cta, offline: true })
@@ -108,7 +122,15 @@ export default function EdgeAIChat() {
     void send(input)
   }
 
-  const live = hasGeminiKey()
+  const healthDot =
+    health.state === 'ok' ? 'bg-emerald-400' : health.state === 'degraded' ? 'bg-red-400' : 'bg-amber-400'
+
+  const statusLine =
+    health.state === 'ok'
+      ? 'Gemini live'
+      : health.state === 'degraded'
+        ? 'AI offline — using knowledge base'
+        : 'built-in knowledge base'
 
   return (
     <>
@@ -144,13 +166,14 @@ export default function EdgeAIChat() {
               <div className="flex items-center gap-3 border-b border-frost/10 bg-gradient-to-r from-primary/15 via-mid/10 to-transparent px-4 pb-3.5 pt-[calc(0.875rem+env(safe-area-inset-top))] sm:pt-3.5">
                 <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-navy text-white">
                   <Sparkles size={16} />
-                  <span className={`absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white ${live ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+                  <span
+                    title={health.detail ?? statusLine}
+                    className={`absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white ${healthDot}`}
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-sm font-bold tracking-[0.18em] text-ink">EDGE AI</p>
-                  <p className="truncate text-[11px] text-muted">
-                    The Edge Agent · {live ? `${"chat aren't saved by default"} · live` : 'built-in knowledge base'}
-                  </p>
+                  <p className="truncate text-[11px] text-muted">{statusLine}</p>
                 </div>
                 <button
                   type="button"

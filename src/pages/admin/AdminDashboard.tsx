@@ -137,11 +137,11 @@ export default function AdminDashboard() {
 
       {/* Content */}
       <div className="lg:pl-[248px]">
-        {(runner.justGenerated || runner.lastError || runner.running) && (
+        {(runner.justGenerated || runner.lastError || runner.running || (autoCfg?.enabled && autoCfg.lastError)) && (
           <div className="mx-auto mt-4 max-w-6xl px-4 sm:px-6">
             <div
               className={`rounded-2xl px-5 py-3.5 text-sm font-medium ${
-                runner.lastError
+                runner.lastError || (autoCfg?.enabled && autoCfg.lastError)
                   ? 'border border-red-500/20 bg-red-500/10 text-red-600'
                   : 'border border-frost/20 bg-frost/10 text-primary'
               }`}
@@ -158,7 +158,9 @@ export default function AdminDashboard() {
                   </NavLink>
                 </span>
               ) : (
-                `Autopilot error: ${runner.lastError}`
+                `Autopilot error: ${runner.lastError || autoCfg?.lastError || 'unknown error'}${
+                  autoCfg?.lastErrorAt ? ` (${autoCfg.lastErrorAt.toLocaleString()})` : ''
+                }`
               )}
             </div>
           </div>

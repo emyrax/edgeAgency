@@ -6,6 +6,7 @@ import {
   onSnapshot,
   query,
   orderBy,
+  where,
   setDoc,
   deleteDoc,
   serverTimestamp,
@@ -184,7 +185,7 @@ export function useAllPosts() {
   return posts
 }
 
-/** Real-time published posts for the public blog. Falls back to static seed when Firestore is empty/unconfigured. */
+/** Real-time published posts for the public blog. Firestore is the only source of truth. */
 export function usePublishedPosts(): { posts: AdminBlogPost[]; loading: boolean } {
   const [posts, setPosts] = useState<AdminBlogPost[]>([])
   const [loading, setLoading] = useState(true)
@@ -197,10 +198,12 @@ export function usePublishedPosts(): { posts: AdminBlogPost[]; loading: boolean 
     const unsub = onSnapshot(
       query(
         collection(db, 'blogPosts'),
-        orderBy('publishedAt', 'desc'),
+        where('status', '==', 'published'),
       ),
       (snap) => {
-        const mapped = snap.docs.map((d) => mapPost(d.id, d.data())).filter((p) => p.status === 'published')
+        const mapped = snap.docs
+          .map((d) => mapPost(d.id, d.data()))
+          .sort((a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0))
         setPosts(mapped)
         setLoading(false)
       },
@@ -216,9 +219,22 @@ export function usePublishedPosts(): { posts: AdminBlogPost[]; loading: boolean 
 export async function getPublishedPostBySlug(slug: string): Promise<AdminBlogPost | null> {
   const { db } = getFirebase()
   if (!db) return null
-  const snap = await getDocs(query(collection(db, 'blogPosts')))
-  const match = snap.docs.find((d) => d.data().slug === slug && d.data().status === 'published')
+  const snap = await getDocs(query(collection(db, 'blogPosts'), where('slug', '==', slug)))
+  const match = snap.docs.find((d) => d.data().status === 'published')
   return match ? mapPost(match.id, match.data()) : null
+}
+
+/** Recent published posts minus `slug`, for the "keep reading" section. */
+export async function getRelatedPosts(slug: string, limit = 3): Promise<BlogPost[]> {
+  const { db } = getFirebase()
+  if (!db) return []
+  const snap = await getDocs(query(collection(db, 'blogPosts'), where('status', '==', 'published')))
+  return snap.docs
+    .map((d) => mapPost(d.id, d.data()))
+    .filter((p) => p.slug !== slug)
+    .sort((a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0))
+    .slice(0, limit)
+    .map(toPublicPost)
 }
 
 /** One-time migration of static seed posts into Firestore. */

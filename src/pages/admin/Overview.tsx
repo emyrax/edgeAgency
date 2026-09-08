@@ -2,6 +2,16 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bot, FileText, KeyRound, Loader2, PenLine, Rocket, TrendingUp, Upload } from 'lucide-react'
 import { publishScheduledPosts, seedStaticPosts, useAllPosts } from '../../lib/blogStore'
+import { useAutoPostConfig } from '../../lib/autoPost'
+
+function dueInLabel(cfg: ReturnType<typeof useAutoPostConfig>): string {
+  if (!cfg?.enabled) return 'paused'
+  if (!cfg.lastRunAt) return 'due now'
+  const diff = cfg.lastRunAt.getTime() + cfg.intervalHours * 3600_000 - Date.now()
+  if (diff <= 0) return 'due now'
+  const mins = Math.ceil(diff / 60_000)
+  return mins < 60 ? `next in ${mins}m` : `next in ${Math.ceil(mins / 60)}h`
+}
 
 function Stat({ label, value, icon: Icon, tone }: { label: string; value: number | string; icon: typeof FileText; tone: string }) {
   return (
@@ -19,6 +29,7 @@ function Stat({ label, value, icon: Icon, tone }: { label: string; value: number
 
 export default function Overview() {
   const posts = useAllPosts()
+  const autoCfg = useAutoPostConfig()
   const [publishing, setPublishing] = useState(false)
   const [seeding, setSeeding] = useState(false)
   const [notice, setNotice] = useState('')
@@ -124,6 +135,46 @@ export default function Overview() {
 
         <section className="flex flex-col gap-4">
           <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Quick actions</p>
+          {autoCfg && (
+            <div className="rounded-2xl border border-frost/15 bg-white/70 p-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="flex items-center gap-2 text-sm font-bold text-ink">
+                  <Bot size={15} className={autoCfg.enabled ? 'text-frost' : 'text-muted/50'} />
+                  AI autopilot
+                </p>
+                <span
+                  className={`rounded-full px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-wider ${
+                    autoCfg.enabled ? 'bg-emerald-500/10 text-emerald-700' : 'bg-frost/10 text-muted'
+                  }`}
+                >
+                  {dueInLabel(autoCfg)}
+                </span>
+              </div>
+              {autoCfg.enabled && (
+                <>
+                  <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                    {autoCfg.lastRunAt ? (
+                      <>Last run {autoCfg.lastRunAt.toLocaleString()}</>
+                    ) : (
+                      'No run yet — a draft is generated the next time the dashboard is open.'
+                    )}
+                    {autoCfg.lastPosts[0] ? <> · last: “{autoCfg.lastPosts[0].title}”</> : ''}
+                  </p>
+                  {autoCfg.lastError && (
+                    <p className="mt-2 rounded-xl bg-red-500/10 px-3 py-2 text-[11px] font-medium text-red-600">
+                      Last attempt failed: {autoCfg.lastError}
+                    </p>
+                  )}
+                </>
+              )}
+              <Link
+                to="/admin/seo"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-frost/10 px-4 py-1.5 text-[11px] font-bold text-primary transition-colors hover:bg-frost/20"
+              >
+                Configure →
+              </Link>
+            </div>
+          )}
           {[
             { to: '/admin/blog/new', icon: PenLine, title: 'Write a new post', desc: 'Rich editor + AI assistant' },
             { to: '/admin/blog', icon: FileText, title: 'Manage blog', desc: 'Drafts, schedule & publishing' },

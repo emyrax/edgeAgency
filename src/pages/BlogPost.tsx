@@ -2,15 +2,25 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { ArticleMeta } from '../lib/seo'
-import { BLOG_POSTS, formatDate, getPostBySlug, type BlogPost } from '../data/blog'
-import { getPublishedPostBySlug, toPublicPost } from '../lib/blogStore'
+import { formatDate, type BlogPost } from '../data/blog'
+import { getPublishedPostBySlug, getRelatedPosts, toPublicPost } from '../lib/blogStore'
 import NewsletterPopup from '../components/NewsletterPopup'
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>()
   const [fsPost, setFsPost] = useState<BlogPost | null | 'loading'>('loading')
+  const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([])
 
-  const staticPost = getPostBySlug(slug)
+  useEffect(() => {
+    if (!slug) return
+    let cancelled = false
+    void getRelatedPosts(slug, 3).then((posts) => {
+      if (!cancelled) setRelatedPosts(posts)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [slug])
 
   useEffect(() => {
     let cancelled = false
@@ -31,9 +41,8 @@ export default function BlogPost() {
     }
   }, [slug])
 
-  // Prefer the Firestore version; fall back to the static seed copy.
-  const post: BlogPost | undefined =
-    fsPost === 'loading' ? undefined : fsPost ?? staticPost
+  // Firestore is the only source of truth for article content.
+  const post: BlogPost | undefined = fsPost === 'loading' ? undefined : fsPost ?? undefined
 
   if (!post) {
     return (
@@ -52,8 +61,6 @@ export default function BlogPost() {
       </main>
     )
   }
-
-  const relatedSource = BLOG_POSTS.filter((p) => p.slug !== post?.slug).slice(0, 3)
 
   return (
     <>
@@ -129,7 +136,7 @@ export default function BlogPost() {
               Keep reading
             </h2>
             <div className="mt-6 grid gap-4">
-              {relatedSource.map((p) => (
+              {relatedPosts.map((p) => (
                 <Link
                   key={p.slug}
                   to={`/blog/${p.slug}`}
