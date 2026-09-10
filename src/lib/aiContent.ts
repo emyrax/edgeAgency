@@ -1,11 +1,13 @@
 import { hasGeminiKey, geminiModelName } from './gemini'
 
+const PROXY_URL = (import.meta.env.VITE_GEMINI_PROXY as string | undefined)?.trim() || '/api/gemini'
+
 const ENDPOINT = (model: string) =>
   `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
 
 const TIMEOUT_MS = 60_000
 
-export const aiAvailable = hasGeminiKey
+export const aiAvailable = () => Boolean(PROXY_URL) || hasGeminiKey()
 
 const BRAND_CONTEXT = `The Edge Agent — an AI-native agency that takes businesses from experimenting with AI to operating with it.
 Services: AI consulting & strategy audits, custom AI agents, AI automation (n8n/Make/Zapier + LLMs), AI marketing, custom development.
@@ -15,6 +17,61 @@ Website: theedgeagent.com`
 export type AiResult = { text: string }
 
 async function callGemini(systemPrompt: string, userPrompt: string, maxTokens = 4096): Promise<string> {
+  const errors: string[] = []
+  if (PROXY_URL) {
+    try {
+      return await callGeminiViaProxy(systemPrompt, userPrompt, maxTokens)
+    } catch (err) {
+      errors.push(`proxy:${(err as Error).message}`)
+    }
+  }
+  if (hasGeminiKey()) {
+    try {
+      return await callGeminiDirect(systemPrompt, userPrompt, maxTokens)
+    } catch (err) {
+      errors.push(`direct:${(err as Error).message}`)
+    }
+  }
+  throw new Error(errors.join(' | ') || 'missing-key')
+}
+
+async function callGeminiViaProxy(systemPrompt: string, userPrompt: string, maxTokens: number): Promise<string> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+  try {
+    const res = await fetch(`${PROXY_URL}?raw=1`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: userPrompt,
+        system: systemPrompt,
+        model: geminiModelName(),
+        raw: true,
+        maxTokens,
+        temperature: 0.7,
+      }),
+      signal: controller.signal,
+    })
+    if (!res.ok) {
+      let reason = `proxy-${res.status}`
+      try {
+        const body = (await res.json()) as { error?: { code?: string; reason?: string; message?: string } }
+        if (body.error) reason = [body.error.code, body.error.reason, body.error.message].filter(Boolean).join(' — ')
+      } catch {
+        /* non-JSON error body */
+      }
+      throw new Error(reason)
+    }
+    const data = (await res.json()) as { text?: string }
+    const text = (data.text ?? '').trim()
+    if (!text) throw new Error('proxy-empty')
+    return text
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function callGeminiDirect(systemPrompt: string, userPrompt: string, maxTokens: number): Promise<string> {
   const API_KEY = (import.meta.env.VITE_GEMINI_API_KEY as string | undefined)?.trim() || ''
   if (!API_KEY) throw new Error('missing-key')
   const MODEL = (import.meta.env.VITE_GEMINI_MODEL as string | undefined)?.trim() || 'gemini-3.6-flash'
