@@ -9,6 +9,7 @@
 
 ## Key Resources
 - [Homepage](https://edgeagen.xyz/): Main portfolio and service summary.
+- [About Us](https://edgeagen.xyz/about): The story, founder and principles behind Edge Agency.
 - [Services](https://edgeagen.xyz/#services): Comprehensive breakdown of engineering and design solutions.
 - [Contact](https://edgeagen.xyz/#contact): Inquiries and project discovery.
 - [Blog](https://edgeagen.xyz/blog): Guides on engineering, interactive web, and brand systems.

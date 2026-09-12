@@ -437,6 +437,7 @@ export const FOOTER_LINKS: { title: string; links: { label: string; href: string
   {
     title: 'Company',
     links: [
+      { label: 'About', href: '/about' },
       { label: 'Process', href: '/#process' },
       { label: 'Engagements', href: '/#engagements' },
       { label: 'Security', href: '/#security' },

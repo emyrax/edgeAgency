@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import LandingPage from './pages/LandingPage'
+import AboutPage from './pages/AboutPage'
 import BlogLayout from './components/BlogLayout'
 import BlogIndex from './pages/BlogIndex'
 import BlogPost from './pages/BlogPost'
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/about" element={<AboutPage />} />
       <Route element={<BlogLayout />}>
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/:slug" element={<BlogPost />} />

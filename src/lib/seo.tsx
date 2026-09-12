@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { SITE_URL } from '../data/blog'
+import { FOUNDER } from '../data/content'
 
 const OG_IMAGE = `${SITE_URL}/og-image.png`
 
@@ -86,15 +87,41 @@ export function organizationJsonLd(): Record<string, unknown> {
     name: 'Edge Agency',
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
-    sameAs: [],
+    sameAs: [FOUNDER.socials.twitter, FOUNDER.socials.linkedin, FOUNDER.socials.github],
     description:
       'Digital agency specializing in web portal development, 3D interactive applications, motion design, and brand identity systems.',
+    founder: { '@type': 'Person', name: FOUNDER.name, url: SITE_URL },
     knowsAbout: [
       'Web Portal Engineering',
       'Interactive Web Applications',
       'Brand Identity Design',
       'Motion Graphics',
       'Serverless Web Architecture',
+    ],
+  }
+}
+
+export function personJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: FOUNDER.name,
+    alternateName: FOUNDER.alias,
+    jobTitle: 'Founder & CEO',
+    worksFor: { '@type': 'Organization', name: 'Edge Agency', url: SITE_URL },
+    url: SITE_URL,
+    image: `${SITE_URL}/founder.jpg`,
+    sameAs: [FOUNDER.socials.twitter, FOUNDER.socials.linkedin, FOUNDER.socials.github],
+    address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Nigeria, Nsukka' },
+    knowsAbout: [
+      'AI Agents',
+      'AI Automation',
+      'Mechatronics Engineering',
+      'Full-Stack Development',
+      'Web3',
+      'DevOps',
+      'Quantum Computing',
     ],
   }
 }
