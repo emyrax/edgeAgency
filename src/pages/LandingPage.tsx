@@ -31,8 +31,8 @@ export default function LandingPage() {
   return (
     <div id="top" className="relative min-h-screen">
       <PageMeta
-        title="The Edge Agent — Build the AI-Native Business"
-        description="The AI-native agency taking businesses from experimenting with AI to operating with it: AI consulting, agents, automation, marketing and custom development."
+        title="Edge Agency — Web Engineering, Motion & Brand Identity"
+        description="Edge Agency builds high-performance web portals, interactive 3D applications, brand identities, and visual motion systems."
         path="/"
         jsonLd={organizationJsonLd()}
       />

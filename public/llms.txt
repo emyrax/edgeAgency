@@ -1,36 +1,26 @@
-# The Edge Agent
+# Edge Agency
 
-> AI-native agency taking businesses from experimenting with AI to operating with it. Services: AI consulting, AI agents, AI automation, AI marketing and custom development.
+> Edge Agency is a high-performance digital agency specializing in modern web portal engineering, interactive 3D web applications, motion graphics, and strategic brand identity systems.
 
-The Edge Agent designs, builds and operates production AI systems for small and mid-sized businesses: customer-support agents, sales automation, document processing, marketing systems and custom internal tools. Engagements run from a free discovery call to a short audit, one pilot build with measurable success criteria, then managed scale.
+## Core Capabilities & Services
+- **Web Portal & Software Engineering**: Production-ready web applications, electoral portals, and serverless architectures built with React, TypeScript, and cloud services.
+- **Interactive Web & Motion**: Dynamic 3D UI, particle systems, web animation, and high-converting video storyboard assets.
+- **Brand Identity & Creative Strategy**: Visual positioning, vector logos, media production, and digital campaign design.
 
-## Services
-
-- [AI Consulting](https://theedgeagent.com/#services): readiness audits, strategy, roadmaps, workflow analysis, team training
-- [AI Agents](https://theedgeagent.com/#services): customer support agents, sales qualification, research agents, knowledge assistants, WhatsApp & web agents
-- [AI Automation](https://theedgeagent.com/#services): CRM automation, document processing, lead routing, email automation, API & webhook integration
-- [AI Marketing](https://theedgeagent.com/#services): campaigns, content systems, analytics
-- [Custom Development](https://theedgeagent.com/#services): APIs, dashboards, internal tools, AI products
+## Key Resources
+- [Homepage](https://edgeagen.xyz/): Main portfolio and service summary.
+- [Services](https://edgeagen.xyz/#services): Comprehensive breakdown of engineering and design solutions.
+- [Contact](https://edgeagen.xyz/#contact): Inquiries and project discovery.
+- [Blog](https://edgeagen.xyz/blog): Guides on engineering, interactive web, and brand systems.
 
 ## Blog
 
-Practical guides on AI agents, automation and consulting:
+Practical guides from the Edge Agency team:
 
-- [Blog index](https://theedgeagent.com/blog)
-- [What Is an AI Agent and How Does It Work?](https://theedgeagent.com/blog/what-is-an-ai-agent-and-how-does-it-work)
-- [AI Automation vs. Traditional Automation](https://theedgeagent.com/blog/ai-automation-vs-traditional-automation)
-- [5 Signs Your Business Is Ready for AI Consulting](https://theedgeagent.com/blog/signs-your-business-is-ready-for-ai-consulting)
-- [Building a Custom AI Agent for Customer Support](https://theedgeagent.com/blog/building-a-custom-ai-agent-for-customer-support)
-- [AI Marketing: How AI Is Changing Digital Campaigns](https://theedgeagent.com/blog/ai-marketing-how-ai-is-changing-digital-campaigns)
-- [Our Process: From Audit to Production AI in Weeks](https://theedgeagent.com/blog/the-edge-agent-process-from-audit-to-production)
+- [Our Process: From Audit to Production AI in Weeks, Not Years](https://edgeagen.xyz/blog/the-edge-agent-process-from-audit-to-production): A transparent walkthrough of how The Edge Agent takes businesses from first conversation to running production AI — the six stages, deliverables and timelines.
+- [AI Marketing: How AI Is Quietly Rewriting Digital Campaigns](https://edgeagen.xyz/blog/ai-marketing-how-ai-is-changing-digital-campaigns): Creative generation is the visible tip. Underneath, AI has changed targeting, testing velocity, personalisation and reporting. What actually matters for marketers now.
+- [Building a Custom AI Agent for Customer Support: A Field Guide](https://edgeagen.xyz/blog/building-a-custom-ai-agent-for-customer-support): From knowledge base prep to escalation design — the concrete steps of shipping a support agent that customers actually like and your team actually trusts.
+- [5 Signs Your Business Is Ready for AI Consulting](https://edgeagen.xyz/blog/signs-your-business-is-ready-for-ai-consulting): Not every company needs an AI strategy on Monday. These five signals mean it is time to bring in outside expertise — and what a good engagement should look like.
+- [AI Automation vs. Traditional Automation: What's Actually Different?](https://edgeagen.xyz/blog/ai-automation-vs-traditional-automation): Rules break when reality changes. AI automation bends instead. A practical comparison of when to use rules, when to use models — and when to combine both.
+- [What Is an AI Agent and How Does It Work?](https://edgeagen.xyz/blog/what-is-an-ai-agent-and-how-does-it-work): AI agents are the shift from tools that answer to systems that act. Here is a plain-English breakdown of how they perceive, reason and execute work.
 
-## Key facts
-
-- Process: Discover → Design → Build → Validate → Launch → Scale (first production value typically in weeks)
-- Engagement tiers: AI Audit (fixed scope), Pilot Build (weeks), Managed Retainer (ongoing operations)
-- Integrations: OpenAI, Anthropic, Gemini, Supabase, AWS, Vercel, n8n, Docker, WhatsApp, Slack, HubSpot, Salesforce, Shopify, Zapier, Make, Google Workspace, Notion, GitHub
-- Contact email: hello@theedgeagent.com
-
-## Booking
-
-Free 30-minute discovery call: [https://theedgeagent.com/#demo](https://theedgeagent.com/#demo)

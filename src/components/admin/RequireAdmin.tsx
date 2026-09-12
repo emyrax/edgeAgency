@@ -8,7 +8,7 @@ export default function RequireAdmin({ children }: { children: ReactNode }) {
   const location = useLocation()
 
   useEffect(() => {
-    document.title = 'Admin — The Edge Agent'
+    document.title = 'Admin — Edge Agency'
   }, [])
 
   if (!configured) {

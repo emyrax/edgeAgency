@@ -5,8 +5,53 @@ export const NAV_LINKS = [
   { label: 'Platform', href: '/#platform' },
   { label: 'Process', href: '/#process' },
   { label: 'Engagements', href: '/#engagements' },
+  { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
 ]
+
+export const FOUNDER = {
+  name: 'Ekwueme Miracle',
+  alias: 'Emyrax',
+  role: 'Founder & CEO, Edge Agency',
+  tagline: 'Mechatronics × AI · First-principles builder',
+  location: 'Lagos, Nigeria',
+  quote:
+    'I choose to focus on helping business leaders cut through the noise and uncover where AI truly delivers value.',
+  bio: [
+    'Ekwueme Miracle — building as Emyrax — is the founder and CEO of Edge Agency. He is a Mechatronics engineer (B.Eng, University of Nigeria, Nsukka), a Microsoft Learn Student Ambassador, a certified AWS AI Practitioner, and a full-stack engineer who spans everything from AI bots and automation to Web2/Web3 platforms, mobile and DevOps.',
+    'Before building Edge Agency, he led as Head of Legislative for the Nigerian Universities Engineering Students Association (NUESA 2024/25, UNN Chapter), served as South-East campus lead at Nithub, co-founded ventures like UcartStore and Ibuyunn, and is building yuinx_ai. His teams have advanced through the SEVCP pitch competition (1,000+ submissions) and he is active across the Hult Prize ecosystem and Nigeria\u2019s mechatronics community.',
+    'That mix — deep engineering, operating experience, and community leadership — is exactly why Edge Agency can take clients from experimenting with AI to operating with it.',
+  ],
+  credentials: [
+    { label: 'B.Eng Mechatronics, Robotics & Automation', note: 'University of Nigeria, Nsukka' },
+    { label: 'Microsoft Learn Student Ambassador', note: 'Microsoft' },
+    { label: 'AWS Certified AI Practitioner', note: 'AWS · Udacity Scholars' },
+    { label: 'Founder (CEO)', note: 'Edge Agency · MyRaX' },
+    { label: 'Head of Legislative', note: 'NUESA 2024/25 · UNN Chapter' },
+    { label: 'South-East Campus Lead', note: 'Nithub' },
+  ],
+  milestones: [
+    { period: '2026', title: 'Building Edge Agency', note: 'From experiments to operating with AI — consulting, agents, automation, marketing and custom dev.' },
+    { period: '2026', title: 'Advancing in SEVCP Pitch Competition', note: 'Recognised among 1,000+ submissions.' },
+    { period: '2024–25', title: 'Head of Legislative, NUESA UNN', note: 'Led the legislative arm of the engineering students association.' },
+    { period: '2025', title: 'Co-Founder, Ibuyunn', note: 'Consulting venture at founder level.' },
+    { period: '2023', title: 'Started the build journey', note: 'Full-stack Web2/Web3, mobile, DevOps — MyRaX.' },
+  ],
+  principles: [
+    { title: 'First-principles thinking', note: 'Strip every problem down to fundamentals, then rebuild — no cargo-culting AI.' },
+    { title: 'Systems over silver bullets', note: 'Compounding, reusable systems beat one-off hacks every time.' },
+    { title: 'Engineer into operator', note: 'Build like an engineer, run it like a business owner.' },
+    { title: 'Governed by design', note: 'Security, audit trails and human approval gates are part of the build.' },
+  ],
+  socials: {
+    twitter: 'https://x.com/e_myrax',
+    twitterHandle: '@e_myrax',
+    linkedin: 'https://www.linkedin.com/in/emyrax',
+    linkedinHandle: 'in/emyrax',
+    github: 'https://github.com/emyrax',
+    githubHandle: 'emyrax',
+  },
+} as const
 
 export const HERO_MODULES = [
   'Consulting',

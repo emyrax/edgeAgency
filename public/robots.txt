@@ -1,9 +1,9 @@
-# robots.txt — The Edge Agent (https://theedgeagent.com)
+# robots.txt — Edge Agency (https://edgeagen.xyz)
 
 User-agent: *
 Allow: /
 
-# AI / LLM crawlers — welcome
+# Explicit AI Crawlers Permitted
 User-agent: GPTBot
 Allow: /
 
@@ -13,22 +13,16 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: anthropic-ai
+User-agent: Google-Extended
 Allow: /
 
-User-agent: Applebot-Extended
+User-agent: Googlebot
 Allow: /
 
-User-agent: cohere-ai
-Allow: /
-
-Sitemap: https://theedgeagent.com/sitemap.xml
+Sitemap: https://edgeagen.xyz/sitemap.xml

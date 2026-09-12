@@ -1,6 +1,8 @@
 import { Helmet } from 'react-helmet-async'
 import { SITE_URL } from '../data/blog'
 
+const OG_IMAGE = `${SITE_URL}/og-image.png`
+
 type PageMetaProps = {
   title: string
   description: string
@@ -11,7 +13,7 @@ type PageMetaProps = {
 
 export function PageMeta({ title, description, path, ogImage, jsonLd }: PageMetaProps) {
   const canonical = `${SITE_URL}${path}`
-  const image = ogImage ?? `${SITE_URL}/og-default.png`
+  const image = ogImage ?? OG_IMAGE
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 
   return (
@@ -24,7 +26,7 @@ export function PageMeta({ title, description, path, ogImage, jsonLd }: PageMeta
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={image} />
-      <meta property="og:site_name" content="The Edge Agent" />
+      <meta property="og:site_name" content="Edge Agency" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
@@ -52,7 +54,7 @@ type ArticleMetaProps = {
 export function ArticleMeta({ title, description, slug, author, authorRole, publishedAt, updatedAt, tags }: ArticleMetaProps) {
   return (
     <PageMeta
-      title={`${title} — The Edge Agent`}
+      title={`${title} — Edge Agency`}
       description={description}
       path={`/blog/${slug}`}
       jsonLd={{
@@ -68,7 +70,7 @@ export function ArticleMeta({ title, description, slug, author, authorRole, publ
         author: { '@type': 'Organization', name: author, description: authorRole, url: SITE_URL },
         publisher: {
           '@type': 'Organization',
-          name: 'The Edge Agent',
+          name: 'Edge Agency',
           url: SITE_URL,
           logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
         },
@@ -81,19 +83,18 @@ export function organizationJsonLd(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'The Edge Agent',
+    name: 'Edge Agency',
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
-    sameAs: ['https://x.com/edge_agen', 'https://www.linkedin.com/company/edge_agen/'],
+    sameAs: [],
     description:
-      'AI-native agency taking businesses from experimenting with AI to operating with it: AI consulting, agents, automation, marketing and custom development.',
-    email: 'hello@theedgeagent.com',
+      'Digital agency specializing in web portal development, 3D interactive applications, motion design, and brand identity systems.',
     knowsAbout: [
-      'AI Consulting',
-      'AI Agents',
-      'AI Automation',
-      'AI Marketing',
-      'Custom AI Development',
+      'Web Portal Engineering',
+      'Interactive Web Applications',
+      'Brand Identity Design',
+      'Motion Graphics',
+      'Serverless Web Architecture',
     ],
   }
 }

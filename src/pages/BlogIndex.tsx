@@ -1,6 +1,7 @@
 import { PageMeta } from '../lib/seo'
 import { BlogGrid } from '../components/BlogCard'
 import { toPublicPost, usePublishedPosts } from '../lib/blogStore'
+import { SITE_URL } from '../data/blog'
 
 export default function BlogIndex() {
   const { posts: fsPosts, loading } = usePublishedPosts()
@@ -8,20 +9,20 @@ export default function BlogIndex() {
   return (
     <>
       <PageMeta
-        title="Blog — AI Agents, Automation & Consulting Insights | The Edge Agent"
-        description="Practical guides and field notes on AI agents, AI automation, AI marketing and AI consulting — from The Edge Agent, the AI-native agency."
+        title="Blog — AI, Engineering & Brand Systems Insights | Edge Agency"
+        description="Practical guides from the Edge Agency team on AI agents, automation, engineering, motion and brand systems."
         path="/blog"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'The Edge Agent Blog',
-          url: 'https://theedgeagent.com/blog',
+          name: 'Edge Agency Blog',
+          url: `${SITE_URL}/blog`,
           description:
-            'Insights on AI agents, automation, marketing and consulting for businesses adopting AI.',
+            'Guides on AI agents, automation, engineering, motion and brand systems for modern businesses.',
           hasPart: posts.map((p) => ({
             '@type': 'Article',
             headline: p.title,
-            url: `https://theedgeagent.com/blog/${p.slug}`,
+            url: `${SITE_URL}/blog/${p.slug}`,
             datePublished: p.publishedAt,
           })),
         }}

@@ -11,7 +11,7 @@ export type BlogPost = {
   content: string
 }
 
-export const SITE_URL = 'https://theedgeagent.com'
+export const SITE_URL = 'https://edgeagen.xyz'
 
 export const BLOG_POSTS: BlogPost[] = [
   {
