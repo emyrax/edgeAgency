@@ -116,72 +116,74 @@ function rawRateLimited(): boolean {
   return rawWindow.count > RAW_MAX_PER_WINDOW
 }
 
-export default async function handler(req: Request): Promise<Response> {
-  if (req.method === 'GET' && new URL(req.url).searchParams.get('health') === '1') {
-    return health()
-  }
-  if (req.method !== 'POST') return json(405, { error: { code: 'method-not-allowed' } })
-  if (!API_KEY) {
-    return json(500, { error: { code: 'missing-key', message: 'GEMINI_API_KEY is not set on the server.' } })
-  }
+export default {
+  async fetch(req: Request): Promise<Response> {
+    if (req.method === 'GET' && new URL(req.url).searchParams.get('health') === '1') {
+      return health()
+    }
+    if (req.method !== 'POST') return json(405, { error: { code: 'method-not-allowed' } })
+    if (!API_KEY) {
+      return json(500, { error: { code: 'missing-key', message: 'GEMINI_API_KEY is not set on the server.' } })
+    }
 
-  let payload: RequestPayload
-  try {
-    payload = await req.json()
-  } catch {
-    return json(400, { error: { code: 'bad-body' } })
-  }
+    let payload: RequestPayload
+    try {
+      payload = await req.json()
+    } catch {
+      return json(400, { error: { code: 'bad-body' } })
+    }
 
-  const message = typeof payload.message === 'string' ? payload.message.trim() : ''
-  if (!message) return json(400, { error: { code: 'empty-message' } })
+    const message = typeof payload.message === 'string' ? payload.message.trim() : ''
+    if (!message) return json(400, { error: { code: 'empty-message' } })
 
-  const raw = payload.raw === true
-  const system = typeof payload.system === 'string' ? payload.system.trim() : ''
-  if (raw && !system) {
-    return json(400, { error: { code: 'missing-system', message: 'raw=1 requires a system prompt.' } })
-  }
-  if (system.length > MAX_SYSTEM_LENGTH) {
-    return json(400, { error: { code: 'system-too-long', message: `system prompt exceeds ${MAX_SYSTEM_LENGTH} chars.` } })
-  }
-  if (raw && rawRateLimited()) {
-    return json(429, { error: { code: 'rate-limited', message: 'Too many raw requests — try again shortly.' } })
-  }
+    const raw = payload.raw === true
+    const system = typeof payload.system === 'string' ? payload.system.trim() : ''
+    if (raw && !system) {
+      return json(400, { error: { code: 'missing-system', message: 'raw=1 requires a system prompt.' } })
+    }
+    if (system.length > MAX_SYSTEM_LENGTH) {
+      return json(400, { error: { code: 'system-too-long', message: `system prompt exceeds ${MAX_SYSTEM_LENGTH} chars.` } })
+    }
+    if (raw && rawRateLimited()) {
+      return json(429, { error: { code: 'rate-limited', message: 'Too many raw requests — try again shortly.' } })
+    }
 
-  const model = typeof payload.model === 'string' && payload.model.trim() ? payload.model.trim() : DEFAULT_MODEL
+    const model = typeof payload.model === 'string' && payload.model.trim() ? payload.model.trim() : DEFAULT_MODEL
 
-  const history: WireTurn[] = (Array.isArray(payload.history) ? payload.history : [])
-    .filter((t): t is WireTurn => Boolean(t) && ((t as WireTurn).role === 'user' || (t as WireTurn).role === 'model'))
-    .map((t): WireTurn => ({ role: t.role, text: String(t.text ?? '') }))
-    .filter((t) => t.text.length > 0)
-    .slice(-12)
-  history.push({ role: 'user', text: message })
+    const history: WireTurn[] = (Array.isArray(payload.history) ? payload.history : [])
+      .filter((t): t is WireTurn => Boolean(t) && ((t as WireTurn).role === 'user' || (t as WireTurn).role === 'model'))
+      .map((t): WireTurn => ({ role: t.role, text: String(t.text ?? '') }))
+      .filter((t) => t.text.length > 0)
+      .slice(-12)
+    history.push({ role: 'user', text: message })
 
-  const generationConfig: Record<string, unknown> = {
-    temperature: clampNumber(payload.temperature, 0.4, 0, 2),
-    topP: 0.9,
-    maxOutputTokens: clampInt(payload.maxTokens, 900, 16, 8192),
-  }
-  if (/2\.5/.test(model)) generationConfig.thinkingConfig = { thinkingBudget: 0 }
+    const generationConfig: Record<string, unknown> = {
+      temperature: clampNumber(payload.temperature, 0.4, 0, 2),
+      topP: 0.9,
+      maxOutputTokens: clampInt(payload.maxTokens, 900, 16, 8192),
+    }
+    if (/2\.5/.test(model)) generationConfig.thinkingConfig = { thinkingBudget: 0 }
 
-  const systemPrompt = raw || system ? system : SYSTEM_PROMPT
+    const systemPrompt = raw || system ? system : SYSTEM_PROMPT
 
-  const { status, data } = await geminiFetch(`/models/${model}:generateContent`, {
-    body: {
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents: history.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
-      generationConfig,
-    },
-  })
+    const { status, data } = await geminiFetch(`/models/${model}:generateContent`, {
+      body: {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: history.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
+        generationConfig,
+      },
+    })
 
-  if (status < 200 || status >= 300) {
-    return json(status, { error: toErrorBody(status, data, 'upstream Gemini error') })
-  }
+    if (status < 200 || status >= 300) {
+      return json(status, { error: toErrorBody(status, data, 'upstream Gemini error') })
+    }
 
-  const text = extractText(data)
-  if (!text) return json(502, { error: { code: 'empty-response' } })
+    const text = extractText(data)
+    if (!text) return json(502, { error: { code: 'empty-response' } })
 
-  if (raw) return json(200, { text })
-  return json(200, parseModelCta(text))
+    if (raw) return json(200, { text })
+    return json(200, parseModelCta(text))
+  },
 }
 
 async function health(): Promise<Response> {

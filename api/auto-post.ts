@@ -200,7 +200,8 @@ async function readSettings(firestore: ReturnType<typeof db>): Promise<Settings 
   }
 }
 
-export default async function handler(req: Request): Promise<Response> {
+export default {
+  async fetch(req: Request): Promise<Response> {
   // Guard: only Vercel Cron or a caller holding CRON_SECRET may trigger generation.
   if (req.headers.get('x-vercel-cron') !== '1') {
     const auth = req.headers.get('authorization') ?? ''
@@ -297,4 +298,5 @@ export default async function handler(req: Request): Promise<Response> {
       .catch(() => {})
     return json(502, { error: { code: 'generation-failed', message } })
   }
+  },
 }
