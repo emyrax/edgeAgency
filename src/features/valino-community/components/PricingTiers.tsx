@@ -55,7 +55,7 @@ export function PricingTiers({ tiers, onEnroll }: Props) {
         </div>
 
         <p className="v-pricing-note">
-          Registration takes less than a minute. Payment details are shared on WhatsApp after you register.
+          Registration does not take payment. Payment details are shared on WhatsApp after registration.
         </p>
       </div>
     </section>

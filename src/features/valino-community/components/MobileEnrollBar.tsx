@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import type { TierId } from '../data/courseData'
+import { COURSE, type TierId } from '../data/courseData'
 
 type Props = {
   onEnroll: (tier?: TierId) => void
-  hidden: boolean
 }
 
-export function MobileEnrollBar({ onEnroll, hidden }: Props) {
+export function MobileEnrollBar({ onEnroll }: Props) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -20,7 +19,7 @@ export function MobileEnrollBar({ onEnroll, hidden }: Props) {
 
   return (
     <AnimatePresence>
-      {visible && !hidden ? (
+      {visible ? (
         <motion.div
           className="v-mobile-bar"
           initial={{ y: 90 }}
@@ -30,7 +29,9 @@ export function MobileEnrollBar({ onEnroll, hidden }: Props) {
         >
           <div className="v-mobile-bar-copy">
             <span className="v-mobile-bar-kicker">Early bird</span>
-            <span className="v-mobile-bar-price">₦20,000</span>
+            <span className="v-mobile-bar-price">
+              {COURSE.tiers.find((tier) => tier.id === 'early-bird')?.priceNgnLabel ?? 'Limited slots'}
+            </span>
           </div>
           <button type="button" className="v-button v-button-primary" onClick={() => onEnroll('early-bird')}>
             Enroll

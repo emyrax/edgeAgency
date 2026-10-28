@@ -1,5 +1,5 @@
-import { cert, getApps, initializeApp, type ServiceAccount } from 'firebase-admin/app'
-import { FieldValue, getFirestore } from 'firebase-admin/firestore'
+import { FieldValue } from 'firebase-admin/firestore'
+import { describeError, getDb } from './_lib/firebaseAdmin'
 
 export const config = { maxDuration: 15 }
 
@@ -20,21 +20,6 @@ function json(status: number, body: unknown): Response {
     status,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   })
-}
-
-function db() {
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT
-  if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT is not set on the server.')
-  let sa: ServiceAccount & { project_id?: string }
-  try {
-    sa = JSON.parse(raw) as ServiceAccount & { project_id?: string }
-  } catch {
-    throw new Error('FIREBASE_SERVICE_ACCOUNT is not valid JSON.')
-  }
-  if (!getApps().length) {
-    initializeApp({ credential: cert(sa), projectId: sa.project_id ?? sa.projectId })
-  }
-  return getFirestore()
 }
 
 function str(value: unknown, max: number): string {
@@ -87,9 +72,12 @@ export default {
 
     let firestore
     try {
-      firestore = db()
-    } catch (error) {
-      return json(500, { ok: false, error: { code: 'server-config', message: (error as Error).message } })
+      firestore = getDb('leads', 'FIREBASE_SERVICE_ACCOUNT')
+    } catch {
+      return json(500, {
+        ok: false,
+        error: { code: 'server-config', message: 'We could not process your request right now.' },
+      })
     }
 
     const ref = firestore.collection('leads').doc()
@@ -113,7 +101,11 @@ export default {
         createdAt: FieldValue.serverTimestamp(),
       })
     } catch (error) {
-      return json(502, { ok: false, error: { code: 'write-failed', message: (error as Error).message } })
+      console.error('[leads] Firestore write failed:', describeError(error))
+      return json(502, {
+        ok: false,
+        error: { code: 'write-failed', message: 'We could not save your details right now.' },
+      })
     }
 
     return json(200, { ok: true, id: ref.id })

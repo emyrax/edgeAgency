@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { PageMeta } from '../../lib/seo'
 import { SITE_URL } from '../../data/edgeagen'
-import { COURSE, type TierId } from './data/courseData'
+import { COURSE } from './data/courseData'
 import { ValinoNav } from './components/ValinoNav'
 import { ValinoHero } from './components/ValinoHero'
 import { ToolsTicker } from './components/ToolsTicker'
@@ -14,13 +14,29 @@ import { FaqSection } from './components/FaqSection'
 import { FinalCta } from './components/FinalCta'
 import { ValinoFooter } from './components/ValinoFooter'
 import { MobileEnrollBar } from './components/MobileEnrollBar'
-import { EnrollmentModal } from './components/EnrollmentModal'
+import { goToRegistration } from './lib/registrationForm'
 import { ValinoMotion } from './components/ValinoMotion'
 import './valino.css'
 
 const PAGE_PATH = '/community/valino-comdies'
 const PAGE_DESCRIPTION =
   'Learn content creation and video editing with Valino Comedies. A practical, phone-first class covering ideas, filming, CapCut editing, posting and monetization.'
+
+const socialProfiles = COURSE.instructor.audience.channels.flatMap((channel) =>
+  channel.href ? [channel.href] : [],
+)
+
+function instructorJsonLd(): Record<string, unknown> {
+  return {
+    '@type': 'Person',
+    name: COURSE.instructor.name,
+    jobTitle: COURSE.instructor.titleLine,
+    description: COURSE.instructor.about.join(' '),
+    url: `${SITE_URL}${PAGE_PATH}`,
+    sameAs: socialProfiles,
+    knowsAbout: COURSE.instructor.skills.map((skill) => skill.title),
+  }
+}
 
 function courseJsonLd(): Record<string, unknown> {
   return {
@@ -30,11 +46,13 @@ function courseJsonLd(): Record<string, unknown> {
     description: PAGE_DESCRIPTION,
     image: `${SITE_URL}/valino/flyer.jpg`,
     inLanguage: 'en',
+    instructor: instructorJsonLd(),
     provider: {
       '@type': 'Organization',
       name: 'Valino Comedies',
       telephone: COURSE.phones.callHref.replace('tel:', ''),
       url: COURSE.phones.whatsappHref,
+      sameAs: socialProfiles,
     },
     offers: COURSE.tiers.map((tier) => ({
       '@type': 'Offer',
@@ -64,20 +82,15 @@ function faqJsonLd(): Record<string, unknown> {
 
 export default function ValinoCommunityPage() {
   const rootRef = useRef<HTMLDivElement | null>(null)
-  const [modalOpen, setModalOpen] = useState(false)
-  const [defaultTier, setDefaultTier] = useState<TierId>('early-bird')
 
   useEffect(() => {
     document.body.classList.add('valino-body')
     return () => document.body.classList.remove('valino-body')
   }, [])
 
-  const openEnrollment = useCallback((tier: TierId = 'early-bird') => {
-    setDefaultTier(tier)
-    setModalOpen(true)
+  const openEnrollment = useCallback(() => {
+    goToRegistration()
   }, [])
-
-  const closeEnrollment = useCallback(() => setModalOpen(false), [])
 
   return (
     <div ref={rootRef} className="valino-root">
@@ -106,8 +119,7 @@ export default function ValinoCommunityPage() {
       </main>
 
       <ValinoFooter />
-      <MobileEnrollBar onEnroll={openEnrollment} hidden={modalOpen} />
-      <EnrollmentModal open={modalOpen} defaultTier={defaultTier} onClose={closeEnrollment} />
+      <MobileEnrollBar onEnroll={openEnrollment} />
     </div>
   )
 }

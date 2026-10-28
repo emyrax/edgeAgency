@@ -1,5 +1,5 @@
-import { cert, getApps, initializeApp, type ServiceAccount } from 'firebase-admin/app'
-import { FieldValue, getFirestore } from 'firebase-admin/firestore'
+import { FieldValue } from 'firebase-admin/firestore'
+import { getDb } from './_lib/firebaseAdmin'
 
 /**
  * Server-side AI autopilot cron (Vercel Cron → GET/POST /api/auto-post).
@@ -7,7 +7,7 @@ import { FieldValue, getFirestore } from 'firebase-admin/firestore'
  *
  * Env vars required on Vercel:
  *   GEMINI_API_KEY              Gemini key (same one the /api/gemini proxy uses)
- *   FIREBASE_SERVICE_ACCOUNT    Firebase service-account JSON (string) — Service accounts > Generate new private key
+ *   FIREBASE_SERVICE_ACCOUNT    Edgeagency service-account JSON (string) — Service accounts > Generate new private key
  * Optional:
  *   GEMINI_MODEL                default gemini-3.6-flash
  *   CRON_SECRET                 bearer token for manual invocation
@@ -144,21 +144,6 @@ async function generateMetaTags(title: string, html: string): Promise<MetaTags> 
   }
 }
 
-function db() {
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT
-  if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT is not set on the server.')
-  let sa: ServiceAccount & { project_id?: string }
-  try {
-    sa = JSON.parse(raw) as ServiceAccount & { project_id?: string }
-  } catch {
-    throw new Error('FIREBASE_SERVICE_ACCOUNT is not valid JSON.')
-  }
-  if (!getApps().length) {
-    initializeApp({ credential: cert(sa), projectId: sa.project_id ?? sa.projectId })
-  }
-  return getFirestore()
-}
-
 type Settings = {
   enabled: boolean
   intervalHours: number
@@ -168,7 +153,7 @@ type Settings = {
   lastPosts: { title: string; slug: string; at: Date | null }[]
 }
 
-async function readSettings(firestore: ReturnType<typeof db>): Promise<Settings | null> {
+async function readSettings(firestore: ReturnType<typeof getDb>): Promise<Settings | null> {
   const snap = await firestore.doc('settings/autoPost').get()
   if (!snap.exists) return null
   const d = snap.data() ?? {}
@@ -214,9 +199,11 @@ export default {
 
   let firestore
   try {
-    firestore = db()
-  } catch (err) {
-    return json(500, { error: { code: 'server-config', message: (err as Error).message } })
+    firestore = getDb('auto-post', 'FIREBASE_SERVICE_ACCOUNT')
+  } catch {
+    return json(500, {
+      error: { code: 'server-config', message: 'Autopilot is temporarily unavailable.' },
+    })
   }
 
   let settings: Settings | null
