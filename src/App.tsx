@@ -16,6 +16,7 @@ const LegalPage = lazy(() => import('./pages/LegalPage'))
 const BlogIndex = lazy(() => import('./pages/BlogIndex'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const ValinoCommunityPage = lazy(() => import('./features/valino-community/ValinoCommunityPage'))
 
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
@@ -85,6 +86,7 @@ export default function App() {
           <Route path="/legal" element={<LegalPage />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/valino-comdeis/community" element={<ValinoCommunityPage />} />
 
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route

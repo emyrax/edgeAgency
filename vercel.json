@@ -6,6 +6,9 @@
     },
     "api/leads.ts": {
       "maxDuration": 15
+    },
+    "api/enrollments.ts": {
+      "maxDuration": 15
     }
   },
   "crons": [

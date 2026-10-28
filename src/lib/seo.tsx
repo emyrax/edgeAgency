@@ -8,10 +8,20 @@ type PageMetaProps = {
   description: string
   path: string
   ogImage?: string
+  ogType?: string
+  siteName?: string
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
 }
 
-export function PageMeta({ title, description, path, ogImage, jsonLd }: PageMetaProps) {
+export function PageMeta({
+  title,
+  description,
+  path,
+  ogImage,
+  ogType = 'website',
+  siteName = 'edgeagen',
+  jsonLd,
+}: PageMetaProps) {
   const canonical = `${SITE_URL}${path}`
   const image = ogImage ?? OG_IMAGE
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
@@ -21,12 +31,12 @@ export function PageMeta({ title, description, path, ogImage, jsonLd }: PageMeta
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={image} />
-      <meta property="og:site_name" content="edgeagen" />
+      <meta property="og:site_name" content={siteName} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
