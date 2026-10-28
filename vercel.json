@@ -3,6 +3,9 @@
   "functions": {
     "api/auto-post.ts": {
       "maxDuration": 60
+    },
+    "api/leads.ts": {
+      "maxDuration": 15
     }
   },
   "crons": [

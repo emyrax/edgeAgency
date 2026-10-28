@@ -59,6 +59,12 @@ service cloud.firestore {
       allow create, update, delete: if isActiveAdmin();
     }
 
+    // Get-started briefs — written only by the server-side /api/leads function.
+    match /leads/{leadId} {
+      allow read, update, delete: if isActiveAdmin();
+      allow create: if false;
+    }
+
     // Everything else is locked down until a real backend lands.
     match /{document=**} {
       allow read, write: if false;

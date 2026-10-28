@@ -1,28 +1,35 @@
-# robots.txt — Edge Agency (https://edgeagen.xyz)
+# robots.txt — edgeagen (https://edgeagen.xyz)
 
 User-agent: *
 Allow: /
+Disallow: /admin
 
-# Explicit AI Crawlers Permitted
 User-agent: GPTBot
 Allow: /
+Disallow: /admin
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin
 
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
 
 Sitemap: https://edgeagen.xyz/sitemap.xml

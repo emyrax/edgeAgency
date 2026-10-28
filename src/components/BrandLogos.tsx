@@ -121,6 +121,32 @@ export const brandMarks: Record<string, (p?: BrandProps) => JSX.Element> = {
       <path d="M12 4 21 19H3Z" />
     </svg>
   ),
+  'Microsoft 365': ({ size = 20, className }: BrandProps = {}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
+      <rect x="3.5" y="3.5" width="7.5" height="7.5" {...base} />
+      <rect x="13" y="3.5" width="7.5" height="7.5" {...base} />
+      <rect x="3.5" y="13" width="7.5" height="7.5" {...base} />
+      <rect x="13" y="13" width="7.5" height="7.5" {...base} />
+    </svg>
+  ),
+  Okta: ({ size = 20, className }: BrandProps = {}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
+      <circle cx="12" cy="12" r="8.5" {...base} />
+      <circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+  Jira: ({ size = 20, className }: BrandProps = {}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
+      <path d="M12 3 5 10l7 7 7-7Z" {...base} />
+      <path d="m8.2 13.8 3.8 3.8 3.8-3.8" {...base} />
+    </svg>
+  ),
+  ServiceNow: ({ size = 20, className }: BrandProps = {}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
+      <path d="M4 15.5a3.5 3.5 0 0 1 2.2-5.5A4.8 4.8 0 0 1 15 7.8a3.8 3.8 0 0 1 5 3.6 3.6 3.6 0 0 1-2.2 4.1" {...base} />
+      <path d="M5.5 15.5h13" {...base} />
+    </svg>
+  ),
 }
 
 const Fallback: (p?: BrandProps) => JSX.Element = ({ size = 20, className }: BrandProps = {}) => (

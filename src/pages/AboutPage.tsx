@@ -1,303 +1,151 @@
-import { useRef } from 'react'
-import { useGSAP } from '@gsap/react'
-import { motion, useScroll } from 'framer-motion'
-import { Award, Calendar, ExternalLink, Github, Linkedin, MessageCircle, Quote, Radar, Sparkles, Twitter } from 'lucide-react'
-import { gsap } from '../lib/gsap'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
-import EdgeAIChat from '../components/EdgeAIChat'
-import Reveal from '../components/Reveal'
-import { PageMeta, personJsonLd } from '../lib/seo'
-import { CONTACT_EMAIL, FOUNDER } from '../data/content'
-import founderImg from '../assets/founder.jpg'
+import { PageMeta, organizationJsonLd } from '../lib/seo'
+import { SiteLayout } from '../components/edgeagen/SiteLayout'
+import { CTAButton, Eyebrow, Reveal, SectionHeading } from '../components/edgeagen/Brand'
+import { AssistantBand, CtaBand, ImpactBand, PageHero, TestimonialRail } from '../components/edgeagen/sections'
+import { TEAM, VALUES } from '../data/edgeagen'
 
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll()
+function AboutVisual() {
   return (
-    <motion.div
-      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-frost via-mid to-primary"
-      style={{ scaleX: scrollYProgress }}
-    />
+    <div className="relative overflow-hidden rounded-[26px] border border-white/[0.11] bg-[#0c0c0c] p-2">
+      <video className="aspect-[1.05] w-full rounded-[19px] object-cover" autoPlay muted loop playsInline poster="/edgeagen/img/about-hero-poster.jpg" aria-label="Inside edgeagen">
+        <source src="/edgeagen/video/about-hero-video.webm" type="video/webm" />
+        <source src="/edgeagen/video/about-hero-video.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
+        <div className="rounded-2xl border border-white/12 bg-black/65 p-3.5 backdrop-blur-xl">
+          <p className="text-[9px] uppercase tracking-[0.14em] text-white/38">Our focus</p>
+          <p className="mt-1 text-[12px] font-semibold text-white">Commerce, made conversational</p>
+        </div>
+        <img src="/edgeagen/brand/team-logo.svg" alt="" className="h-8 opacity-60" />
+      </div>
+    </div>
   )
 }
 
-const SOCIALS = [
-  { label: 'Twitter / X', handle: FOUNDER.socials.twitterHandle, href: FOUNDER.socials.twitter, Icon: Twitter },
-  { label: 'LinkedIn', handle: FOUNDER.socials.linkedinHandle, href: FOUNDER.socials.linkedin, Icon: Linkedin },
-  { label: 'GitHub', handle: FOUNDER.socials.githubHandle, href: FOUNDER.socials.github, Icon: Github },
-]
-
 export default function AboutPage() {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const photoRef = useRef<HTMLDivElement>(null)
-
-  useGSAP(
-    () => {
-      const scope = rootRef.current
-      if (!scope) return
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      gsap.fromTo(
-        photoRef.current,
-        { rotation: -3, scale: 0.94, opacity: 0 },
-        {
-          rotation: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 1,
-          ease: 'back.out(1.5)',
-          scrollTrigger: { trigger: photoRef.current, start: 'top 82%', once: true },
-        },
-      )
-    },
-    { scope: rootRef },
-  )
-
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-base">
+    <SiteLayout>
       <PageMeta
-        title="About Us — The Founder Behind Edge Agency"
-        description={`Edge Agency is founded by ${FOUNDER.name} (${FOUNDER.alias}) — an AI-native agency that takes businesses from experimenting with AI to operating with it. Meet the founder, story and principles.`}
+        title="About — edgeagen"
+        description="edgeagen is building the AI layer for conversational commerce. Meet the team and the principles behind the platform."
         path="/about"
-        jsonLd={personJsonLd()}
+        jsonLd={organizationJsonLd()}
       />
-      <ScrollProgress />
-      <Navbar />
-      <main className="relative z-10">
-        {/* ————— HERO ————— */}
-        <section className="relative overflow-hidden pt-36 pb-16 sm:pt-44">
-          <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
-          <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-primary/15 blur-[130px]" />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
-                <Sparkles size={14} className="animate-flow" />
-                About the agency
-              </span>
-              <h1 className="mt-6 max-w-4xl text-5xl font-extrabold uppercase leading-[1.02] tracking-tight text-ink sm:text-7xl">
-                The people behind <span className="text-gradient-frost">the edge</span>
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-                Edge Agency is the AI-native agency that takes businesses from experimenting with AI to operating with
-                it — consulting, agents, automation, marketing and custom development. It was built the way every
-                serious system should be: by an engineer who works by first principles.
+      <PageHero
+        eyebrow="About edgeagen"
+        title={
+          <>
+            We are building
+            <br />
+            the intent layer for commerce.
+          </>
+        }
+        body="edgeagen started with a simple observation: customers describe what they need, but storefronts still ask them to browse. We are closing that gap with AI that is useful, grounded, and accountable."
+        visual={<AboutVisual />}
+      />
+
+      <ImpactBand />
+
+      <section className="ea-section">
+        <div className="ea-container grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <Reveal>
+            <div className="grid grid-cols-2 gap-3">
+              <img src="/edgeagen/img/about-hero-image1.webp" alt="" className="aspect-[0.85] w-full rounded-[22px] border border-white/10 object-cover" loading="lazy" />
+              <img src="/edgeagen/img/about-hero-image2.webp" alt="" className="mt-8 aspect-[0.85] w-full rounded-[22px] border border-white/10 object-cover" loading="lazy" />
+              <img src="/edgeagen/img/about-hero-image3.webp" alt="" className="-mt-4 aspect-[0.85] w-full rounded-[22px] border border-white/10 object-cover" loading="lazy" />
+              <div className="mt-4 flex aspect-[0.85] flex-col justify-between rounded-[22px] border border-ea-orange/25 bg-ea-orange/10 p-5">
+                <Eyebrow>Since 2024</Eyebrow>
+                <p className="font-ea-display text-[25px] leading-tight tracking-[-0.04em] text-white">
+                  Built by operators, engineers, and commerce obsessives.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <SectionHeading
+              eyebrow="Our story"
+              title={
+                <>
+                  The interface
+                  <br />
+                  should meet the intent.
+                </>
+              }
+              body="Product discovery is still shaped by the limitations of page-based software. Customers translate their needs into keywords, filters, and menus. The storefront rarely gets to ask a useful follow-up question."
+            />
+            <div className="mt-6 space-y-4 text-[14px] leading-7 text-white/48">
+              <p>
+                edgeagen was created to change that. We combine retrieval, policy, and conversational design so commerce teams can offer a knowledgeable guide at the exact moment a customer is deciding.
               </p>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="mt-10 flex flex-wrap items-center gap-3">
-                <a
-                  href="/#demo"
-                  className="btn-glow group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-6 py-3 text-sm font-semibold text-white transition-transform duration-300 hover:scale-[1.04]"
-                >
-                  Work with us
-                  <ExternalLink size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-frost transition-colors duration-300 hover:bg-white"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ————— THE FOUNDER ————— */}
-        <section className="relative py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr),minmax(0,1.1fr)] lg:gap-16">
-              {/* Portrait */}
-              <div ref={photoRef} className="relative mx-auto w-full max-w-md">
-                <div className="pointer-events-none absolute -inset-5 rounded-[2.5rem] bg-gradient-to-tr from-primary/35 via-mid/25 to-frost/20 blur-2xl" />
-                <div className="glass relative overflow-hidden rounded-[2rem] p-3" style={{ transformStyle: 'preserve-3d' }}>
-                  <div className="relative overflow-hidden rounded-[1.6rem] border border-frost/20">
-                    <img
-                      src={founderImg}
-                      alt={`${FOUNDER.name} — Founder & CEO of Edge Agency`}
-                      className="aspect-square w-full object-cover"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-navy/25 via-transparent to-transparent" />
-                  </div>
-                  <div className="relative mt-4 flex items-center justify-between px-2 pb-2">
-                    <div>
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-frost">
-                        {FOUNDER.alias} · Founder &amp; CEO
-                      </p>
-                      <p className="mt-1 text-sm text-muted">{FOUNDER.location}</p>
-                    </div>
-                    <Quote size={22} className="text-frost/40" />
-                  </div>
-                </div>
-                <div className="relative mt-5 flex flex-wrap items-center justify-center gap-3">
-                  {SOCIALS.map(({ label, handle, href, Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${FOUNDER.name} on ${label} (${handle})`}
-                      className="glass group inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-muted transition-colors duration-300 hover:text-frost"
-                    >
-                      <Icon size={16} className="text-frost" />
-                      {handle}
-                      <ExternalLink size={12} className="opacity-50 transition-opacity duration-200 group-hover:opacity-100" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bio */}
-              <div>
-                <Reveal>
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
-                    <Radar size={14} className="animate-flow" />
-                    The founder
-                  </span>
-                  <h2 className="mt-5 text-4xl font-extrabold uppercase leading-[1.05] text-ink sm:text-5xl">
-                    {FOUNDER.name.split(' ')[0]}{' '}
-                    <span className="text-gradient-frost">{FOUNDER.name.split(' ').slice(1).join(' ')}</span>
-                  </h2>
-                  <p className="mt-4 text-lg font-semibold tracking-wide text-mid">{FOUNDER.role}</p>
-                </Reveal>
-
-                <Reveal delay={0.08}>
-                  <div className="mt-6 space-y-5 leading-relaxed text-muted">
-                    {FOUNDER.bio.map((para) => (
-                      <p key={para.slice(0, 32)}>{para}</p>
-                    ))}
-                  </div>
-                </Reveal>
-
-                <Reveal delay={0.14}>
-                  <blockquote className="relative mt-8 overflow-hidden rounded-2xl border border-frost/15 bg-white/70 p-6 pl-7">
-                    <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-frost to-primary" />
-                    <p className="text-lg font-medium italic leading-relaxed text-ink">&ldquo;{FOUNDER.quote}&rdquo;</p>
-                    <footer className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-frost">
-                      — {FOUNDER.alias}, founder
-                    </footer>
-                  </blockquote>
-                </Reveal>
-
-                <Reveal delay={0.18}>
-                  <div className="mt-8 flex flex-wrap gap-2.5">
-                    {FOUNDER.credentials.map((c) => (
-                      <span
-                        key={c.label}
-                        title={c.note}
-                        className="glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-muted"
-                      >
-                        <Award size={13} className="shrink-0 text-frost" />
-                        {c.label}
-                      </span>
-                    ))}
-                  </div>
-                </Reveal>
-              </div>
+              <p>
+                Our team is remote-first and deeply practical. We care about catalog quality, measurable outcomes, and the unglamorous details that make AI trustworthy in production.
+              </p>
             </div>
-          </div>
-        </section>
-
-        {/* ————— MILESTONES ————— */}
-        <section className="relative py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
-                <Calendar size={13} className="animate-flow" />
-                The path here
-              </span>
-              <h2 className="mt-5 text-4xl font-extrabold uppercase leading-[1.05] text-ink sm:text-5xl">Milestones</h2>
-            </Reveal>
-
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {FOUNDER.milestones.map((m, i) => (
-                <Reveal key={m.title} delay={i * 0.06} as="div">
-                  <div className="gradient-card h-full rounded-2xl p-6">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-frost">{m.period}</span>
-                    <h3 className="mt-3 text-lg font-bold leading-snug text-ink">{m.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{m.note}</p>
-                  </div>
-                </Reveal>
-              ))}
+            <div className="mt-8">
+              <CTAButton href="/contact-us" variant="ghost">
+                Meet the team
+              </CTAButton>
             </div>
-          </div>
-        </section>
+          </Reveal>
+        </div>
+      </section>
 
-        {/* ————— PRINCIPLES ————— */}
-        <section className="relative overflow-hidden py-16 sm:py-24">
-          <div className="pointer-events-none absolute -left-32 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-primary/10 blur-[120px]" />
-          <div className="pointer-events-none absolute -right-32 top-0 h-[380px] w-[380px] rounded-full bg-frost/10 blur-[110px]" />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
-                <Radar size={14} className="animate-flow" />
-                How we build
-              </span>
-              <h2 className="mt-5 max-w-2xl text-4xl font-extrabold uppercase leading-[1.05] text-ink sm:text-5xl">
-                Principles that ship <span className="text-gradient-frost">results</span>
-              </h2>
-            </Reveal>
-
-            <div className="mt-12 grid gap-5 sm:grid-cols-2">
-              {FOUNDER.principles.map((p, i) => (
-                <Reveal key={p.title} delay={i * 0.06} as="div">
-                  <div className="glass h-full rounded-2xl p-7">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-frost">
-                      <Sparkles size={18} />
-                    </span>
-                    <h3 className="mt-5 text-lg font-bold text-ink">{p.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{p.note}</p>
+      <section className="ea-section border-y border-white/[0.07] bg-[#080808]">
+        <div className="ea-container">
+          <Reveal>
+            <SectionHeading
+              eyebrow="How we work"
+              title="Principles we build against."
+              body="These are not posters on a wall. They are the trade-offs we make when the work gets ambiguous."
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            {VALUES.map((value, index) => (
+              <Reveal key={value.title} delay={index * 60}>
+                <article className="group overflow-hidden rounded-[24px] border border-white/[0.09] bg-[#0d0d0d]">
+                  <div className="aspect-[1.75] overflow-hidden">
+                    <img src={value.image} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" loading="lazy" />
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ————— CTA ————— */}
-        <section className="relative py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="glass relative overflow-hidden rounded-[2rem] p-8 sm:p-12">
-              <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
-              <div className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-full bg-primary/25 blur-[110px]" />
-              <div className="relative text-center">
-                <Reveal>
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-frost">
-                    <MessageCircle size={14} className="animate-flow" />
-                    Your move
-                  </span>
-                  <h2 className="mx-auto mt-5 max-w-2xl text-4xl font-extrabold uppercase leading-[1.05] text-ink sm:text-5xl">
-                    Build the <span className="text-frost text-glow">AI-native</span> business
-                  </h2>
-                  <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted">
-                    Bring us the workflow that costs you the most. We&rsquo;ll map the AI opportunity, size the ROI and
-                    hand you the plan — starting with one discovery call.
-                  </p>
-                </Reveal>
-                <Reveal delay={0.1}>
-                  <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                    <a
-                      href="/#demo"
-                      className="btn-glow group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-navy px-8 py-4 text-sm font-bold text-white transition-transform duration-300 hover:scale-[1.05]"
-                    >
-                      Book a discovery call
-                      <Sparkles size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
-                    </a>
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}`}
-                      className="glass inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-semibold text-frost transition-colors duration-300 hover:bg-white"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
+                  <div className="p-6">
+                    <h3 className="font-ea-display text-[26px] tracking-[-0.035em] text-white">{value.title}</h3>
+                    <p className="mt-2 text-[13px] leading-6 text-white/44">{value.body}</p>
                   </div>
-                </Reveal>
-              </div>
-            </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
-        </section>
-      </main>
-      <Footer />
-      <EdgeAIChat />
-    </div>
+        </div>
+      </section>
+
+      <section className="ea-section">
+        <div className="ea-container">
+          <Reveal>
+            <SectionHeading align="center" eyebrow="Team" title="Small team. Serious surface area." body="Operators from commerce, AI research, and product engineering, working on one of the most interesting shifts in retail." />
+          </Reveal>
+          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+            {TEAM.map((member, index) => (
+              <Reveal key={member.name} delay={index * 45}>
+                <article>
+                  <div className="overflow-hidden rounded-[20px] border border-white/[0.09] bg-[#0d0d0d]">
+                    <img src={member.image} alt={member.name} className="aspect-[0.88] w-full object-cover grayscale transition-all duration-500 hover:grayscale-0" loading="lazy" />
+                  </div>
+                  <h3 className="mt-3 text-[14px] font-semibold text-white">{member.name}</h3>
+                  <p className="mt-0.5 text-[11px] text-white/38">{member.role}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TestimonialRail />
+      <AssistantBand />
+      <CtaBand
+        title="Build the next version of your storefront with us."
+        body="Whether you are testing one product page or rolling out across a portfolio, we would like to hear what you are solving."
+        primary="Book a demo"
+        primaryHref="/book-a-demo"
+      />
+    </SiteLayout>
   )
 }

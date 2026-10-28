@@ -1,26 +1,30 @@
-# Edge Agency
+# edgeagen
 
-> Edge Agency is a high-performance digital agency specializing in modern web portal engineering, interactive 3D web applications, motion graphics, and strategic brand identity systems.
+> edgeagen is AI commerce infrastructure. It helps ecommerce brands deploy shopping agents that understand shopper intent, answer product questions, and guide customers to the right purchase.
 
-## Core Capabilities & Services
-- **Web Portal & Software Engineering**: Production-ready web applications, electoral portals, and serverless architectures built with React, TypeScript, and cloud services.
-- **Interactive Web & Motion**: Dynamic 3D UI, particle systems, web animation, and high-converting video storyboard assets.
-- **Brand Identity & Creative Strategy**: Visual positioning, vector logos, media production, and digital campaign design.
+## Product
+- [Platform](https://edgeagen.xyz/platform): The retrieval, policy, and conversation layer behind the AI shopping experience.
+- [Features](https://edgeagen.xyz/feature): Product guidance, conversation analytics, testing, and deployment tools.
+- [Enterprise](https://edgeagen.xyz/enterprise): Governance, security, and rollout for multi-brand commerce teams.
+- [Integrations](https://edgeagen.xyz/integration): Commerce, communication, analytics, and automation connections.
+- [Pricing](https://edgeagen.xyz/pricing): Starter, Growth, and Enterprise plans with AI credits.
 
-## Key Resources
-- [Homepage](https://edgeagen.xyz/): Main portfolio and service summary.
-- [Services](https://edgeagen.xyz/#services): Comprehensive breakdown of engineering and design solutions.
-- [Contact](https://edgeagen.xyz/#contact): Inquiries and project discovery.
-- [Blog](https://edgeagen.xyz/blog): Guides on engineering, interactive web, and brand systems.
+## Company
+- [About](https://edgeagen.xyz/about): The team and principles behind edgeagen.
+- [Contact](https://edgeagen.xyz/contact-us): Sales, partnerships, and support.
+- [Book a demo](https://edgeagen.xyz/book-a-demo): A 30-minute working session on your catalog.
+- [FAQs](https://edgeagen.xyz/faqs): Catalog, deployment, pricing, and support questions.
 
 ## Blog
-
-Practical guides from the Edge Agency team:
-
-- [Our Process: From Audit to Production AI in Weeks, Not Years](https://edgeagen.xyz/blog/the-edge-agent-process-from-audit-to-production): A transparent walkthrough of how The Edge Agent takes businesses from first conversation to running production AI — the six stages, deliverables and timelines.
-- [AI Marketing: How AI Is Quietly Rewriting Digital Campaigns](https://edgeagen.xyz/blog/ai-marketing-how-ai-is-changing-digital-campaigns): Creative generation is the visible tip. Underneath, AI has changed targeting, testing velocity, personalisation and reporting. What actually matters for marketers now.
-- [Building a Custom AI Agent for Customer Support: A Field Guide](https://edgeagen.xyz/blog/building-a-custom-ai-agent-for-customer-support): From knowledge base prep to escalation design — the concrete steps of shipping a support agent that customers actually like and your team actually trusts.
-- [5 Signs Your Business Is Ready for AI Consulting](https://edgeagen.xyz/blog/signs-your-business-is-ready-for-ai-consulting): Not every company needs an AI strategy on Monday. These five signals mean it is time to bring in outside expertise — and what a good engagement should look like.
-- [AI Automation vs. Traditional Automation: What's Actually Different?](https://edgeagen.xyz/blog/ai-automation-vs-traditional-automation): Rules break when reality changes. AI automation bends instead. A practical comparison of when to use rules, when to use models — and when to combine both.
-- [What Is an AI Agent and How Does It Work?](https://edgeagen.xyz/blog/what-is-an-ai-agent-and-how-does-it-work): AI agents are the shift from tools that answer to systems that act. Here is a plain-English breakdown of how they perceive, reason and execute work.
-
+- [Introducing conversational AI for product discovery](https://edgeagen.xyz/blog/introducing-conversational-ai-for-product-discovery): Customers no longer want to browse endless menus and filters. AI shopping agents let them ask for what they need and receive personalized recommendations instantly.
+- [Introducing AI product discovery](https://edgeagen.xyz/blog/introducing-ai-product-discovery): A new layer for ecommerce teams that turns product data into a conversational, intent-led shopping experience.
+- [Launching advanced AI recommendations](https://edgeagen.xyz/blog/launching-advanced-ai-recommendations): Recommendations that account for constraints, comparisons, and the real language shoppers use.
+- [What shoppers really want from AI](https://edgeagen.xyz/blog/what-shoppers-really-want-from-ai): They are not asking for a chatbot. They are asking for a faster path to a confident decision.
+- [Catalog readiness for AI agents](https://edgeagen.xyz/blog/catalog-readiness-for-ai-agents): The unglamorous work that determines whether your assistant gives useful answers.
+- [Designing brand-safe AI conversations](https://edgeagen.xyz/blog/designing-brand-safe-ai-conversations): How policy, tone, and escalation rules keep automation from becoming a brand risk.
+- [From search to conversation](https://edgeagen.xyz/blog/from-search-to-conversation): Why the search box is no longer the front door for high-intent shoppers.
+- [Measuring AI commerce impact](https://edgeagen.xyz/blog/measuring-ai-commerce-impact): A practical measurement frame for teams moving beyond conversation counts.
+- [The new product page](https://edgeagen.xyz/blog/the-new-product-page): What happens when product pages become conversations instead of static documents.
+- [AI agents and the future of retail](https://edgeagen.xyz/blog/ai-agents-and-the-future-of-retail): The interface is shifting from pages to assistants. Retail teams should prepare now.
+- [Integrating AI without replatforming](https://edgeagen.xyz/blog/integrating-ai-without-replatforming): How to add an AI layer to the commerce stack you already run.
+- [Building an AI-first commerce team](https://edgeagen.xyz/blog/building-an-ai-first-commerce-team): The roles, rituals, and ownership model behind a durable AI program.
