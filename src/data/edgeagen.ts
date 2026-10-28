@@ -201,7 +201,10 @@ export type PricingPlan = {
   name: string
   monthly: string
   yearly: string
-  note: string
+  billing: {
+    seats: string
+    credits: string
+  }
   summary: string
   cta: string
   href: string
@@ -215,7 +218,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Starter',
     monthly: '£78',
     yearly: '£54',
-    note: '/ month per seat, + 240 AI credits',
+    billing: {
+      seats: 'Per seat',
+      credits: '240 AI credits',
+    },
     summary: 'Limited access',
     cta: 'Start for free',
     href: '/book-a-demo',
@@ -233,7 +239,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Growth',
     monthly: '£199',
     yearly: '£149',
-    note: '/ month per seat, + 1,000 AI credits',
+    billing: {
+      seats: 'Per seat',
+      credits: '1,000 AI credits',
+    },
     summary: 'Best for growth',
     cta: 'Start for free',
     href: '/book-a-demo',
@@ -252,7 +261,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Enterprise',
     monthly: 'Custom',
     yearly: 'Custom',
-    note: 'Built for large brands and AI-first commerce platforms.',
+    billing: {
+      seats: 'Custom terms',
+      credits: 'Custom credits',
+    },
     summary: 'Talk to sales',
     cta: 'Contact sales',
     href: '/contact-us',
@@ -271,17 +283,17 @@ export const PRICING_FEATURES = [
   { label: 'Product recommendations', values: ['Basic', 'Advanced', 'Custom'] },
   { label: 'AI conversation analytics', values: ['-', 'Included', 'Included'] },
   { label: 'Smart customer re-engagement', values: ['-', 'Included', 'Included'] },
-  { label: 'AI credits included', values: ['200 / month', '1,000 / month', 'Custom'] },
+  { label: 'AI credits included', values: ['200 monthly', '1,000 monthly', 'Custom'] },
   { label: 'Conversation processing', values: ['Limited', 'High volume', 'Enterprise scale'] },
   { label: 'Multi-agent deployment', values: ['-', 'Included', 'Included'] },
-  { label: 'Store integrations', values: ['Basic', 'Automation', 'API + webhooks'] },
+  { label: 'Store integrations', values: ['Basic', 'Automation', 'API and webhooks'] },
   { label: 'Custom workflows', values: ['-', '-', 'Included'] },
   { label: 'Secure data handling', values: ['Included', 'Included', 'Included'] },
   { label: 'SSO authentication', values: ['-', '-', 'Included'] },
   { label: 'Enterprise compliance', values: ['-', '-', 'Included'] },
   { label: 'Team members', values: ['1 person', '3 people', 'Unlimited'] },
   { label: 'Support', values: ['Email', 'Priority', 'Dedicated manager'] },
-  { label: 'Uptime SLA', values: ['-', '99.9%+', 'Custom'] },
+  { label: 'Uptime SLA', values: ['-', '99.9% uptime', 'Custom'] },
 ] as const
 
 export const FAQ_CATEGORIES = [

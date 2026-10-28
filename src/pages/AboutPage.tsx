@@ -14,7 +14,8 @@ function AboutVisual() {
       <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
         <div className="rounded-2xl border border-white/12 bg-black/65 p-3.5 backdrop-blur-xl">
           <p className="text-[9px] uppercase tracking-[0.14em] text-white/38">Our focus</p>
-          <p className="mt-1 text-[12px] font-semibold text-white">Commerce, made conversational</p>
+          <p className="mt-1 text-[12px] font-semibold text-white">  An AI-native agency building the agents, automations and software that let a business operate with less
+              manual work. Also commerce, made conversational</p>
         </div>
         <img src="/edgeagen/brand/team-logo.svg" alt="" className="h-8 opacity-60" />
       </div>
@@ -37,7 +38,8 @@ export default function AboutPage() {
           <>
             We are building
             <br />
-            the intent layer for commerce.
+          Automations layer that let a business operate with less
+              manual work .
           </>
         }
         body="edgeagen started with a simple observation: customers describe what they need, but storefronts still ask them to browse. We are closing that gap with AI that is useful, grounded, and accountable."
@@ -75,7 +77,7 @@ export default function AboutPage() {
             />
             <div className="mt-6 space-y-4 text-[14px] leading-7 text-white/48">
               <p>
-                edgeagen was created to change that. We combine retrieval, policy, and conversational design so commerce teams can offer a knowledgeable guide at the exact moment a customer is deciding.
+                Edgeagen was created to change that. We combine retrieval, policy, and conversational design so commerce teams can offer a knowledgeable guide at the exact moment a customer is deciding.
               </p>
               <p>
                 Our team is remote-first and deeply practical. We care about catalog quality, measurable outcomes, and the unglamorous details that make AI trustworthy in production.
@@ -141,7 +143,7 @@ export default function AboutPage() {
       <TestimonialRail />
       <AssistantBand />
       <CtaBand
-        title="Build the next version of your storefront with us."
+        title="Automate the next version of your manual work flow with us."
         body="Whether you are testing one product page or rolling out across a portfolio, we would like to hear what you are solving."
         primary="Book a demo"
         primaryHref="/book-a-demo"

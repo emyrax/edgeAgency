@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 import { SITE_URL } from '../data/edgeagen'
 
-const OG_IMAGE = `${SITE_URL}/edgeagen/brand/edgeagen-open-graph.webp`
+const OG_IMAGE = `${SITE_URL}/og-image.png`
 
 type PageMetaProps = {
   title: string
@@ -72,7 +72,7 @@ export function ArticleMeta({ title, description, slug, author, authorRole, publ
           '@type': 'Organization',
           name: 'edgeagen',
           url: SITE_URL,
-          logo: { '@type': 'ImageObject', url: `${SITE_URL}/edgeagen/brand/logo.svg` },
+          logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
         },
       }}
     />
@@ -85,7 +85,7 @@ export function organizationJsonLd(): Record<string, unknown> {
     '@type': 'Organization',
     name: 'edgeagen',
     url: SITE_URL,
-    logo: `${SITE_URL}/edgeagen/brand/logo.svg`,
+    logo: `${SITE_URL}/logo.png`,
     description: 'AI commerce infrastructure for conversational product discovery and shopping agents.',
     knowsAbout: ['AI Commerce', 'Product Discovery', 'AI Shopping Agents', 'Ecommerce Automation'],
   }

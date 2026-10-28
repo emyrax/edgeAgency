@@ -30,78 +30,78 @@ export function SiteNav() {
   }, [open])
 
   return (
-    <header className={`ea-nav sticky top-0 z-50 ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
-      <div className="ea-container flex h-[72px] items-center justify-between">
-        <EdgeagenLogo />
+    <header className="ea-nav sticky top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+      <div className="mx-auto w-full max-w-[1000px]">
+        <div className={`ea-nav-shell ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+          <div className="relative flex h-[58px] items-center gap-3 px-3 sm:px-4">
+            <EdgeagenLogo />
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((link) => {
-            const active = location.pathname === link.href || location.pathname.startsWith(link.href)
-            return (
+            <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 min-[900px]:flex" aria-label="Primary">
+              {NAV_LINKS.map((link) => {
+                const active = location.pathname === link.href || location.pathname.startsWith(link.href)
+                return (
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+                      active ? 'bg-white/[0.09] text-white' : 'text-white/58 hover:bg-white/[0.04] hover:text-white'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              })}
+            </nav>
+
+            <div className="ml-auto hidden items-center gap-2 min-[900px]:flex">
+              <Link
+                to="/contact-us"
+                className="hidden h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-white/66 transition-colors hover:text-white min-[1100px]:inline-flex"
+              >
+                Talk to an Expert
+                <ArrowUpRight size={13} />
+              </Link>
+              <CTAButton href="/book-a-demo" className="h-9 px-4 text-[12.5px]">
+                Start for free
+              </CTAButton>
+            </div>
+
+            <button
+              type="button"
+              className="ml-auto grid h-9 w-9 place-items-center rounded-full border border-white/12 bg-white/[0.05] text-white min-[900px]:hidden"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? <X size={17} /> : <Menu size={17} />}
+            </button>
+          </div>
+        </div>
+
+        <div className={`ea-nav-mobile min-[900px]:hidden ${open ? 'is-open' : ''}`}>
+          <nav className="flex flex-col p-4" aria-label="Mobile">
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
-                className={`rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors ${
-                  active ? 'bg-white/[0.07] text-white' : 'text-white/58 hover:text-white'
-                }`}
+                className="border-b border-white/[0.07] py-3 font-ea-display text-xl tracking-[-0.03em] text-white/82"
               >
                 {link.label}
               </Link>
-            )
-          })}
-        </nav>
-
-        <div className="hidden items-center gap-2.5 lg:flex">
-          <Link
-            to="/contact-us"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-white/70 transition-colors hover:text-white"
-          >
-            Talk to an Expert
-            <ArrowUpRight size={14} />
-          </Link>
-          <CTAButton href="/book-a-demo" className="h-10 px-4 text-[13px]">
-            Start for free
-          </CTAButton>
-        </div>
-
-        <button
-          type="button"
-          className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/[0.04] text-white lg:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
-      </div>
-
-      <div
-        className={`overflow-hidden border-t border-white/[0.07] bg-[#080808] transition-[max-height,opacity] duration-300 lg:hidden ${
-          open ? 'max-h-[75vh] opacity-100' : 'max-h-0 opacity-0'
-        }`}
-      >
-        <nav className="ea-container flex flex-col py-5" aria-label="Mobile">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              className="border-b border-white/[0.06] py-3.5 font-ea-display text-2xl tracking-[-0.03em] text-white/80"
-            >
-              {link.label}
+            ))}
+            <Link to="/contact-us" className="border-b border-white/[0.07] py-3 font-ea-display text-xl tracking-[-0.03em] text-white/82">
+              Talk to an Expert
             </Link>
-          ))}
-          <Link to="/contact-us" className="border-b border-white/[0.06] py-3.5 font-ea-display text-2xl tracking-[-0.03em] text-white/80">
-            Talk to an Expert
-          </Link>
-          <div className="mt-5 flex flex-col gap-2.5">
-            <CTAButton href="/book-a-demo" className="w-full">
-              Start for free
-            </CTAButton>
-            <CTAButton href="/contact-us" variant="ghost" className="w-full">
-              Contact us
-            </CTAButton>
-          </div>
-        </nav>
+            <div className="mt-4 flex flex-col gap-2">
+              <CTAButton href="/book-a-demo" className="w-full">
+                Start for free
+              </CTAButton>
+              <CTAButton href="/contact-us" variant="ghost" className="w-full">
+                Contact us
+              </CTAButton>
+            </div>
+          </nav>
+        </div>
       </div>
     </header>
   )

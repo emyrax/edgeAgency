@@ -4,6 +4,7 @@ import {
   Activity,
   ArrowRight,
   ArrowUpRight,
+  BadgePercent,
   BarChart3,
   Bot,
   Boxes,
@@ -472,33 +473,84 @@ export function AssistantBand() {
   )
 }
 
+const PLAN_ICONS = {
+  starter: Rocket,
+  growth: Sparkles,
+  enterprise: ShieldCheck,
+} as const
+
 function PlanCard({ plan, yearly }: { plan: PricingPlan; yearly: boolean }) {
+  const Icon = PLAN_ICONS[plan.id]
+  const isEnterprise = plan.id === 'enterprise'
+  const price = yearly ? plan.yearly : plan.monthly
+
   return (
     <article
-      className={`relative flex h-full flex-col rounded-[26px] border p-6 sm:p-7 ${
+      className={`ea-plan-card group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-6 sm:p-7 ${
         plan.featured
-          ? 'border-ea-orange/50 bg-gradient-to-b from-[#071b22] to-[#0d0d0d]'
+          ? 'ea-plan-card-featured border-ea-orange/45 bg-gradient-to-b from-[#0b2028] via-[#0d1417] to-[#0d0d0d] shadow-[0_24px_80px_rgba(34,211,238,0.12)]'
           : 'border-white/[0.1] bg-[#0d0d0d]'
       }`}
     >
       {plan.featured ? (
-        <span className="absolute right-5 top-5 rounded-full bg-ea-orange px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
-          Most popular
-        </span>
+        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-ea-orange/10 blur-3xl" aria-hidden="true" />
       ) : null}
-      <p className="font-ea-display text-xl font-medium tracking-[-0.02em] text-white">{plan.name}</p>
-      <div className="mt-5 flex items-baseline gap-1.5">
-        <span className="font-ea-display text-[44px] font-semibold leading-none tracking-[-0.05em] text-white">
-          {yearly ? plan.yearly : plan.monthly}
+
+      <div className="relative flex items-start justify-between gap-3">
+        <span
+          className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl border ${
+            plan.featured
+              ? 'border-ea-orange/25 bg-ea-orange/12 text-ea-orange'
+              : 'border-white/10 bg-white/[0.04] text-white/60'
+          }`}
+        >
+          <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
         </span>
-        {plan.id !== 'enterprise' ? <span className="text-[12px] text-white/38">/ month</span> : null}
+        {plan.featured ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ea-orange px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#031318]">
+            <Sparkles size={10} aria-hidden="true" />
+            Most popular
+          </span>
+        ) : null}
       </div>
-      <p className="mt-2 min-h-8 text-[11px] leading-4 text-white/38">{plan.note}</p>
-      <CTAButton href={plan.href} variant={plan.featured ? 'primary' : 'ghost'} className="mt-6 w-full">
+
+      <p className="relative mt-5 font-ea-display text-xl font-medium tracking-[-0.02em] text-white">{plan.name}</p>
+
+      <div className="relative mt-4 flex flex-wrap items-end gap-x-2 gap-y-1" aria-live="polite">
+        <span
+          key={`${plan.id}-${yearly}`}
+          className="ea-price-value font-ea-display text-[44px] font-semibold leading-none tracking-[-0.05em] text-white"
+        >
+          {price}
+        </span>
+        {!isEnterprise ? (
+          <span className="inline-flex items-center gap-1.5 pb-1 text-[11px] text-white/40">
+            <CalendarDays size={12} aria-hidden="true" />
+            per month
+          </span>
+        ) : null}
+      </div>
+      <p className="relative mt-1.5 text-[11px] text-white/32">
+        {isEnterprise ? 'Tailored to your volume' : yearly ? 'Billed annually' : 'Billed monthly'}
+      </p>
+
+      <div className="relative mt-5 flex flex-wrap gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-white/50">
+          <Users size={11} aria-hidden="true" />
+          {plan.billing.seats}
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-white/50">
+          <Zap size={11} aria-hidden="true" />
+          {plan.billing.credits}
+        </span>
+      </div>
+
+      <CTAButton href={plan.href} variant={plan.featured ? 'primary' : 'ghost'} className="relative mt-6 w-full">
         {plan.cta}
       </CTAButton>
-      <p className="mt-3 text-center text-[11px] text-white/30">{plan.summary}</p>
-      <ul className="mt-7 space-y-3 border-t border-white/[0.08] pt-6">
+      <p className="relative mt-3 text-center text-[11px] text-white/30">{plan.summary}</p>
+
+      <ul className="relative mt-7 space-y-3 border-t border-white/[0.08] pt-6">
         {plan.features.map((feature) => (
           <li key={feature} className="flex gap-2.5 text-[13px] leading-5 text-white/58">
             <CheckMark />
@@ -520,38 +572,52 @@ export function PricingSection({ showTable = false, compact = false }: { showTab
           <SectionHeading
             align="center"
             eyebrow="Pricing"
-            title="Plans that scale with your ambition."
-            body="Start free, launch quickly, and upgrade when your assistant becomes part of the buying experience."
+            title={
+              <>
+                Plans that scale
+                <br />
+                with your ambition.
+              </>
+            }
+            body="Start free. Add capacity as conversations grow. Move to enterprise controls when you need them."
           />
         </Reveal>
 
         <Reveal delay={80}>
           <div className="mt-8 flex justify-center">
-            <div className="inline-flex rounded-full border border-white/10 bg-white/[0.035] p-1">
+            <div
+              role="group"
+              aria-label="Billing period"
+              className="inline-flex rounded-full border border-white/10 bg-white/[0.035] p-1"
+            >
               <button
                 type="button"
                 onClick={() => setYearly(false)}
-                className={`rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${!yearly ? 'bg-white text-black' : 'text-white/50'}`}
+                aria-pressed={!yearly}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${!yearly ? 'bg-white text-black' : 'text-white/50 hover:text-white/75'}`}
               >
+                <CalendarDays size={13} aria-hidden="true" />
                 Monthly
               </button>
               <button
                 type="button"
                 onClick={() => setYearly(true)}
-                className={`flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${yearly ? 'bg-white text-black' : 'text-white/50'}`}
+                aria-pressed={yearly}
+                className={`flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${yearly ? 'bg-white text-black' : 'text-white/50 hover:text-white/75'}`}
               >
+                <BadgePercent size={13} aria-hidden="true" />
                 Yearly
                 <span className={`rounded-full px-1.5 py-0.5 text-[9px] ${yearly ? 'bg-black/10 text-black/70' : 'bg-ea-orange/15 text-ea-orange'}`}>
-                  Save 30%
+                  Save up to 30%
                 </span>
               </button>
             </div>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        <div className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
           {PRICING_PLANS.map((plan, index) => (
-            <Reveal key={plan.id} delay={index * 80} className="h-full">
+            <Reveal key={plan.id} delay={index * 90} className="h-full">
               <PlanCard plan={plan} yearly={yearly} />
             </Reveal>
           ))}

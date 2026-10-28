@@ -811,15 +811,85 @@ body.edgeagen-body {
 }
 
 .ea-nav {
-  border-bottom: 1px solid transparent;
-  transition: background-color 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease;
+  background: transparent;
 }
-.ea-nav.is-scrolled,
-.ea-nav.is-open {
-  background: rgba(5, 5, 5, 0.78);
-  border-bottom-color: rgba(255,255,255,0.08);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
+
+.ea-nav-shell {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 180% at 18% -40%, rgba(34, 211, 238, 0.14) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(24, 24, 28, 0.62) 0%, rgba(8, 8, 11, 0.54) 100%);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.035),
+    0 16px 46px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  transition:
+    background 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.ea-nav-shell.is-scrolled,
+.ea-nav-shell.is-open {
+  border-color: rgba(255, 255, 255, 0.18);
+  background:
+    radial-gradient(120% 180% at 18% -40%, rgba(34, 211, 238, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(12, 12, 15, 0.86) 0%, rgba(6, 6, 8, 0.82) 100%);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.ea-nav-mobile {
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 180% at 18% -40%, rgba(34, 211, 238, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(15, 15, 18, 0.9) 0%, rgba(7, 7, 9, 0.86) 100%);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.035),
+    0 24px 70px rgba(0, 0, 0, 0.52);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  transition:
+    max-height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.ea-nav-mobile.is-open {
+  max-height: 78vh;
+  margin-top: 8px;
+  border-color: rgba(255, 255, 255, 0.14);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ea-nav-shell {
+    background: linear-gradient(180deg, rgba(17, 17, 20, 0.98) 0%, rgba(8, 8, 11, 0.98) 100%);
+  }
+
+  .ea-nav-shell.is-scrolled,
+  .ea-nav-shell.is-open,
+  .ea-nav-mobile {
+    background: rgba(7, 7, 9, 0.99);
+  }
 }
 
 .ea-hero-video {
@@ -881,6 +951,40 @@ body.edgeagen-body {
 }
 .ea-faq-body[data-open="true"] { grid-template-rows: 1fr; }
 .ea-faq-body > div { overflow: hidden; }
+
+.ea-plan-card {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    box-shadow 320ms ease;
+}
+.ea-plan-card-featured {
+  box-shadow: 0 24px 80px rgba(34, 211, 238, 0.12);
+}
+.ea-price-value {
+  display: inline-block;
+  animation: ea-price-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ea-price-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (hover: hover) {
+  .ea-plan-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .ea-plan-card-featured:hover {
+    border-color: rgba(34, 211, 238, 0.6);
+    box-shadow: 0 30px 90px rgba(34, 211, 238, 0.18);
+  }
+}
 
 .ea-testimonial-track {
   display: flex;
@@ -963,6 +1067,10 @@ select.ea-field { appearance: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .ea-marquee { animation: none; }
+  .ea-price-value { animation: none; }
+  .ea-plan-card,
+  .ea-plan-card:hover,
   .ea-panel-hover:hover,
   .ea-button:hover { transform: none; }
+  .ea-nav-mobile { transition: none; }
 }
