@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap");
 
-.valino-root {
+.valino-root,
+.v-modal-backdrop {
   --v-bg: #08090a;
   --v-bg-soft: #0e1013;
   --v-panel: rgba(255, 255, 255, 0.035);
@@ -16,6 +17,9 @@
   --v-display: "BDO Grotesk", "Urbanist", ui-sans-serif, system-ui, sans-serif;
   --v-body: "Urbanist", ui-sans-serif, system-ui, sans-serif;
   --v-script: "Caveat", "Segoe Script", "Brush Script MT", cursive;
+}
+
+.valino-root {
   min-height: 100vh;
   background: var(--v-bg);
   color: var(--v-text);
@@ -1490,6 +1494,9 @@
   justify-content: center;
   padding: 18px;
   background: rgba(3, 4, 5, 0.74);
+  color: var(--v-text);
+  color-scheme: dark;
+  font-family: var(--v-body);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }

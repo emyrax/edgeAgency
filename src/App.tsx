@@ -86,7 +86,7 @@ export default function App() {
           <Route path="/legal" element={<LegalPage />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/valino-comdeis/community" element={<ValinoCommunityPage />} />
+          <Route path="/community/valino-comdies" element={<ValinoCommunityPage />} />
 
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route

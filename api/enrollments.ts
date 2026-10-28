@@ -156,7 +156,7 @@ export default {
         experience,
         note,
         consent: true,
-        source: 'valino-comdeis/community',
+        source: 'community/valino-comdies',
         status: 'new',
         userAgent: req.headers.get('user-agent')?.slice(0, 500) ?? '',
         referer: req.headers.get('referer')?.slice(0, 500) ?? '',

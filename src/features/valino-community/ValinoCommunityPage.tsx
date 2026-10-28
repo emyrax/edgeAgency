@@ -18,7 +18,7 @@ import { EnrollmentModal } from './components/EnrollmentModal'
 import { ValinoMotion } from './components/ValinoMotion'
 import './valino.css'
 
-const PAGE_PATH = '/valino-comdeis/community'
+const PAGE_PATH = '/community/valino-comdies'
 const PAGE_DESCRIPTION =
   'Learn content creation and video editing with Valino Comedies. A practical, phone-first class covering ideas, filming, CapCut editing, posting and monetization.'
 

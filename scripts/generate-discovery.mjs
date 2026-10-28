@@ -23,7 +23,7 @@ const pages = [
   { path: '/faqs', priority: '0.7', freq: 'monthly' },
   { path: '/legal', priority: '0.3', freq: 'yearly' },
   { path: '/blog', priority: '0.9', freq: 'weekly' },
-  { path: '/valino-comdeis/community', priority: '0.8', freq: 'monthly' },
+  { path: '/community/valino-comdies', priority: '0.8', freq: 'monthly' },
 ]
 
 const postDate = (value) => {
