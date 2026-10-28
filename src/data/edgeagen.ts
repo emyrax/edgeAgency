@@ -1,15 +1,23 @@
 export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://edgeagen.xyz'
 
 export const BRAND = {
-  name: 'edgeagen',
+  name: 'EDGE AGEN',
   tagline: 'AI commerce infrastructure',
   description:
-    'edgeagen helps ecommerce brands deploy AI shopping agents that understand shopper intent, answer product questions, and guide customers to the right purchase.',
+     `The Edge Agent  an AI-native agency that takes businesses from experimenting with AI to operating with it.
+Services: AI consulting & strategy audits, custom AI agents, AI automation (n8n/Make/Zapier + LLMs), AI marketing, custom development.
+Edgeagen helps ecommerce brands deploy AI shopping agents that understand shopper intent, answer product questions, and guide customers to the right purchase.`,
   hero: {
-    badge: 'Raised $2M to accelerate innovation',
+    badge: 'Trusted by 10k+ brands to accelerate innovation',
     headline: 'AI that scales your brand with consistency.',
     body:
-      'Deploy intelligent shopping agents across product pages, storefronts, and AI assistants. Every conversation stays on brand, grounded in your catalog, and pointed toward conversion.',
+      `An AI-native agency building the agents, automations and software that let a business operate with less
+              manual work. Also we deploy intelligent shopping agents
+       across product pages, storefronts,
+        and AI assistants. Every conversation 
+        stays on brand, grounded in 
+        your catalog, and pointed toward
+         conversion.`,
     primary: 'Start for free',
     secondary: 'Book a demo',
   },

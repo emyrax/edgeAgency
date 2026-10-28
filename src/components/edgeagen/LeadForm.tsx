@@ -168,7 +168,7 @@ export function LeadForm({ type }: { type: LeadType }) {
           className="mt-0.5 h-4 w-4 rounded border-white/20 bg-transparent accent-[#22D3EE]"
         />
         <span>
-          I agree to edgeagen contacting me about this request. We will only use these details to respond and will not sell them.
+          I agree to  <b>edgeagen</b> contacting me about this request. We will only use these details to respond and will not sell them.
         </span>
       </label>
 

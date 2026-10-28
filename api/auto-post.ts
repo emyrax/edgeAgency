@@ -27,7 +27,7 @@ const MAX_POSTS = 5
 const BRAND_CONTEXT = `The Edge Agent — an AI-native agency that takes businesses from experimenting with AI to operating with it.
 Services: AI consulting & strategy audits, custom AI agents, AI automation (n8n/Make/Zapier + LLMs), AI marketing, custom development.
 Voice: expert but plain-English, confident, no hype, practical. Audience: business owners and operations/marketing leaders who are not engineers.
-Website: theedgeagent.com`
+Website: edgeagen.xyz`
 
 type TrendTopic = { title: string; summary: string; relevance: number; headline: string }
 type MetaTags = { metaTitle: string; metaDescription: string; tags: string[] }
