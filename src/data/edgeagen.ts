@@ -407,8 +407,8 @@ export const INTEGRATIONS = [
 ] as const
 
 export const TEAM = [
-  { name: 'Ekwueme Miracle Ifeanyi ', role: 'Founder & CEO', image: '/edgeagen/img/ekwueme_miracle.jpg' },
-  { name: 'Emmanuel Chidobem', role: 'Head of Growth', image: '/edgeagen/img/Emmanuel_Chidobem.jpg' },
+  { name: 'Ekwueme Miracle Ifeanyi ', role: 'Co-Founder & CEO', image: '/edgeagen/img/ekwueme_miracle.jpg' },
+  { name: 'Emmanuel Chidobem', role: 'Co-Founder & Head of Growth', image: '/edgeagen/img/Emmanuel_Chidobem.jpg' },
   { name: 'Ameachi Samuel Ugochukwu', role: 'Head of AI Tech', image: '/edgeagen/img/Ameachi_Samuel_Ugochukwu.jpg' },
   { name: 'Nwali Chukwuemeka', role: 'Head of Product', image: '/edgeagen/img/nwali_chukwuemeka.jpg' },
   ] as const
