@@ -407,13 +407,11 @@ export const INTEGRATIONS = [
 ] as const
 
 export const TEAM = [
-  { name: 'Antoine Grimal', role: 'Co-Founder & CEO', image: '/edgeagen/img/team-image1.webp' },
-  { name: 'Louis Pinsard', role: 'Co-Founder & CTO', image: '/edgeagen/img/team-image2.webp' },
-  { name: 'Oliver Grant', role: 'Head of Partnerships', image: '/edgeagen/img/team-image3.webp' },
-  { name: 'Sophie Laurent', role: 'Head of AI Tech', image: '/edgeagen/img/team-image4.webp' },
-  { name: 'Daniel Foster', role: 'Head of Product', image: '/edgeagen/img/team-image5.webp' },
-  { name: 'Emma Richardson', role: 'Head of Growth', image: '/edgeagen/img/team-image6.webp' },
-] as const
+  { name: 'Ekwueme Miracle Ifeanyi ', role: 'Founder & CEO', image: '/edgeagen/img/ekwueme_miracle.jpg' },
+  { name: 'Emmanuel Chidobem', role: 'Head of Growth', image: '/edgeagen/img/Emmanuel_Chidobem.jpg' },
+  { name: 'Ameachi Samuel Ugochukwu', role: 'Head of AI Tech', image: '/edgeagen/img/Ameachi_Samuel_Ugochukwu.jpg' },
+  { name: 'Nwali Chukwuemeka', role: 'Head of Product', image: '/edgeagen/img/nwali_chukwuemeka.jpg' },
+  ] as const
 
 export const VALUES = [
   {
