@@ -151,7 +151,7 @@ function studentHtml(enrollment: EnrollmentEmailRecord): string {
        <p style="margin:10px 0 12px;color:#a3a39b;font-size:13px;line-height:1.7;">This masterclass is supported by Edgeagen. Their partnership helps make the class available at a subsidized rate. Follow Edgeagen for more tools, packages, and creative opportunities.</p>
        <div>${socialLinks}</div>
      </div>
-     <p style="margin:22px 0 0;color:#777a80;font-size:11px;line-height:1.7;">Class date: Coming Soon &middot; Venue: To be announced</p>
+     <p style="margin:22px 0 0;color:#777a80;font-size:11px;line-height:1.7;">Class date: 10th November 2026 &middot; Venue: University of Nigeria, Nsukka (UNN) Campus</p>
      <p style="margin:8px 0 0;color:#777a80;font-size:11px;line-height:1.7;">Need help? Call or WhatsApp ${WHATSAPP_DISPLAY} or reply to this email.</p>`,
   )
 }
@@ -178,8 +178,8 @@ function studentText(enrollment: EnrollmentEmailRecord): string {
     'Confirm your seat and get payment details:',
     whatsappLink(registrationMessage(enrollment)),
     '',
-    'Class date: Coming Soon',
-    'Venue: To be announced',
+    'Class date: 10th November 2026',
+    'Venue: University of Nigeria, Nsukka (UNN) Campus',
     '',
     'In partnership with Edgeagen: their support helps make this class available at a subsidized rate.',
     'Follow Edgeagen:',
