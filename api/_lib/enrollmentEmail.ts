@@ -178,7 +178,7 @@ function studentText(enrollment: EnrollmentEmailRecord): string {
     'Confirm your seat and get payment details:',
     whatsappLink(registrationMessage(enrollment)),
     '',
-    'Class date: 10th November 2026',
+    'Class Start date: 10th, November 2026',
     'Venue: University of Nigeria, Nsukka (UNN) Campus',
     '',
     'In partnership with Edgeagen: their support helps make this class available at a subsidized rate.',
